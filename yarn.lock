@@ -786,9 +786,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jahia/javascript-modules-library@npm:1.3.1":
-  version: 1.3.1
-  resolution: "@jahia/javascript-modules-library@npm:1.3.1"
+"@jahia/javascript-modules-library@npm:1.4.0":
+  version: 1.4.0
+  resolution: "@jahia/javascript-modules-library@npm:1.4.0"
   peerDependencies:
     "@graphql-typed-document-node/core": ^3.2.0
     graphql: "*"
@@ -809,7 +809,7 @@ __metadata:
       optional: true
     react-i18next:
       optional: true
-  checksum: 10c0/7337eff395c0644599cdf7b6188fdcadd4af0c083c28fbec1ef6fcb325bedbeeef4b9b8de1a5a93db9e35a0de52c4c68459d7a4190503da16ffacdff54dbf138
+  checksum: 10c0/5a93cec4be0d478fb4a9d8dc6c728ca939ad5b463697a8aa9d11967ec3748719a485e6e4fd890f4147cd078665362a1bb5e86bcc3dbca625ef76d08b56f629e9
   languageName: node
   linkType: hard
 
@@ -3309,7 +3309,7 @@ __metadata:
   dependencies:
     "@0no-co/graphql.web": "npm:^1.2.0"
     "@graphql-typed-document-node/core": "npm:^3.2.0"
-    "@jahia/javascript-modules-library": "npm:1.3.1"
+    "@jahia/javascript-modules-library": "npm:1.4.0"
     "@jahia/vite-plugin": "npm:1.3.1"
     "@types/leaflet": "npm:^1.9.21"
     "@types/react": "npm:^19.2.14"
