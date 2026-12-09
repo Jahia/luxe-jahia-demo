@@ -766,8 +766,8 @@ __metadata:
   linkType: hard
 
 "@jahia/cypress@npm:^8.5.0":
-  version: 8.9.0
-  resolution: "@jahia/cypress@npm:8.9.0"
+  version: 8.10.0
+  resolution: "@jahia/cypress@npm:8.10.0"
   dependencies:
     "@apollo/client": "npm:^3.4.9"
     "@faker-js/faker": "npm:^10.3.0"
@@ -782,7 +782,7 @@ __metadata:
     ci.startup: ./ci.startup.sh
     env.debug: ./env.debug.sh
     env.run: ./env.run.sh
-  checksum: 10c0/0a938f9e887ff7fe945129d05cbc3d72461e8c6a06545661346c11550c819ed7045cad386ed54ae466e1c95fa43b25c94c0fa715b8d0123b3ac17c7f1d537d08
+  checksum: 10c0/12ad93ac7919a354dbab61605df018461cd938cdb8cc5f60d445712de64f250a615e867f7c8c420249ad2a1e2463679f16366085c90a6e787a7fa900449d7e77
   languageName: node
   linkType: hard
 
