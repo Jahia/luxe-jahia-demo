@@ -7,4 +7,6 @@ export type HeaderProps = {
 	title?: string;
 	subtitle?: string;
 	image?: JCRNodeWrapper;
+	/** The property in the photo, named and linked on it. */
+	featuredEstate?: JCRNodeWrapper;
 } & CTAProps;
