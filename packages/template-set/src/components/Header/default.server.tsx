@@ -2,6 +2,7 @@ import { jahiaComponent } from "@jahia/javascript-modules-library";
 import type { HeaderProps } from "./types";
 import classes from "./default.module.css";
 import { LuxeImage } from "~/commons/LuxeImage";
+import { CTA } from "~/mixins/CTA";
 import { useTranslation } from "react-i18next";
 
 jahiaComponent(
@@ -10,7 +11,7 @@ jahiaComponent(
 		name: "default",
 		componentType: "view",
 	},
-	({ title, image: imageNode }: HeaderProps) => {
+	({ title, image: imageNode, ...props }: HeaderProps) => {
 		const { t } = useTranslation();
 
 		return (
@@ -28,7 +29,11 @@ jahiaComponent(
 						fetchPriority="high"
 					/>
 				)}
-				<h1 className={classes.title}>{title}</h1>
+				<div className={classes.text}>
+					<h1 className={classes.title}>{title}</h1>
+					{/* ctaType is undefined on content predating the CTA mixin */}
+					{props.ctaType && props.ctaType !== "none" && <CTA {...props} className={classes.cta} />}
+				</div>
 			</section>
 		);
 	},
