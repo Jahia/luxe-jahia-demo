@@ -22,6 +22,8 @@ jahiaComponent(
 			"date": stringDate,
 			"j:defaultCategory": categories,
 			relatedBlogPosts,
+			estatesTitle,
+			relatedEstates,
 		}: BlogPostProps,
 		{ currentNode },
 	) => {
@@ -42,6 +44,7 @@ jahiaComponent(
 
 		// A deleted reference leaves a null entry in weakreference arrays
 		const related = relatedBlogPosts?.filter(Boolean).slice(0, 3) ?? [];
+		const estates = relatedEstates?.filter(Boolean).slice(0, 3) ?? [];
 
 		return (
 			<>
@@ -81,6 +84,18 @@ jahiaComponent(
 						)}
 					</Section>
 				</article>
+				{estates.length > 0 && (
+					<Section>
+						<HeadingSection title={estatesTitle || t("section.heading.relatedEstates")} />
+						<Row className={classes.rowRelatedBlogPosts}>
+							{estates.map((node) => (
+								<Col key={node.getIdentifier()}>
+									<Render node={node} readOnly />
+								</Col>
+							))}
+						</Row>
+					</Section>
+				)}
 				{related.length > 0 && (
 					<Section>
 						<HeadingSection title={t("section.heading.relatedBlogPosts")} />

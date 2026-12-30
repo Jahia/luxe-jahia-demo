@@ -9,5 +9,9 @@ export interface BlogPostProps {
 	"body"?: string;
 	"date"?: string;
 	"relatedBlogPosts"?: JCRNodeWrapper[];
+	/** Title of the list of homes. Example: "See homes near Geneva". */
+	"estatesTitle"?: string;
+	/** Homes for sale that the article talks about. */
+	"relatedEstates"?: JCRNodeWrapper[];
 	"j:defaultCategory"?: JCRNodeWrapper[];
 }
