@@ -17,7 +17,7 @@ const withAgent = `${folder}/staffed/villa`
 const withoutAgent = `${folder}/unstaffed/loft`
 
 const openForm = (button: string) => {
-	cy.contains('button', button).click()
+	cy.clickUntilVisible(`button:contains("${button}")`, 'dialog[open]')
 	return cy.get('dialog[open] form.fmdb-form').should('be.visible')
 }
 
