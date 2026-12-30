@@ -9,6 +9,78 @@ export interface FormidableFormInput {
 	title: string
 }
 
+/**
+ * Create the contact form of a site, and show it on every agent and agency page:
+ * they read it from the "contactForm" area of the home page.
+ */
+export const createSharedContactForm = (sitePath: string): void => {
+	addNode({
+		parentPathOrId: `${sitePath}/contents`,
+		name: 'shared-contact',
+		primaryNodeType: 'fmdb:form',
+		properties: [{ name: 'jcr:title', value: 'Contact', language: 'en' }],
+		children: [
+			{
+				name: 'fields',
+				primaryNodeType: 'fmdb:fieldList',
+				children: [
+					{
+						name: 'email',
+						primaryNodeType: 'fmdb:inputEmail',
+						properties: [
+							{ name: 'jcr:title', value: 'Email', language: 'en' },
+							{ name: 'required', value: 'true' },
+						],
+					},
+					{ name: 'contactFor', primaryNodeType: 'fmdb:inputHidden' },
+				],
+			},
+			{
+				name: 'actions',
+				primaryNodeType: 'fmdb:actionList',
+				children: [{ name: 'save', primaryNodeType: 'fmdb:save2jcrAction' }],
+			},
+		],
+	}).then((result) => {
+		expect(result?.errors, 'GraphQL errors creating the contact form').to.equal(undefined)
+		addNode({
+			parentPathOrId: `${sitePath}/home`,
+			name: 'contactForm',
+			primaryNodeType: 'jnt:contentList',
+			children: [
+				{
+					name: 'contact',
+					primaryNodeType: 'fmdb:formReference',
+					properties: [{ name: 'j:node', value: result.data.jcr.addNode.uuid, type: 'WEAKREFERENCE' }],
+				},
+			],
+		})
+	})
+}
+
+/** Yield the values of one field in every saved submission of a site. */
+export const getSubmittedValues = (sitePath: string, field: string): Cypress.Chainable<string[]> =>
+	cy
+		.request({
+			method: 'POST',
+			url: '/modules/graphql',
+			headers: { Referer: String(Cypress.config('baseUrl')) },
+			body: {
+				query: `query ($query: String!, $field: String!) {
+					jcr(workspace: LIVE) { nodesByQuery(query: $query) { nodes { property(name: $field) { value } } } }
+				}`,
+				variables: {
+					query: `SELECT * FROM [fmdb:submissionData] WHERE ISDESCENDANTNODE('${sitePath}/formidable-results')`,
+					field,
+				},
+			},
+		})
+		.then(({ body }) =>
+			body.data.jcr.nodesByQuery.nodes
+				.map(({ property }: { property: { value: string } | null }) => property?.value)
+				.filter(Boolean),
+		)
+
 /** Create a form with one required "Full name" field, whose submissions are saved in Jahia. */
 export const createFormidableForm = (parentPath: string, { name, title }: FormidableFormInput): Cypress.Chainable =>
 	addNode({
