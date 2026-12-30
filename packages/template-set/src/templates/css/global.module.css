@@ -58,6 +58,11 @@
 	--map-border-radius: var(--luxe-border-radius);
 }
 
+/* The negative margins of the grid rows make a phone scroll sideways */
+main {
+	overflow-x: clip;
+}
+
 body {
 	margin: 0;
 	color: var(--luxe-body-color);

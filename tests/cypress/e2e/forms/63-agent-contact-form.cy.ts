@@ -1,6 +1,6 @@
 import { publishAndWaitJobEnding } from '@jahia/cypress'
 import { GENERIC_SITE_KEY } from '../../support/constants'
-import { createContentFolder, createRealtor, createSharedContactForm, getSubmittedValues } from '../../support/fixtures'
+import { createContentFolder, createRealtor, createSharedForm, getSubmittedValues } from '../../support/fixtures'
 
 const sitePath = `/sites/${GENERIC_SITE_KEY}`
 const agentsFolder = `${sitePath}/contents/contact-agents`
@@ -29,7 +29,7 @@ describe('Forms - 63 Agent contact form', () => {
 
 	it('shows the form on every agent page once an editor adds it', () => {
 		cy.login()
-		createSharedContactForm(sitePath)
+		createSharedForm(sitePath, 'contactForm')
 		publishAndWaitJobEnding(sitePath, ['en'])
 		cy.logout()
 
