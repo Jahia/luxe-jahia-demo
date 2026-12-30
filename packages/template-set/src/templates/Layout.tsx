@@ -82,6 +82,20 @@ const HtmlHead = ({ children }: { children: ReactNode }): JSX.Element => {
 	);
 };
 
+/** The mixins that hold the target of a link. */
+const linkMixins = ["jmix:internalLink", "jmix:externalLink"];
+
+const navMenuProperties = [
+	"brandText",
+	"brandImage",
+	"brandImageMobile",
+	"ctaType",
+	"ctaLabel",
+	"j:linknode",
+	"j:url",
+	"j:linkTitle",
+];
+
 /**
  * Virtual navigation menu used as a workaround for a known limitation: empty areas (`<AbsoluteArea>` or `<Area>`) are not rendered in "preview" mode. See https://github.com/Jahia/luxe-jahia-demo/issues/226 for details.
  * The temporary solution is to use a virtual node: a `"jnt:contentList"` containing a single child, the `"luxe:navigationMenu"`.
@@ -110,7 +124,12 @@ const VirtualNavMenu = (): JSX.Element | null => {
 		server.render.addCacheDependency({ node: navNode }, renderContext);
 	}
 
+	// Copy the known properties of "luxe:navigationMenu" to discard the read-only/protected ones (jcr:created, etc.).
+	// A link property without a value is left out: its definition comes with a mixin the node may not have.
 	const props = navNode ? navNode.getPropertiesAsString() : new Map();
+	const properties = Object.fromEntries(
+		navMenuProperties.filter((name) => props.get(name)).map((name) => [name, props.get(name)]),
+	);
 	return (
 		<Render
 			content={{
@@ -120,12 +139,8 @@ const VirtualNavMenu = (): JSX.Element | null => {
 					{
 						name: "menu",
 						nodeType: "luxe:navigationMenu",
-						// copy the known properties of "luxe:navigationMenu" to discard the read-only/protected ones (jcr:created, etc.)
-						properties: {
-							brandText: props.get("brandText"),
-							brandImage: props.get("brandImage"),
-							brandImageMobile: props.get("brandImageMobile"),
-						},
+						mixins: linkMixins.filter((mixin) => navNode?.isNodeType(mixin)),
+						properties,
 					},
 				],
 			}}
