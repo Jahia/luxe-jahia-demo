@@ -28,6 +28,17 @@
 	composes: hasDiamond from "~/templates/css/global.module.css";
 }
 
+.cta {
+	composes: primary from "~/templates/css/button.module.css";
+}
+
+.text .cta {
+	--luxe-btn-color: var(--luxe-color-darkBlue);
+	--luxe-btn-padding-y: 0.5rem;
+	--luxe-btn-padding-x: 1rem;
+	--luxe-btn-font-size: 1.25rem;
+}
+
 @media (max-width: calc(gridBreakpoints_sm - 0.02px)) {
 	.main {
 		position: relative;
@@ -48,6 +59,9 @@
 	}
 
 	.text {
+		/* Above the photo: `order` alone paints the text below it */
+		position: relative;
+		z-index: 1;
 		padding: space_0 !important;
 		margin: 16px;
 	}
