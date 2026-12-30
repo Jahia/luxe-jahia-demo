@@ -4,6 +4,12 @@
   uninstallPreviousVersion: true
 
 - installBundle:
+      - 'mvn:org.jahia.modules/formidable-engine/RELEASE'
+      - 'js:mvn:org.jahia.modules/formidable-elements/RELEASE/tgz'
+  autoStart: true
+  uninstallPreviousVersion: true
+
+- installBundle:
       - 'js:mvn:org.jahia.modules.javascript/luxe-jahia-demo/LATEST/tgz'
   autoStart: true
   uninstallPreviousVersion: true

@@ -47,6 +47,8 @@ This will create the following artifacts:
 
   This artifact is available on the Jahia Store under the [Luxe Jahia Demo](https://store.jahia.com/contents/modules-repository/org/jahia/modules/javascript/luxe-jahia-demo.html) name.
 
+  It needs Jahia 8.2.2.0 or later, and the `formidable-engine` and `formidable-elements` modules of [Formidable](https://github.com/Jahia/formidable) 0.6.0 or later. Install them first: without them, the template set does not start.
+
   The module can be installed manually on any Jahia instance through the **Modules** administration interface: [localhost:8080/jahia/administration/manageModules](http://localhost:8080/jahia/administration/manageModules).
 
 - `packages/prepackaged-site/target/luxe-prepackaged-website-<version>.jar`: contains all the content of the demo website.

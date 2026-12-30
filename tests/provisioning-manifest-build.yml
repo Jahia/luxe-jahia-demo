@@ -1,2 +1,10 @@
 - installBundle:
       - 'mvn:org.jahia.modules/javascript-modules-engine'
+  autoStart: true
+  uninstallPreviousVersion: true
+
+- installBundle:
+      - 'mvn:org.jahia.modules/formidable-engine/RELEASE'
+      - 'js:mvn:org.jahia.modules/formidable-elements/RELEASE/tgz'
+  autoStart: true
+  uninstallPreviousVersion: true
