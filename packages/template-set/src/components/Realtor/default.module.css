@@ -29,6 +29,11 @@
 	}
 }
 
+.specialty {
+	margin: space_0;
+	color: var(--luxe-color-dark);
+}
+
 .jobPosition {
 	composes: capitalize from "~/templates/css/global.module.css";
 	margin: space_0;

@@ -13,5 +13,6 @@ export interface EstateProps {
 	rooms?: number;
 	bedrooms?: number;
 	bathrooms?: number;
+	realtor?: JCRNodeWrapper;
 	options?: Array<"garage" | "swimmingPool" | "garden" | "balcony">;
 }

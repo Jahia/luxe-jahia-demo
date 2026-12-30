@@ -13,3 +13,4 @@
  - bedrooms (long) = 1 autocreated mandatory
  - bathrooms (long) = 1 autocreated mandatory
  - options (string,choicelist[resourceBundle]) multiple < 'garage', 'swimmingPool', 'garden', 'balcony'
+ - realtor (weakreference) < 'luxe:realtor'

@@ -18,7 +18,14 @@ jahiaComponent(
 		componentType: "view",
 	},
 	(
-		{ firstName, lastName, jobPosition, image: imageNode, animate: videoNode }: RealtorProps,
+		{
+			firstName,
+			lastName,
+			jobPosition,
+			specialty,
+			image: imageNode,
+			animate: videoNode,
+		}: RealtorProps,
 		{ currentNode },
 	) => {
 		const { t } = useTranslation();
@@ -43,6 +50,7 @@ jahiaComponent(
 				props={{
 					fullName: fullName || currentNode.getDisplayableName(),
 					jobPosition: jobPosition ? jobPositionLanguagesTranslation[jobPosition] : undefined,
+					specialty,
 					image: imageProps,
 					videoUrl: videoNode ? buildNodeUrl(videoNode) : undefined,
 					currentNodeUrl: buildNodeUrl(currentNode),

@@ -1,3 +1,4 @@
+import gql from 'graphql-tag'
 import { publishAndWaitJobEnding } from '@jahia/cypress'
 import { GENERIC_SITE_KEY } from '../../support/constants'
 import {
@@ -50,6 +51,36 @@ describe('Forms - 64 Requests about a property', () => {
 		cy.get('aside').contains('a', 'Ada Host').should('have.attr', 'href').and('include', '/property-requests/ada')
 	})
 
+	it('shows the agent that editors chose on the property', () => {
+		cy.login()
+		createRealtor(folder, { name: 'zoe', firstName: 'Zoe', lastName: 'Chosen' }).then(({ uuid }) => {
+			cy.apollo({
+				mutation: gql`
+					mutation ($path: String!, $agency: String!, $uuid: String!) {
+						jcr {
+							estate: mutateNode(pathOrId: $path) {
+								mutateProperty(name: "realtor") {
+									setValue(value: $uuid, type: WEAKREFERENCE)
+								}
+							}
+							agency: mutateNode(pathOrId: $agency) {
+								mutateProperty(name: "realtors") {
+									addValue(value: $uuid, type: WEAKREFERENCE)
+								}
+							}
+						}
+					}
+				`,
+				variables: { path: withAgent, agency: `${folder}/staffed`, uuid },
+			})
+		})
+		publishAndWaitJobEnding(sitePath, ['en'])
+		cy.logout()
+
+		cy.visit(`${withAgent}.html`)
+		cy.get('aside').should('contain.text', 'Zoe Chosen')
+	})
+
 	it('shows the agency when it has no agent', () => {
 		cy.visit(`${withoutAgent}.html`)
 		cy.get('aside').contains('a', 'Unstaffed Agency').should('have.attr', 'href').and('include', '/unstaffed')
@@ -85,7 +116,7 @@ describe('Forms - 64 Requests about a property', () => {
 		getSubmittedValues(sitePath, 'property').should((values) => {
 			expect(values.join()).to.include('Test Villa').and.to.include('/staffed/villa')
 		})
-		getSubmittedValues(sitePath, 'contactFor').should('include', 'Ada Host')
+		getSubmittedValues(sitePath, 'contactFor').should('include', 'Zoe Chosen')
 		cy.logout()
 	})
 
