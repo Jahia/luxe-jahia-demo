@@ -7,7 +7,7 @@ const agentsFolder = `${sitePath}/contents/contact-agents`
 const CONTACT_BUTTON = 'make an appointment'
 
 const openForm = () => {
-	cy.contains('button', CONTACT_BUTTON).click()
+	cy.clickUntilVisible(`button:contains("${CONTACT_BUTTON}")`, 'dialog[open]')
 	return cy.get('dialog[open] form.fmdb-form').should('be.visible')
 }
 
