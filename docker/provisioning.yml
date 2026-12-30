@@ -1,1 +1,8 @@
 - installOrUpgradeBundle: "mvn:org.jahia.modules/javascript-modules-engine"
+  autoStart: true
+
+# The engine above must be started before a JavaScript module is installed
+- installOrUpgradeBundle:
+    - "mvn:org.jahia.modules/formidable-engine/RELEASE"
+    - "js:mvn:org.jahia.modules/formidable-elements/RELEASE/tgz"
+  autoStart: true

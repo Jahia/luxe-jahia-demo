@@ -71,6 +71,14 @@ describe('Import - 90 Prepackaged site import', () => {
 		cy.get('h1').should('have.length', 1)
 	})
 
+	it('enables Formidable on the imported site', () => {
+		cy.login()
+		getNodeByPath(`/sites/${LUXE_SITE_KEY}`, ['j:installedModules'])
+			.its('data.jcr.nodeByPath.properties.0.values')
+			.should('include.members', ['formidable-engine', 'formidable-elements'])
+		cy.logout()
+	})
+
 	it('imported live content contains every content family (light integrity scan)', () => {
 		countByType('luxe:estate').should('be.greaterThan', 0)
 		countByType('luxe:realtor').should('be.greaterThan', 0)
