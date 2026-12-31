@@ -1,56 +1,56 @@
-import {
-	AbsoluteArea,
-	getChildNodes,
-	Island,
-	server,
-	useServerContext,
-} from "@jahia/javascript-modules-library";
 import type { JSX } from "react";
-import ContactClient, { type ContactProps } from "./Contact.client";
+import { HeadingSection } from "design-system";
+import { useTranslation } from "react-i18next";
+import classes from "./ContactSection.module.css";
+import { SharedForm } from "./SharedForm";
 
-/** Area of the home page holding the contact form that every agent and agency page shows. */
-const CONTACT_FORM_AREA = "contactForm";
+interface ContactSectionProps {
+	addresses: { address: string; id: string }[];
+	phone?: string;
+	email?: string;
+	/** Name of the agent or agency, sent with the form. */
+	contactFor?: string;
+}
 
-type ContactSectionProps = Pick<ContactProps, "addresses" | "phone" | "email" | "contactFor">;
-
-/**
- * Contact details, and the site's contact form in a dialog.
- * While authoring, the form is shown on the page: an area in a closed dialog cannot be edited.
- */
-export const ContactSection = (props: ContactSectionProps): JSX.Element => {
-	const { renderContext } = useServerContext();
-	// getHome() returns null in live until the home page is published
-	const homeNode = renderContext.getSite().getHome();
-	const isEditMode = renderContext.isEditMode();
-
-	if (homeNode) {
-		// The dialog button depends on the form being there
-		server.render.addCacheDependency(
-			{ flushOnPathMatchingRegexp: `${homeNode.getPath()}/${CONTACT_FORM_AREA}(/.*)?` },
-			renderContext,
-		);
-	}
-
-	const showDialog =
-		!isEditMode &&
-		Boolean(homeNode?.hasNode(CONTACT_FORM_AREA)) &&
-		getChildNodes(homeNode.getNode(CONTACT_FORM_AREA), 1).length > 0;
-
-	const area = homeNode && (
-		<AbsoluteArea
-			name={CONTACT_FORM_AREA}
-			parent={homeNode}
-			numberOfItems={1}
-			allowedNodeTypes={["fmdb:formReference", "fmdb:form"]}
-		/>
-	);
-
+/** Contact details of an agent or agency, and the site's contact form in a dialog. */
+export const ContactSection = ({
+	addresses,
+	phone,
+	email,
+	contactFor = "",
+}: ContactSectionProps): JSX.Element => {
+	const { t } = useTranslation();
 	return (
 		<>
-			<Island component={ContactClient} props={{ ...props, hasForm: showDialog }}>
-				{showDialog && area}
-			</Island>
-			{isEditMode && area}
+			<HeadingSection title={t("section.heading.contact")} />
+			<address>
+				{addresses.length > 0 && (
+					<div className={classes.row}>
+						<strong className={classes.label}>{t("section.contact.address")}</strong>
+						{addresses.map(({ address, id }) => (
+							<span key={id}>{address}</span>
+						))}
+					</div>
+				)}
+				{phone && (
+					<div className={classes.row}>
+						<strong className={classes.label}>{t("section.contact.phone")}</strong>
+						<a href={`tel:${phone}`}>{phone}</a>
+					</div>
+				)}
+				{email && (
+					<div className={classes.row}>
+						<strong className={classes.label}>{t("section.contact.email")}</strong>
+						<a href={`mailto:${email}`}>{email}</a>
+					</div>
+				)}
+			</address>
+			<SharedForm
+				area="contactForm"
+				label={t("section.contact.btn")}
+				title={t("form.contact.dialog.title")}
+				fields={{ contactFor }}
+			/>
 		</>
 	);
 };

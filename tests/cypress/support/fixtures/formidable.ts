@@ -9,16 +9,19 @@ export interface FormidableFormInput {
 	title: string
 }
 
+/** The areas of the home page that hold a form shown on many pages. */
+export type SharedFormArea = 'contactForm' | 'viewingForm'
+
 /**
- * Create the contact form of a site, and show it on every agent and agency page:
- * they read it from the "contactForm" area of the home page.
+ * Create a form with a required email, and put it in an area of the home page:
+ * agent, agency and property pages read it from there.
  */
-export const createSharedContactForm = (sitePath: string): void => {
+export const createSharedForm = (sitePath: string, area: SharedFormArea): void => {
 	addNode({
 		parentPathOrId: `${sitePath}/contents`,
-		name: 'shared-contact',
+		name: `shared-${area}`,
 		primaryNodeType: 'fmdb:form',
-		properties: [{ name: 'jcr:title', value: 'Contact', language: 'en' }],
+		properties: [{ name: 'jcr:title', value: area, language: 'en' }],
 		children: [
 			{
 				name: 'fields',
@@ -33,6 +36,7 @@ export const createSharedContactForm = (sitePath: string): void => {
 						],
 					},
 					{ name: 'contactFor', primaryNodeType: 'fmdb:inputHidden' },
+					{ name: 'property', primaryNodeType: 'fmdb:inputHidden' },
 				],
 			},
 			{
@@ -42,14 +46,14 @@ export const createSharedContactForm = (sitePath: string): void => {
 			},
 		],
 	}).then((result) => {
-		expect(result?.errors, 'GraphQL errors creating the contact form').to.equal(undefined)
+		expect(result?.errors, `GraphQL errors creating the form of ${area}`).to.equal(undefined)
 		addNode({
 			parentPathOrId: `${sitePath}/home`,
-			name: 'contactForm',
+			name: area,
 			primaryNodeType: 'jnt:contentList',
 			children: [
 				{
-					name: 'contact',
+					name: 'form',
 					primaryNodeType: 'fmdb:formReference',
 					properties: [{ name: 'j:node', value: result.data.jcr.addNode.uuid, type: 'WEAKREFERENCE' }],
 				},

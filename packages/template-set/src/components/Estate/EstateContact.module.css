@@ -1,0 +1,85 @@
+@value variables: "~/templates/css/variables.css";
+
+@value gridBreakpoints_md, space_2, space_3, space_4, space_5 from variables;
+
+.card {
+	display: flex;
+	gap: space_4;
+	align-items: center;
+	margin-top: space_4;
+	padding: space_4;
+	background-color: var(--luxe-color-gray);
+	border-radius: var(--luxe-border-radius-lg);
+
+	p {
+		margin: 0;
+	}
+}
+
+.photo {
+	flex: none;
+	width: 96px;
+	height: 96px;
+	object-fit: cover;
+	border-radius: 50%;
+}
+
+.label {
+	font-size: 0.875rem;
+}
+
+.name {
+	font-size: 1.25rem;
+	font-weight: 500;
+}
+
+.bar {
+	position: sticky;
+	bottom: 0;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: space_4;
+	padding: space_3;
+	background-color: var(--luxe-body-bg);
+	border-top: 1px solid var(--luxe-border-color);
+	box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+
+	@media (min-width: gridBreakpoints_md) {
+		padding: space_3 space_5;
+	}
+}
+
+.summary {
+	display: none;
+	margin: 0;
+
+	@media (min-width: gridBreakpoints_md) {
+		display: grid;
+	}
+}
+
+.buttons {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 1fr;
+	gap: space_2;
+	width: 100%;
+
+	@media (min-width: gridBreakpoints_md) {
+		width: auto;
+	}
+
+	/* Two buttons side by side on a phone */
+	button {
+		--luxe-btn-font-size: 1rem;
+		height: 100%;
+	}
+}
+
+.authoring {
+	display: grid;
+	gap: space_4;
+	padding: space_5;
+}

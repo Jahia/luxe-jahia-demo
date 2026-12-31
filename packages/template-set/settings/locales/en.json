@@ -154,6 +154,12 @@
 			"swimmingPool": "swimming pool",
 			"garden": "garden",
 			"balcony": "balcony"
+		},
+		"contact": {
+			"label": "Your contact",
+			"actions": "Ask about this property",
+			"question": "Ask a question",
+			"viewing": "Request a viewing"
 		}
 	},
 	"link": {

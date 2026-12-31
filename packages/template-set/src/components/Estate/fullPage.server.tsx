@@ -11,6 +11,7 @@ import classes from "./fullPage.module.css";
 import placeholder from "/static/img/img-placeholder.jpg";
 import { Col, List, type ListRowProps, PageTitle, Row, Section } from "design-system";
 import { useTranslation } from "react-i18next";
+import { EstateActions, EstateContactCard, useEstateContact } from "./EstateContact";
 
 /* eslint-disable @eslint-react/dom/no-dangerously-set-innerhtml */
 jahiaComponent(
@@ -33,11 +34,13 @@ jahiaComponent(
 			bathrooms,
 			options,
 		}: EstateProps,
-		{ currentResource },
+		{ currentNode, currentResource },
 	) => {
 		const { t } = useTranslation();
 		const locale = currentResource.getLocale().getLanguage();
 		const alt = t("alt.estate", { estate: title });
+		const formattedPrice = price == null ? undefined : `${price.toLocaleString(locale)} €`;
+		const contact = useEstateContact(currentNode);
 
 		// The gallery is an island, so it receives serializable props: getImageProps is the tier
 		// below <JImage>, and it registers the cache dependency on each node the same way
@@ -122,11 +125,18 @@ jahiaComponent(
 							}}
 						/>
 						<Col>
-							{price != null && <p className={classes.price}>{price.toLocaleString(locale)} €</p>}
+							{formattedPrice && <p className={classes.price}>{formattedPrice}</p>}
 							<List rows={tableRows} />
+							{contact && <EstateContactCard contact={contact} />}
 						</Col>
 					</Row>
 				</Section>
+				<EstateActions
+					estate={currentNode}
+					title={title ?? currentNode.getDisplayableName()}
+					price={formattedPrice}
+					contactFor={contact?.name}
+				/>
 			</>
 		);
 	},
