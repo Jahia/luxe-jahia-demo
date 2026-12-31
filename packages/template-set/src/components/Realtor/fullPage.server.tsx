@@ -55,7 +55,11 @@ jahiaComponent(
 		const refBy = currentNode.getWeakReferences();
 		const refByNode: JCRNodeWrapper[] = [];
 		while (refBy.hasNext()) {
-			refByNode.push(refBy.nextProperty().getParent() as JCRNodeWrapper);
+			const node = refBy.nextProperty().getParent() as JCRNodeWrapper;
+			// Estates also reference their realtor, and they are not agencies
+			if (node.isNodeType("luxe:agency")) {
+				refByNode.push(node);
+			}
 		}
 
 		const agencies: { id: string; name: string; address?: string }[] = refByNode.map(
@@ -93,9 +97,17 @@ jahiaComponent(
 
 		// No agency → no WHERE clause: the query would list every estate in the
 		// whole repository, across sites. Skip it entirely.
-		const estates = refByNode.length
-			? getNodesByJCRQuery(currentNode.getSession(), query, MAX_ESTATE)
-			: [];
+		const agencyEstates = () =>
+			refByNode.length ? getNodesByJCRQuery(currentNode.getSession(), query, MAX_ESTATE) : [];
+
+		const ownEstates = getNodesByJCRQuery(
+			currentNode.getSession(),
+			`SELECT * FROM [luxe:estate] AS estate
+			 WHERE estate.[realtor] = '${currentNode.getIdentifier()}'
+			 ORDER BY estate.[jcr:created] DESC`,
+			MAX_ESTATE,
+		);
+		const estates = ownEstates.length ? ownEstates : agencyEstates();
 
 		const spokenLanguagesTranslation = {
 			fr: t("list.data.spokenLanguage.fr"),

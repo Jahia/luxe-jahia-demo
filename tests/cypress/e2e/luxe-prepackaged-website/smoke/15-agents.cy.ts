@@ -40,4 +40,14 @@ describe('Smoke - 15 Agents of the packaged site', () => {
 		cy.visit(`/fr${agencies}/luxe-europe/bien-immobilier.html`)
 		cy.get('aside').should('contain.text', 'Robert Fox').and('contain.text', 'propriétés de campagne')
 	})
+
+	it('names one agency and one address on the page of an agent who has homes for sale', () => {
+		cy.visit(`/sites/${LUXE_SITE_KEY}/contents/realtors/McKinney.html`)
+		cy.contains('dd', 'Luxe - US East Coast')
+			.invoke('text')
+			.should((text) => expect(text.trim()).to.equal('Luxe - US East Coast'))
+		cy.get('main').should('contain.text', '211 E 43rd St').and('not.contain.text', 'Fifth Avenue, Manhattan')
+		// Theresa Webb sells this one
+		cy.contains('Stud farm with a pool in Keswick').should('not.exist')
+	})
 })
