@@ -76,3 +76,7 @@ yarn dev
 # Start the Storybook for the design system
 yarn storybook
 ```
+
+## Upgrading an Existing Site
+
+Read [migrations/README.md](migrations/README.md) before you install a new version on a Jahia that has a Luxe site.
