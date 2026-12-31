@@ -8,6 +8,7 @@ import type { JSX } from "react";
 import type { JCRNodeWrapper } from "org.jahia.services.content";
 import { useTranslation } from "react-i18next";
 import type { AgencyProps } from "~/components/Agency/types";
+import type { EstateProps } from "./types";
 import type { RealtorProps } from "~/components/Realtor/types";
 import { LuxeImage } from "~/commons/LuxeImage";
 import { hasSharedForm, SharedForm } from "~/commons/SharedForm";
@@ -19,6 +20,7 @@ export interface EstateContactInfo {
 	node: JCRNodeWrapper;
 	isAgent: boolean;
 	name: string;
+	specialty?: string;
 	image?: JCRNodeWrapper;
 	phone?: string;
 	email?: string;
@@ -26,7 +28,8 @@ export interface EstateContactInfo {
 
 /**
  * Who answers for a property: an agent of the agency that holds it, or the agency when it has none.
- * The choice follows the property's identifier, so a property keeps its agent and the agents share the work.
+ * Editors choose the agent on the property. Without a choice, it follows the property's identifier,
+ * so a property keeps its agent and the agents share the work.
  */
 export const useEstateContact = (estate: JCRNodeWrapper): EstateContactInfo | undefined => {
 	const { renderContext } = useServerContext();
@@ -63,11 +66,16 @@ export const useEstateContact = (estate: JCRNodeWrapper): EstateContactInfo | un
 		};
 	}
 
-	const agent = agents[Number.parseInt(estate.getIdentifier().slice(0, 8), 16) % agents.length];
+	const { realtor: chosen } = getNodeProps(estate, ["realtor"]) as EstateProps;
+	const agent =
+		// An agent who left the agency no longer answers for its properties
+		agents.find((node) => node.getIdentifier() === chosen?.getIdentifier()) ??
+		agents[Number.parseInt(estate.getIdentifier().slice(0, 8), 16) % agents.length];
 	server.render.addCacheDependency({ node: agent }, renderContext);
-	const { firstName, lastName, image, phone, email } = getNodeProps(agent, [
+	const { firstName, lastName, specialty, image, phone, email } = getNodeProps(agent, [
 		"firstName",
 		"lastName",
+		"specialty",
 		"image",
 		"phone",
 		"email",
@@ -76,6 +84,7 @@ export const useEstateContact = (estate: JCRNodeWrapper): EstateContactInfo | un
 		node: agent,
 		isAgent: true,
 		name: [firstName, lastName].filter(Boolean).join(" ") || agent.getDisplayableName(),
+		specialty,
 		image,
 		phone,
 		email,
@@ -102,6 +111,7 @@ export const EstateContactCard = ({ contact }: { contact: EstateContactInfo }): 
 				<p className={classes.name}>
 					<a href={buildNodeUrl(contact.node)}>{contact.name}</a>
 				</p>
+				{contact.specialty && <p>{contact.specialty}</p>}
 				{contact.phone && (
 					<p>
 						<a href={`tel:${contact.phone}`}>{contact.phone}</a>

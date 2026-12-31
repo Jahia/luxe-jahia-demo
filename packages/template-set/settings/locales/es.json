@@ -20,6 +20,8 @@
 	"list": {
 		"data": {
 			"agency": "agencia",
+			"area": "zona",
+			"specialty": "especialidad",
 			"yOfExperience": "años de experiencia",
 			"nbRealtor": "número de expertos",
 			"creationDate": "fecha de creación",

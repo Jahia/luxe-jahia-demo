@@ -5,6 +5,7 @@ import { Image } from "design-system";
 interface AnimateClientProps {
 	fullName: string;
 	jobPosition?: string;
+	specialty?: string;
 	image: ImgHTMLAttributes<HTMLImageElement>;
 	videoUrl?: string;
 	currentNodeUrl: string;
@@ -13,6 +14,7 @@ interface AnimateClientProps {
 export default function AnimateClient({
 	fullName,
 	jobPosition,
+	specialty,
 	image,
 	videoUrl,
 	currentNodeUrl,
@@ -65,6 +67,7 @@ export default function AnimateClient({
 			<div className={classes.main}>
 				<h3>{fullName}</h3>
 				{jobPosition && <p className={classes.jobPosition}>{jobPosition}</p>}
+				{specialty && <p className={classes.specialty}>{specialty}</p>}
 			</div>
 		</a>
 	);

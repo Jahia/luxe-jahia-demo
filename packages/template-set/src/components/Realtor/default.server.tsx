@@ -11,7 +11,10 @@ jahiaComponent(
 		name: "default",
 		componentType: "view",
 	},
-	({ firstName, lastName, jobPosition, image: imageNode }: RealtorProps, { currentNode }) => {
+	(
+		{ firstName, lastName, jobPosition, area, specialty, image: imageNode }: RealtorProps,
+		{ currentNode },
+	) => {
 		const { t } = useTranslation();
 		const fullName = [firstName, lastName].filter(Boolean).join(" ");
 
@@ -35,6 +38,8 @@ jahiaComponent(
 					{jobPosition && (
 						<p className={classes.jobPosition}>{jobPositionLanguagesTranslation[jobPosition]}</p>
 					)}
+					{specialty && <p className={classes.specialty}>{specialty}</p>}
+					{area && <p className={classes.specialty}>{area}</p>}
 				</div>
 			</a>
 		);
