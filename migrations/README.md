@@ -16,7 +16,7 @@ Jahia accepts the new version, and no content type or field is removed.
 
 ### From a version built between 1.1.0 and this one
 
-Jahia refuses the new version, because the field `area` of `luxe:realtor` is gone. Install it with `ignoreChecks: true`, then run the script.
+Jahia refuses the new version, because it removes fields, such as `area` of `luxe:realtor`. Install it with `ignoreChecks: true`, then run the script.
 
 | Before                                 | After                                                                                                     |
 | -------------------------------------- | --------------------------------------------------------------------------------------------------------- |
