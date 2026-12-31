@@ -59,7 +59,7 @@
 
 .button:hover:not(:disabled) {
 	background-color: var(--luxe-color-gold, #c29b40);
-	color: white;
+	color: var(--luxe-color-darkBlue, #1b1a4e);
 }
 
 .button:focus {
@@ -78,7 +78,7 @@
 
 .button.active {
 	background-color: var(--luxe-color-gold, #c29b40);
-	color: white;
+	color: var(--luxe-color-darkBlue, #1b1a4e);
 }
 
 .iconButton {
@@ -99,7 +99,7 @@
 
 .ellipsis {
 	padding: 0 0.25rem;
-	color: var(--luxe-color-darkBlue60, #767695);
+	color: var(--luxe-color-darkBlue60, #6b6b8a);
 	user-select: none;
 	font-size: 0.875rem;
 }

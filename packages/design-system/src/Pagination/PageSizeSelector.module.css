@@ -5,7 +5,7 @@
 }
 
 .label {
-	color: var(--luxe-color-darkBlue60, #767695);
+	color: var(--luxe-color-darkBlue60, #6b6b8a);
 	font-size: 0.875rem;
 	white-space: nowrap;
 }

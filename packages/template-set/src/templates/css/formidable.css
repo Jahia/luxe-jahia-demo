@@ -28,7 +28,7 @@
 	--fmdb-step-number-bg: var(--luxe-color-gray);
 	--fmdb-step-number-color: var(--luxe-color-heading);
 	--fmdb-step-active-number-bg: var(--luxe-color-primary);
-	--fmdb-step-active-number-color: var(--luxe-color-gray);
+	--fmdb-step-active-number-color: var(--luxe-color-darkBlue);
 	--fmdb-step-done-number-bg: var(--luxe-color-darkBlue60);
 	--fmdb-step-done-number-color: var(--luxe-body-bg);
 	--fmdb-spinner-color: var(--luxe-color-primary);
@@ -50,15 +50,12 @@
 	--fmdbext-chip-radius: var(--luxe-border-radius);
 	--fmdbext-chip-bg: var(--luxe-body-bg);
 	--fmdbext-chip-on-bg: var(--luxe-color-gold);
-	--fmdbext-chip-on-fg: var(--luxe-color-gray);
+	--fmdbext-chip-on-fg: var(--luxe-color-darkBlue);
 	--fmdbext-focus: var(--luxe-form-control-focus-border);
 	--fmdbext-end-labels-color: var(--luxe-form-muted-color);
 	/* Local tokens */
 	--luxe-form-gap: 1rem;
-	/* The site's secondary colour (#767695) sits at 4.38:1 on white and 4.05:1 on the gray card,
-	   under the 4.5:1 WCAG AA asks of normal text; the form's small muted texts (help, file size,
-	   range labels) get this darker shade of the same hue: 5.13:1 and 4.74:1 */
-	--luxe-form-muted-color: #6b6b8a;
+	--luxe-form-muted-color: var(--luxe-color-darkBlue60);
 	--luxe-form-control-focus-border: #e1cda0;
 	--luxe-form-control-focus-shadow: 0 0 0 0.25rem rgba(var(--luxe-color-primary-rgb), 0.251);
 
@@ -127,7 +124,7 @@
 
 .fmdb-required-indicator {
 	margin-left: 0.2em;
-	color: var(--luxe-color-primary);
+	color: var(--luxe-color-primary-text);
 }
 
 .fmdb-form-help,
@@ -171,7 +168,7 @@
 }
 
 .fmdb-form-control::placeholder {
-	color: var(--luxe-color-darkBlue40);
+	color: var(--luxe-color-darkBlue60);
 	opacity: 1;
 }
 
@@ -219,7 +216,7 @@ select.fmdb-form-control[multiple] {
 	margin: 0 0.75rem 0 0;
 	padding: 0.375rem 0.75rem;
 	font: inherit;
-	color: var(--luxe-color-gray);
+	color: var(--luxe-color-darkBlue);
 	background-color: var(--luxe-color-gold);
 	border: 0;
 	border-right: var(--luxe-border-width) solid var(--luxe-border-color);

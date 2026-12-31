@@ -53,9 +53,9 @@
 	--luxe-dropdown-divider-margin-y: 0.5rem;
 	--luxe-dropdown-box-shadow: var(--luxe-box-shadow);
 	--luxe-dropdown-link-color: var(--luxe-body-color);
-	--luxe-dropdown-link-hover-color: var(--luxe-color-primary);
+	--luxe-dropdown-link-hover-color: var(--luxe-color-primary-text);
 	--luxe-dropdown-link-hover-bg: var(--luxe-tertiary-bg);
-	--luxe-dropdown-link-active-color: #fff;
+	--luxe-dropdown-link-active-color: var(--luxe-color-darkBlue);
 	--luxe-dropdown-link-active-bg: var(--luxe-color-primary);
 	--luxe-dropdown-link-disabled-color: var(--luxe-tertiary-color);
 	--luxe-dropdown-item-padding-x: space_3;

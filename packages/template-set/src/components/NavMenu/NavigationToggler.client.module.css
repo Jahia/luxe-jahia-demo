@@ -94,6 +94,7 @@
 	&:global(.active):after {
 		position: absolute;
 		content: "✦";
+		color: var(--luxe-color-primary);
 		text-align: center;
 		font-size: 16px;
 		bottom: -15px;

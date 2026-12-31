@@ -4,8 +4,8 @@
 
 :root {
 	--luxe-color-darkBlue-rgb: 27, 26, 78;
-	--luxe-color-darkBlue60: #767695;
-	--luxe-color-darkBlue60-rgb: 118, 118, 149;
+	--luxe-color-darkBlue60: #6b6b8a;
+	--luxe-color-darkBlue60-rgb: 107, 107, 138;
 	--luxe-color-darkBlue40: #a4a3b8;
 	--luxe-color-gold-rgb: 194, 155, 64;
 	--luxe-color-gray-rgb: 246, 246, 246;
@@ -28,10 +28,10 @@
 	--luxe-secondary-bg-rgb: var(--luxe-color-gray-rgb);
 	--luxe-tertiary-bg: var(--luxe-color-gray);
 
-	--luxe-link-color: var(--luxe-color-primary);
+	--luxe-link-color: var(--luxe-color-primary-text);
 	--luxe-link-color-rgb: var(--luxe-primary-rgb);
-	--luxe-link-hover-color: rgb(155.2, 124, 51.2);
-	--luxe-link-hover-color-rgb: 155, 124, 51;
+	--luxe-link-hover-color: rgb(108, 82, 22);
+	--luxe-link-hover-color-rgb: 108, 82, 22;
 
 	--luxe-body-color: var(--luxe-color-dark);
 

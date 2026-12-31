@@ -39,7 +39,7 @@
 }
 
 .placeholder {
-	color: #888;
+	color: var(--luxe-color-darkBlue60);
 	font-style: italic;
 	user-select: none;
 }
