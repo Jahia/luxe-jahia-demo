@@ -19,11 +19,14 @@ export const QueryHelper = ({
 		return null;
 	}
 
+	const isSold = query.type === "luxe:estate" && query.status === "sold";
 	// "luxe:estate" cannot be a key: i18next reads ":" as a namespace
-	const type = t(`source.type.${query.type.replace(":", "_")}`, { defaultValue: query.type });
+	const type = isSold
+		? t("source.type.soldEstate")
+		: t(`source.type.${query.type.replace(":", "_")}`, { defaultValue: query.type });
 	const max = Number(query.maxItems) || 0;
 	const categories = query.filter?.filter(Boolean).map((node) => node.getDisplayableName()) ?? [];
-	const criteria = (query.criteria || "jcr:created").replace(":", "_");
+	const criteria = isSold ? "soldOn" : (query.criteria || "jcr:created").replace(":", "_");
 	const text = [
 		max > 0 ? t("source.query.upTo", { max, type }) : t("source.query.all", { type }),
 		categories.length > 0 &&

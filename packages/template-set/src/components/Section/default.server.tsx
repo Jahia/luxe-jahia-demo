@@ -12,8 +12,8 @@ export interface SectionProps {
 	"arrangement"?: "left" | "center" | "right";
 	/** Identifier of the section in the page. Links reach it with `#anchor`. */
 	"anchor"?: string;
-	/** Title shown above the content. `jcr:title` only names the section for editors. */
-	"heading"?: string;
+	/** Shows the title above the content. Without it, the title only names the section for editors. */
+	"showTitle"?: boolean;
 }
 
 jahiaComponent(
@@ -22,11 +22,14 @@ jahiaComponent(
 		name: "default",
 		componentType: "view",
 	},
-	({ arrangement = "center", anchor, heading }: SectionProps, { currentNode }) => {
+	(
+		{ "jcr:title": title, arrangement = "center", anchor, showTitle }: SectionProps,
+		{ currentNode },
+	) => {
 		const sectionContents = getChildNodes(currentNode, 100);
 		return (
 			<Section id={anchor || undefined}>
-				{heading && <HeadingSection title={heading} />}
+				{showTitle && title && <HeadingSection title={title} />}
 				{sectionContents.map((content) => (
 					<Render
 						key={content.getIdentifier()}

@@ -21,7 +21,7 @@
 	"list": {
 		"data": {
 			"agency": "agence",
-			"area": "secteur",
+			"territory": "secteur",
 			"specialty": "spécialité",
 			"yOfExperience": "années d'expérience",
 			"nbRealtor": "nombre d'experts",
@@ -110,8 +110,7 @@
 			},
 			"submit": "rechercher",
 			"empty": "Aucun résultat trouvé.",
-			"resultsHeading": "Résultats de la recherche",
-			"everyArea": "Voir les biens de tous les secteurs"
+			"resultsHeading": "Résultats de la recherche"
 		}
 	},
 	"pagination": {
@@ -215,16 +214,8 @@
 		"GR": "Grèce"
 	},
 	"skipToContent": "Aller au contenu",
-	"area": {
-		"homes_one": "{{count}} bien à vendre",
-		"homes_many": "{{count}} biens à vendre",
-		"homes_other": "{{count}} biens à vendre"
-	},
 	"clientStory": {
 		"agent": "avec {{- agent}}"
-	},
-	"recentSales": {
-		"empty": "Aucun bien vendu pour l'instant. Renseignez « Vendu le » sur un bien pour le voir ici."
 	},
 	"source": {
 		"kind": {
@@ -239,7 +230,9 @@
 			"luxe_blogPost": "articles",
 			"luxe_agency": "agences",
 			"luxe_realtor": "agents",
-			"jnt_page": "pages"
+			"jnt_page": "pages",
+			"soldEstate": "biens vendus",
+			"luxe_clientStory": "témoignages"
 		},
 		"query": {
 			"upTo": "{{max}} {{type}} au maximum",
@@ -257,10 +250,13 @@
 				"j_lastPublished": {
 					"desc": "de la dernière publication à la première",
 					"asc": "de la première publication à la dernière"
+				},
+				"soldOn": {
+					"desc": "de la dernière vente à la première",
+					"asc": "de la première vente à la dernière"
 				}
 			}
 		},
-		"recentSales": "Les derniers biens marqués comme vendus ({{max}} au maximum)",
 		"relatedEstates": "Biens choisis dans cet article",
 		"relatedPosts": "Articles choisis dans cet article",
 		"agencyAgents": "Agents choisis dans cette agence",
@@ -270,7 +266,6 @@
 		"viewingForm": "Ce formulaire s’affiche sur toutes les pages de bien. Une modification ici s’applique à toutes",
 		"agent": "Agent choisi dans ce bloc. Son nom et ses coordonnées se modifient sur l’agent",
 		"featuredEstate": "Bien choisi dans cet en-tête. Son nom et son prix se modifient sur le bien",
-		"areaCount": "Le nombre de biens est compté à partir des biens à vendre",
 		"search": "Biens à vendre qui correspondent à la recherche du visiteur",
 		"estateContact": "Agent choisi sur ce bien. Sinon, un agent de l’agence, ou l’agence"
 	}

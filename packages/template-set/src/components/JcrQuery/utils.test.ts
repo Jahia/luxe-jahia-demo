@@ -85,6 +85,28 @@ describe("buildQuery", () => {
 		expect(normalize(jcrQuery)).toContain("ORDER BY content.[jcr:lastModified] desc");
 	});
 
+	it("lists the homes for sale when no status is set", () => {
+		const { jcrQuery } = build({ type: "luxe:estate" });
+		expect(normalize(jcrQuery)).toContain("AND content.[soldOn] IS NULL");
+	});
+
+	it("lists the last sale first when the homes are sold", () => {
+		const { jcrQuery } = build({
+			type: "luxe:estate",
+			status: "sold",
+			criteria: "jcr:created",
+			sortDirection: "desc",
+		});
+		expect(normalize(jcrQuery)).toContain(
+			"AND content.[soldOn] IS NOT NULL ORDER BY content.[soldOn] desc",
+		);
+	});
+
+	it("ignores the status of a type that is not sold", () => {
+		const { jcrQuery } = build({ status: "sold" });
+		expect(normalize(jcrQuery)).not.toContain("soldOn");
+	});
+
 	it("filters on a single category", () => {
 		const { jcrQuery, warn } = build({ filter: [fakeNode("cat-1")] });
 		expect(normalize(jcrQuery)).toContain("AND ( content.[j:defaultCategory] = 'cat-1')");

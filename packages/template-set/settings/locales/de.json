@@ -21,7 +21,7 @@
 	"list": {
 		"data": {
 			"agency": "Agentur",
-			"area": "Gebiet",
+			"territory": "Gebiet",
 			"specialty": "Spezialgebiet",
 			"yOfExperience": "Jahre Erfahrung",
 			"nbRealtor": "Anzahl der Experten",
@@ -110,7 +110,6 @@
 			},
 			"submit": "suchen",
 			"empty": "Keine Ergebnisse gefunden.",
-			"everyArea": "Immobilien in allen Gebieten zeigen",
 			"resultsHeading": "Suchergebnisse"
 		}
 	},
@@ -215,15 +214,8 @@
 		"GR": "Griechenland"
 	},
 	"skipToContent": "Zum Inhalt springen",
-	"area": {
-		"homes_one": "{{count}} Immobilie zu verkaufen",
-		"homes_other": "{{count}} Immobilien zu verkaufen"
-	},
 	"clientStory": {
 		"agent": "mit {{- agent}}"
-	},
-	"recentSales": {
-		"empty": "Noch keine verkaufte Immobilie. Füllen Sie „Verkauft am“ aus, um sie hier zu zeigen."
 	},
 	"source": {
 		"kind": {
@@ -238,7 +230,9 @@
 			"luxe_blogPost": "Artikel",
 			"luxe_agency": "Agenturen",
 			"luxe_realtor": "Makler",
-			"jnt_page": "Seiten"
+			"jnt_page": "Seiten",
+			"soldEstate": "verkaufte Immobilien",
+			"luxe_clientStory": "Kundenstimmen"
 		},
 		"query": {
 			"upTo": "Bis zu {{max}} {{type}}",
@@ -256,10 +250,13 @@
 				"j_lastPublished": {
 					"desc": "zuletzt veröffentlichte zuerst",
 					"asc": "zuletzt veröffentlichte am Ende"
+				},
+				"soldOn": {
+					"desc": "zuletzt verkaufte zuerst",
+					"asc": "zuletzt verkaufte am Ende"
 				}
 			}
 		},
-		"recentSales": "Die letzten als verkauft markierten Immobilien (höchstens {{max}})",
 		"relatedEstates": "In diesem Artikel ausgewählte Immobilien",
 		"relatedPosts": "In diesem Artikel ausgewählte Artikel",
 		"agencyAgents": "In dieser Agentur ausgewählte Makler",
@@ -269,7 +266,6 @@
 		"viewingForm": "Dieses Formular erscheint auf allen Immobilienseiten. Eine Änderung hier gilt für alle",
 		"agent": "In diesem Block ausgewählter Makler. Name und Kontaktdaten werden beim Makler bearbeitet",
 		"featuredEstate": "In diesem Header ausgewählte Immobilie. Name und Preis werden bei der Immobilie bearbeitet",
-		"areaCount": "Die Anzahl wird aus den angebotenen Immobilien berechnet",
 		"search": "Angebotene Immobilien, die zur Suche des Besuchers passen",
 		"estateContact": "Bei dieser Immobilie ausgewählter Makler. Sonst ein Makler der Agentur oder die Agentur"
 	}

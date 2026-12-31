@@ -6,10 +6,10 @@ import type { RealtorProps } from "./types.js";
 
 /** Who the agent is and how to call them, in two lines. */
 export const AgentLine = ({ agent }: { agent: JCRNodeWrapper }) => {
-	const { firstName, lastName, area, phone } = getNodeProps(agent, [
+	const { firstName, lastName, territory, phone } = getNodeProps(agent, [
 		"firstName",
 		"lastName",
-		"area",
+		"territory",
 		"phone",
 	]) as RealtorProps;
 
@@ -19,7 +19,7 @@ export const AgentLine = ({ agent }: { agent: JCRNodeWrapper }) => {
 				<a href={buildNodeUrl(agent)}>
 					{[firstName, lastName].filter(Boolean).join(" ") || agent.getDisplayableName()}
 				</a>
-				{area && `, ${area}`}
+				{territory && `, ${territory}`}
 			</span>
 			{phone && <a href={telHref(phone)}>{phone}</a>}
 		</p>

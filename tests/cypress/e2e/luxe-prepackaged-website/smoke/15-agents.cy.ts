@@ -3,7 +3,7 @@ import { LUXE_SITE_KEY } from '../../../support/constants'
 const agencies = `/sites/${LUXE_SITE_KEY}/contents/agencies`
 
 describe('Smoke - 15 Agents of the packaged site', () => {
-	it('gives every agent its own fictional phone and email, an area and a specialty', () => {
+	it('gives every agent its own fictional phone and email, a territory and a specialty', () => {
 		const phones: string[] = []
 		const emails: string[] = []
 		cy.request({
@@ -13,7 +13,7 @@ describe('Smoke - 15 Agents of the packaged site', () => {
 			body: {
 				query: `{ jcr(workspace: LIVE) { nodesByQuery(query: "SELECT * FROM [luxe:realtor] WHERE ISDESCENDANTNODE('/sites/${LUXE_SITE_KEY}')") { nodes {
 					name phone: property(name: "phone") { value } email: property(name: "email") { value }
-					area: property(name: "area", language: "fr") { value } specialty: property(name: "specialty", language: "en") { value }
+					territory: property(name: "territory", language: "fr") { value } specialty: property(name: "specialty", language: "en") { value }
 				} } } }`,
 			},
 		}).then(({ body }) => {
@@ -24,7 +24,7 @@ describe('Smoke - 15 Agents of the packaged site', () => {
 				expect(agent.phone.value).to.match(/^(\+33 6 39 98 \d\d \d\d|\+1 \d{3} 555 01\d\d)$/)
 				// ".example" is a reserved domain (RFC 2606)
 				expect(agent.email.value).to.match(/@luxe\.example$/)
-				expect(agent.area.value).not.to.equal('')
+				expect(agent.territory.value).not.to.equal('')
 				expect(agent.specialty.value).not.to.equal('')
 				phones.push(agent.phone.value)
 				emails.push(agent.email.value)

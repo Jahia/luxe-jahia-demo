@@ -1,3 +1,0 @@
-[luxe:banner] > jnt:content, luxemix:luxeLayout, luxemix:cta
- - title (string) primary i18n mandatory
- - text (string, textarea) i18n
