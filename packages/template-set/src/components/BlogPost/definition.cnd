@@ -5,3 +5,5 @@
  - body (string,richtext) i18n mandatory
  - date (date, DatePicker) = now() autocreated mandatory
  - relatedBlogPosts (weakreference) multiple < luxe:blogPost
+ - estatesTitle (string) i18n
+ - relatedEstates (weakreference) multiple < luxe:estate
