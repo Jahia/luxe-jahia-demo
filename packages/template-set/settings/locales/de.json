@@ -220,5 +220,53 @@
 	},
 	"recentSales": {
 		"empty": "Noch keine verkaufte Immobilie. Füllen Sie „Verkauft am“ aus, um sie hier zu zeigen."
+	},
+	"source": {
+		"kind": {
+			"query": "Abfrage",
+			"reference": "Referenz",
+			"shared": "Geteilt"
+		},
+		"contentFolders": "Inhaltsordner",
+		"storedIn": "Gespeichert in: {{location}}",
+		"type": {
+			"luxe_estate": "Immobilien",
+			"luxe_blogPost": "Artikel",
+			"luxe_agency": "Agenturen",
+			"luxe_realtor": "Makler",
+			"jnt_page": "Seiten"
+		},
+		"query": {
+			"upTo": "Bis zu {{max}} {{type}}",
+			"all": "Alle {{type}}",
+			"category": "in der Kategorie {{categories}}",
+			"order": {
+				"jcr_created": {
+					"desc": "neueste zuerst",
+					"asc": "älteste zuerst"
+				},
+				"jcr_lastModified": {
+					"desc": "zuletzt bearbeitete zuerst",
+					"asc": "zuletzt bearbeitete am Ende"
+				},
+				"j_lastPublished": {
+					"desc": "zuletzt veröffentlichte zuerst",
+					"asc": "zuletzt veröffentlichte am Ende"
+				}
+			}
+		},
+		"recentSales": "Die letzten als verkauft markierten Immobilien (höchstens {{max}})",
+		"relatedEstates": "In diesem Artikel ausgewählte Immobilien",
+		"relatedPosts": "In diesem Artikel ausgewählte Artikel",
+		"agencyAgents": "In dieser Agentur ausgewählte Makler",
+		"agencyEstates": "Bis zu {{max}} Immobilien dieser Agentur, neueste zuerst",
+		"agentEstates": "Bis zu {{max}} Immobilien dieses Maklers, oder seiner Agentur, wenn er keine hat",
+		"contactForm": "Dieses Formular erscheint auf allen Makler-, Agentur- und Immobilienseiten. Eine Änderung hier gilt für alle",
+		"viewingForm": "Dieses Formular erscheint auf allen Immobilienseiten. Eine Änderung hier gilt für alle",
+		"agent": "In diesem Block ausgewählter Makler. Name und Kontaktdaten werden beim Makler bearbeitet",
+		"featuredEstate": "In diesem Header ausgewählte Immobilie. Name und Preis werden bei der Immobilie bearbeitet",
+		"areaCount": "Die Anzahl wird aus den angebotenen Immobilien berechnet",
+		"search": "Angebotene Immobilien, die zur Suche des Besuchers passen",
+		"estateContact": "Bei dieser Immobilie ausgewählter Makler. Sonst ein Makler der Agentur oder die Agentur"
 	}
 }

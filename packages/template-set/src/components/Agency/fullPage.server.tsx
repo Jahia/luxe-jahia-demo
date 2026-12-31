@@ -27,6 +27,7 @@ import {
 	type ListRowProps,
 } from "design-system";
 import { LuxeImage } from "~/commons/LuxeImage";
+import { SourceHelper } from "~/commons/SourceHelper";
 import { useTranslation } from "react-i18next";
 import { forSale } from "~/components/Estate/queries";
 
@@ -171,6 +172,11 @@ jahiaComponent(
 				</Section>
 
 				<Section>
+					<SourceHelper
+						kind="reference"
+						text={t("source.agencyAgents")}
+						items={realtors?.filter(Boolean)}
+					/>
 					<HeadingSection title={t("section.heading.experts")} />
 					<Row className={classes.rowRealtors}>
 						{realtors?.filter(Boolean).map((realtor) => (
@@ -181,6 +187,11 @@ jahiaComponent(
 					</Row>
 				</Section>
 				<Section>
+					<SourceHelper
+						kind="query"
+						text={t("source.agencyEstates", { max: MAX_ESTATE })}
+						folder={currentNode}
+					/>
 					<HeadingSection title={t("section.heading.exclusiveAgencyEstates")} />
 					<Row className={classes.rowEstates}>
 						{renderContext.isEditMode() && (

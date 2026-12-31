@@ -221,5 +221,53 @@
 	},
 	"recentSales": {
 		"empty": "Todavía no hay ninguna propiedad vendida. Rellene «Vendida el» para mostrarla aquí."
+	},
+	"source": {
+		"kind": {
+			"query": "Consulta",
+			"reference": "Referencia",
+			"shared": "Compartido"
+		},
+		"contentFolders": "Carpetas de contenido",
+		"storedIn": "Ubicación: {{location}}",
+		"type": {
+			"luxe_estate": "propiedades",
+			"luxe_blogPost": "artículos",
+			"luxe_agency": "agencias",
+			"luxe_realtor": "agentes",
+			"jnt_page": "páginas"
+		},
+		"query": {
+			"upTo": "Hasta {{max}} {{type}}",
+			"all": "Todo el contenido de tipo {{type}}",
+			"category": "en la categoría {{categories}}",
+			"order": {
+				"jcr_created": {
+					"desc": "primero lo más reciente",
+					"asc": "primero lo más antiguo"
+				},
+				"jcr_lastModified": {
+					"desc": "primero lo último editado",
+					"asc": "lo último editado al final"
+				},
+				"j_lastPublished": {
+					"desc": "primero lo último publicado",
+					"asc": "lo último publicado al final"
+				}
+			}
+		},
+		"recentSales": "Las últimas propiedades marcadas como vendidas ({{max}} como máximo)",
+		"relatedEstates": "Propiedades elegidas en este artículo",
+		"relatedPosts": "Artículos elegidos en este artículo",
+		"agencyAgents": "Agentes elegidos en esta agencia",
+		"agencyEstates": "Hasta {{max}} propiedades en venta de esta agencia, primero lo más reciente",
+		"agentEstates": "Hasta {{max}} propiedades en venta de este agente, o de su agencia si no tiene ninguna",
+		"contactForm": "Este formulario aparece en todas las páginas de agente, agencia y propiedad. Un cambio aquí se aplica a todas",
+		"viewingForm": "Este formulario aparece en todas las páginas de propiedad. Un cambio aquí se aplica a todas",
+		"agent": "Agente elegido en este bloque. Su nombre y sus datos de contacto se editan en el agente",
+		"featuredEstate": "Propiedad elegida en este encabezado. Su nombre y su precio se editan en la propiedad",
+		"areaCount": "El número se calcula a partir de las propiedades en venta",
+		"search": "Propiedades en venta que coinciden con la búsqueda del visitante",
+		"estateContact": "Agente elegido en esta propiedad. Si no, un agente de la agencia, o la agencia"
 	}
 }

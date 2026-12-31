@@ -225,5 +225,53 @@
 	},
 	"recentSales": {
 		"empty": "Aucun bien vendu pour l'instant. Renseignez « Vendu le » sur un bien pour le voir ici."
+	},
+	"source": {
+		"kind": {
+			"query": "Requête",
+			"reference": "Référence",
+			"shared": "Partagé"
+		},
+		"contentFolders": "Dossiers de contenu",
+		"storedIn": "Emplacement : {{location}}",
+		"type": {
+			"luxe_estate": "biens",
+			"luxe_blogPost": "articles",
+			"luxe_agency": "agences",
+			"luxe_realtor": "agents",
+			"jnt_page": "pages"
+		},
+		"query": {
+			"upTo": "{{max}} {{type}} au maximum",
+			"all": "Toutes les entrées de type {{type}}",
+			"category": "dans la catégorie {{categories}}",
+			"order": {
+				"jcr_created": {
+					"desc": "du plus récent au plus ancien",
+					"asc": "du plus ancien au plus récent"
+				},
+				"jcr_lastModified": {
+					"desc": "de la dernière modification à la première",
+					"asc": "de la première modification à la dernière"
+				},
+				"j_lastPublished": {
+					"desc": "de la dernière publication à la première",
+					"asc": "de la première publication à la dernière"
+				}
+			}
+		},
+		"recentSales": "Les derniers biens marqués comme vendus ({{max}} au maximum)",
+		"relatedEstates": "Biens choisis dans cet article",
+		"relatedPosts": "Articles choisis dans cet article",
+		"agencyAgents": "Agents choisis dans cette agence",
+		"agencyEstates": "{{max}} biens à vendre de cette agence au maximum, du plus récent au plus ancien",
+		"agentEstates": "{{max}} biens à vendre de cet agent au maximum, ou de son agence s’il n’en a pas",
+		"contactForm": "Ce formulaire s’affiche sur toutes les pages d’agent, d’agence et de bien. Une modification ici s’applique à toutes",
+		"viewingForm": "Ce formulaire s’affiche sur toutes les pages de bien. Une modification ici s’applique à toutes",
+		"agent": "Agent choisi dans ce bloc. Son nom et ses coordonnées se modifient sur l’agent",
+		"featuredEstate": "Bien choisi dans cet en-tête. Son nom et son prix se modifient sur le bien",
+		"areaCount": "Le nombre de biens est compté à partir des biens à vendre",
+		"search": "Biens à vendre qui correspondent à la recherche du visiteur",
+		"estateContact": "Agent choisi sur ce bien. Sinon, un agent de l’agence, ou l’agence"
 	}
 }

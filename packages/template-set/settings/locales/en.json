@@ -224,5 +224,53 @@
 	},
 	"recentSales": {
 		"empty": "No sold home yet. Set \"Sold on\" on a home, and it shows here."
+	},
+	"source": {
+		"kind": {
+			"query": "Query",
+			"reference": "Reference",
+			"shared": "Shared"
+		},
+		"contentFolders": "Content folders",
+		"storedIn": "Stored in: {{location}}",
+		"type": {
+			"luxe_estate": "homes",
+			"luxe_blogPost": "articles",
+			"luxe_agency": "agencies",
+			"luxe_realtor": "agents",
+			"jnt_page": "pages"
+		},
+		"query": {
+			"upTo": "Up to {{max}} {{type}}",
+			"all": "All {{type}}",
+			"category": "in the category {{categories}}",
+			"order": {
+				"jcr_created": {
+					"desc": "newest first",
+					"asc": "oldest first"
+				},
+				"jcr_lastModified": {
+					"desc": "last edited first",
+					"asc": "last edited at the end"
+				},
+				"j_lastPublished": {
+					"desc": "last published first",
+					"asc": "last published at the end"
+				}
+			}
+		},
+		"recentSales": "The {{max}} latest homes marked as sold",
+		"relatedEstates": "Homes chosen in this article",
+		"relatedPosts": "Articles chosen in this article",
+		"agencyAgents": "Agents chosen in this agency",
+		"agencyEstates": "Up to {{max}} homes for sale in this agency, newest first",
+		"agentEstates": "Up to {{max}} homes for sale of this agent, or of their agency when they have none",
+		"contactForm": "This form shows on every agent, agency and property page. A change here shows on all of them",
+		"viewingForm": "This form shows on every property page. A change here shows on all of them",
+		"agent": "Agent chosen in this block. Their name and contact details are edited on the agent",
+		"featuredEstate": "Home chosen in this header. Its name and price are edited on the home",
+		"areaCount": "The number of homes is counted from the homes for sale",
+		"search": "Homes for sale that match the search of the visitor",
+		"estateContact": "Agent chosen on this property. Without one, an agent of the agency, or the agency"
 	}
 }

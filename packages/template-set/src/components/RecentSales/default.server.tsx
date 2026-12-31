@@ -8,6 +8,7 @@ import type { JCRNodeWrapper } from "org.jahia.services.content";
 import { Col, HeadingSection, Row } from "design-system";
 import { useTranslation } from "react-i18next";
 import { recentSalesQuery } from "~/components/Estate/queries";
+import { SourceHelper } from "~/commons/SourceHelper";
 import alert from "~/templates/css/alert.module.css";
 import classes from "./default.module.css";
 import type { RecentSalesProps } from "./types.js";
@@ -30,16 +31,28 @@ jahiaComponent(
 			Number(maxItems) || 3,
 		);
 
+		const helper = (
+			<SourceHelper
+				kind="query"
+				text={t("source.recentSales", { max: Number(maxItems) || 3 })}
+				items={homes as JCRNodeWrapper[]}
+			/>
+		);
+
 		if (homes.length === 0) {
 			return renderContext.isEditMode() ? (
-				<div className={alert.dark} role="alert">
-					{t("recentSales.empty")}
-				</div>
+				<>
+					{helper}
+					<div className={alert.dark} role="alert">
+						{t("recentSales.empty")}
+					</div>
+				</>
 			) : null;
 		}
 
 		return (
 			<>
+				{helper}
 				{title && <HeadingSection title={title} />}
 				<Row className={classes.homes}>
 					{homes.map((home) => (

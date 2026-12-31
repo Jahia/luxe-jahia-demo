@@ -9,6 +9,7 @@ import classes from "./default.module.css";
 import alert from "~/templates/css/alert.module.css";
 import { buildQuery } from "./utils";
 import type { JcrQueryProps } from "./types";
+import { QueryHelper } from "./QueryHelper";
 import { Col, HeadingSection, Row } from "design-system";
 import { useTranslation } from "react-i18next";
 
@@ -55,6 +56,10 @@ jahiaComponent(
 
 		return (
 			<div className={classes.root}>
+				<QueryHelper
+					query={{ type, criteria, sortDirection, maxItems, startNode, filter }}
+					items={queryContent as JCRNodeWrapper[]}
+				/>
 				{title && queryContent && queryContent.length > 0 && <HeadingSection title={title} />}
 				{renderContext.isEditMode() && warn && (
 					<div className={alert.warning} role="alert">

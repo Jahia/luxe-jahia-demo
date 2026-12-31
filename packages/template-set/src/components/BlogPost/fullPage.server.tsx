@@ -3,6 +3,7 @@ import type { BlogPostProps } from "./types.js";
 import classes from "./fullPage.module.css";
 import { Col, Figure, HeadingSection, Row, Section } from "design-system";
 import { LuxeImage } from "~/commons/LuxeImage";
+import { SourceHelper } from "~/commons/SourceHelper";
 import { useTranslation } from "react-i18next";
 
 /* eslint-disable @eslint-react/dom/no-dangerously-set-innerhtml */
@@ -86,6 +87,7 @@ jahiaComponent(
 				</article>
 				{estates.length > 0 && (
 					<Section>
+						<SourceHelper kind="reference" text={t("source.relatedEstates")} items={estates} />
 						<HeadingSection title={estatesTitle || t("section.heading.relatedEstates")} />
 						<Row className={classes.rowRelatedBlogPosts}>
 							{estates.map((node) => (
@@ -98,6 +100,7 @@ jahiaComponent(
 				)}
 				{related.length > 0 && (
 					<Section>
+						<SourceHelper kind="reference" text={t("source.relatedPosts")} items={related} />
 						<HeadingSection title={t("section.heading.relatedBlogPosts")} />
 						<Row className={classes.rowRelatedBlogPosts}>
 							{related.map((node) => {
