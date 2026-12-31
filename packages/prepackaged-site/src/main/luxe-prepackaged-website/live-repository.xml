@@ -17691,7 +17691,7 @@
                                     jcr:lastModifiedBy="pam"
                                     jcr:primaryType="jnt:translation"
                                     jcr:uuid="82c45805-32ba-4de3-b8d5-07dbb99e28cc"
-                                    title="Discover a home that suits your lifestyle."/>
+                                    title="Visit twice: once for the light, once for the noise."/>
                   <j:translation_fr j:lastPublished="2025-02-20T11:01:53.161Z"
                                     j:lastPublishedBy="root"
                                     j:published="true"
@@ -17700,7 +17700,7 @@
                                     jcr:lastModifiedBy="pam"
                                     jcr:primaryType="jnt:translation"
                                     jcr:uuid="3c919cc1-1579-4480-b0a5-cf4aca43b93b"
-                                    title="Trouvez une maison qui convient à votre style de vie."/>
+                                    title="Visitez deux fois : pour la lumière, puis pour le bruit."/>
                </page-header>
                <search-real-estate cssStyle="margin-top:-130px"
                                    j:lastPublished="2025-09-18T09:15:08.758Z"
@@ -17763,7 +17763,7 @@
                                        jcr:lastModifiedBy="pam"
                                        jcr:mixinTypes="mix:title"
                                        jcr:primaryType="jnt:translation"
-                                       jcr:title="Our selection of exceptional properties"
+                                       jcr:title="Homes we would visit again"
                                        jcr:uuid="052601a6-3f9f-4699-81a7-95ba76fbbb0b"/>
                      <j:translation_fr j:lastPublished="2024-04-12T15:17:17.805Z"
                                        j:lastPublishedBy="pam"
@@ -17773,7 +17773,7 @@
                                        jcr:lastModifiedBy="pam"
                                        jcr:mixinTypes="mix:title"
                                        jcr:primaryType="jnt:translation"
-                                       jcr:title="Notre sélection de biens d’exception"
+                                       jcr:title="Les biens que nous irions revoir"
                                        jcr:uuid="376652bc-c823-4a46-aa5c-77590b11e68b"/>
                   </our-selection-of-exceptional-properties>
                   <j:translation_fr j:lastPublished="2025-02-20T11:01:53.161Z"
@@ -17878,7 +17878,7 @@
                                              jcr:lastModifiedBy="root"
                                              jcr:primaryType="luxe:highlightNumber"
                                              jcr:uuid="9fc97ffe-ff66-4cc2-9790-50cc2f0b9c14"
-                                             number="1075">
+                                             number="161">
                            <j:translation_en j:lastPublished="2025-02-20T11:01:49.526Z"
                                              j:lastPublishedBy="root"
                                              j:published="true"
@@ -17887,7 +17887,7 @@
                                              jcr:lastModifiedBy="pam"
                                              jcr:primaryType="jnt:translation"
                                              jcr:uuid="3eeb7454-27f5-4c5e-a663-1c9a0d52b16c"
-                                             text="Offices"/>
+                                             text="Homes for sale"/>
                            <j:translation_fr j:lastPublished="2025-02-20T11:01:53.161Z"
                                              j:lastPublishedBy="root"
                                              j:published="true"
@@ -17896,7 +17896,7 @@
                                              jcr:lastModifiedBy="pam"
                                              jcr:primaryType="jnt:translation"
                                              jcr:uuid="718bdd19-41e0-4b44-8ab3-bdd61036ce3a"
-                                             text="Bureaux"/>
+                                             text="Biens à vendre"/>
                         </nombre-mis-en-avant>
                      </highlight-numbers-cols-col-0>
                      <highlight-numbers-cols-col-1 j:contributeTypes="luxe:highlightNumber"
@@ -17944,7 +17944,7 @@
                                           jcr:lastModifiedBy="root"
                                           jcr:primaryType="luxe:highlightNumber"
                                           jcr:uuid="55324615-7485-46cd-bd32-cfc6e5f5e9df"
-                                          number="106">
+                                          number="8">
                            <j:translation_en j:lastPublished="2025-02-20T11:01:49.526Z"
                                              j:lastPublishedBy="root"
                                              j:published="true"
@@ -17953,7 +17953,7 @@
                                              jcr:lastModifiedBy="pam"
                                              jcr:primaryType="jnt:translation"
                                              jcr:uuid="51e36ec1-9b83-4cbb-97c7-7c7c4a15adc3"
-                                             text="Experts"/>
+                                             text="Agents, each with an area"/>
                            <j:translation_fr j:lastPublished="2025-02-20T11:01:53.161Z"
                                              j:lastPublishedBy="root"
                                              j:published="true"
@@ -17962,7 +17962,7 @@
                                              jcr:lastModifiedBy="pam"
                                              jcr:primaryType="jnt:translation"
                                              jcr:uuid="f3c69903-051f-4934-ae13-c7e43fbc669f"
-                                             text="Experts"/>
+                                             text="Agents, chacun son secteur"/>
                         </highlight-number>
                      </highlight-numbers-cols-col-1>
                      <highlight-numbers-cols-col-2 j:contributeTypes="luxe:highlightNumber"
@@ -18010,7 +18010,7 @@
                                           jcr:lastModifiedBy="root"
                                           jcr:primaryType="luxe:highlightNumber"
                                           jcr:uuid="30aedeb2-a20a-45d8-bb8d-fadec64b947c"
-                                          number="63">
+                                          number="4">
                            <j:translation_en j:lastPublished="2025-02-20T11:01:49.526Z"
                                              j:lastPublishedBy="root"
                                              j:published="true"
@@ -18019,7 +18019,7 @@
                                              jcr:lastModifiedBy="pam"
                                              jcr:primaryType="jnt:translation"
                                              jcr:uuid="5e8291a1-e16d-4867-9c60-4177c44be0dc"
-                                             text="Countries"/>
+                                             text="Agencies on three continents"/>
                            <j:translation_fr j:lastPublished="2025-02-20T11:01:53.161Z"
                                              j:lastPublishedBy="root"
                                              j:published="true"
@@ -18028,7 +18028,7 @@
                                              jcr:lastModifiedBy="pam"
                                              jcr:primaryType="jnt:translation"
                                              jcr:uuid="45580189-04c0-4704-8fea-2f18db6a58df"
-                                             text="Pays"/>
+                                             text="Agences sur trois continents"/>
                         </highlight-number>
                      </highlight-numbers-cols-col-2>
                      <j:translation_fr j:lastPublished="2025-02-20T11:01:53.161Z"
@@ -18090,7 +18090,7 @@
                                   jcr:mixinTypes="jmix:internalLink"
                                   jcr:primaryType="luxe:textIllustrated"
                                   jcr:uuid="d691634d-48a2-41a0-8d0c-bc8e651b102e">
-                     <j:translation_en ctaLabel="Read more to know how to sell"
+                     <j:translation_en ctaLabel="What is my home worth?"
                                        j:lastPublished="2025-09-25T12:41:43.241Z"
                                        j:lastPublishedBy="root"
                                        j:linknode="#/sites/luxe/home/sell"
@@ -18100,9 +18100,9 @@
                                        jcr:lastModifiedBy="root"
                                        jcr:primaryType="jnt:translation"
                                        jcr:uuid="e5467d26-1e61-4e4e-882b-24c1a0ffa641"
-                                       text="&lt;p&gt;Our experts around the world are with you every step of the way. To sell or find your ideal home.&lt;/p&gt;&#xA;"
-                                       title="Personalized consultation"/>
-                     <j:translation_fr ctaLabel="En savoir plus sur la ventre de votre bien"
+                                       text="&lt;p&gt;Your agent knows the street, the building and the price of the last homes sold there. The number still works after you move in, on the day the boiler stops.&lt;/p&gt;"
+                                       title="You keep the same agent, and their number"/>
+                     <j:translation_fr ctaLabel="Combien vaut mon bien ?"
                                        j:lastPublished="2025-09-25T12:41:43.549Z"
                                        j:lastPublishedBy="root"
                                        j:linknode="#/sites/luxe/home/sell"
@@ -18112,8 +18112,8 @@
                                        jcr:lastModifiedBy="root"
                                        jcr:primaryType="jnt:translation"
                                        jcr:uuid="1b705431-d301-41e6-9cfd-f4cb930e430d"
-                                       text="&lt;p&gt;Nos experts &amp;agrave; travers le monde, vous accompagne &amp;agrave; chaque &amp;eacute;tape de votre parcours. Pour vendre ou trouver votre maison id&amp;eacute;ale.&lt;/p&gt;&#xA;"
-                                       title="Un accompagnement personalisé"/>
+                                       text="&lt;p&gt;Votre agent connaît la rue, l'immeuble et le prix des derniers biens vendus à côté. Son numéro répond encore après l'emménagement, le jour où la chaudière s'arrête.&lt;/p&gt;"
+                                       title="Vous gardez le même agent, et son numéro"/>
                   </texte-illustre>
                   <j:translation_en j:lastPublished="2025-02-20T15:09:12.836Z"
                                     j:lastPublishedBy="root"
@@ -18160,7 +18160,7 @@
                                     jcr:title="Life Style"
                                     jcr:uuid="178ead23-2ce2-46d3-a5ce-8e9b53eb92fe"/>
                   <texte-illustre arrangement="left"
-                                  ctaType="none"
+                                  ctaType="internal"
                                   image="#/sites/luxe/files/site/home/boat.jpg"
                                   j:lastPublished="2024-04-08T09:12:19.811Z"
                                   j:lastPublishedBy="pam"
@@ -18170,28 +18170,33 @@
                                   jcr:createdBy="pam"
                                   jcr:lastModified="2024-04-04T14:11:01.481Z"
                                   jcr:lastModifiedBy="pam"
+                                  jcr:mixinTypes="jmix:internalLink"
                                   jcr:primaryType="luxe:textIllustrated"
                                   jcr:uuid="37945005-5942-4ebc-a882-63391d04437b">
-                     <j:translation_fr j:lastPublished="2024-04-04T14:13:39.821Z"
+                     <j:translation_fr ctaLabel="Voir les biens à vendre"
+                                       j:lastPublished="2024-04-04T14:13:39.821Z"
                                        j:lastPublishedBy="pam"
+                                       j:linknode="#/sites/luxe/home/buy"
                                        j:published="true"
                                        jcr:language="fr"
                                        jcr:lastModified="2024-04-04T14:12:57.615Z"
                                        jcr:lastModifiedBy="pam"
                                        jcr:primaryType="jnt:translation"
                                        jcr:uuid="98100eb8-1a54-4267-880a-73aab14a1d0f"
-                                       text="&lt;p&gt;&lt;span style=&#34;white-space:pre-wrap;&#34;&gt;Plongez dans un monde de raffinement où chaque demeure représente un symbole de prestige et de confort, définissant ainsi un nouveau standard pour le luxe immobilier.&lt;/span&gt;&lt;/p&gt;"
-                                       title="Life Style"/>
-                     <j:translation_en j:lastPublished="2024-04-08T09:12:19.811Z"
+                                       text="&lt;p&gt;L'autre moitié, c'est la boulangerie, le trajet de l'école et l'heure où la plage se vide. Nous vous en parlons aussi, avant la signature.&lt;/p&gt;"
+                                       title="La maison n'est que la moitié"/>
+                     <j:translation_en ctaLabel="See the homes for sale"
+                                       j:lastPublished="2024-04-08T09:12:19.811Z"
                                        j:lastPublishedBy="pam"
+                                       j:linknode="#/sites/luxe/home/buy"
                                        j:published="true"
                                        jcr:language="en"
                                        jcr:lastModified="2024-04-05T13:20:47.440Z"
                                        jcr:lastModifiedBy="pam"
                                        jcr:primaryType="jnt:translation"
                                        jcr:uuid="b2a6576c-b4f5-4cb0-af46-84127a6e7ec4"
-                                       text="&lt;p&gt;Step into a refined world where every home stands for prestige and comfort, setting a new standard for luxury real estate.&lt;/p&gt;"
-                                       title="Life Style"/>
+                                       text="&lt;p&gt;The other half is the bakery, the drive to school and the hour when the beach empties. We tell you about those too, before you sign.&lt;/p&gt;"
+                                       title="The house is only half of it"/>
                   </texte-illustre>
                </life-style>
                <featured-blog-post arrangement="center"
@@ -18246,7 +18251,7 @@
                                        jcr:lastModifiedBy="root"
                                        jcr:mixinTypes="mix:title"
                                        jcr:primaryType="jnt:translation"
-                                       jcr:title="Our latest blog posts"
+                                       jcr:title="Notes from our agents"
                                        jcr:uuid="8d0d7fc2-188b-48ed-94bb-8b12c53b1614"/>
                      <j:translation_fr j:lastPublished="2025-02-20T11:01:53.161Z"
                                        j:lastPublishedBy="root"
@@ -18256,7 +18261,7 @@
                                        jcr:lastModifiedBy="root"
                                        jcr:mixinTypes="mix:title"
                                        jcr:primaryType="jnt:translation"
-                                       jcr:title="Nos derniers blog posts"
+                                       jcr:title="Les carnets de nos agents"
                                        jcr:uuid="7659c988-eb0b-48da-977c-eb840b4a32eb"/>
                   </our-latest-blog-posts>
                   <j:translation_fr j:lastPublished="2025-02-20T11:01:53.161Z"
@@ -18294,7 +18299,7 @@
             <j:translation_fr j:lastPublished="2025-09-17T15:46:57.673Z"
                               j:lastPublishedBy="root"
                               j:published="true"
-                              jcr:description="La démo Luxe- Créée avec Jahia"
+                              jcr:description="Des biens à vendre en France, aux États-Unis et en Asie, chacun avec un agent local qui connaît la rue."
                               jcr:language="fr"
                               jcr:lastModified="2025-02-20T15:08:56.950Z"
                               jcr:lastModifiedBy="root"
@@ -18306,7 +18311,7 @@
             <j:translation_en j:lastPublished="2025-09-17T15:46:57.120Z"
                               j:lastPublishedBy="root"
                               j:published="true"
-                              jcr:description="The luxe demo - Create with Jahia"
+                              jcr:description="Homes for sale in France, the United States and Asia, each with a local agent who knows the street."
                               jcr:language="en"
                               jcr:lastModified="2025-09-16T14:38:24.806Z"
                               jcr:lastModifiedBy="root"
@@ -18453,7 +18458,7 @@
                <j:translation_en j:lastPublished="2025-09-16T14:34:54.851Z"
                                  j:lastPublishedBy="root"
                                  j:published="true"
-                                 jcr:description="Sell your property with Luxe Properties: top-tier agents, in-depth market insight and a global network to make your home stand out and sell at its best value."
+                                 jcr:description="Find out what your home is worth. An agent who knows the area calls you within two working days with a first estimate."
                                  jcr:language="en"
                                  jcr:lastModified="2025-09-16T14:27:10.000Z"
                                  jcr:lastModifiedBy="root"
@@ -18495,8 +18500,8 @@
                                        jcr:lastModifiedBy="root"
                                        jcr:primaryType="jnt:translation"
                                        jcr:uuid="477498c9-2e14-465a-824d-c725e1879a65"
-                                       subtitle="Exceptional properties deserve extraordinary realtors."
-                                       title="Sell with us"/>
+                                       subtitle="A first estimate within two working days, from an agent who knows your street."
+                                       title="The price first. The pitch later."/>
                      <j:translation_fr ctaLabel="Estimer mon bien"
                                        j:lastPublished="2025-09-16T14:49:40.357Z"
                                        j:lastPublishedBy="root"
@@ -18507,8 +18512,8 @@
                                        jcr:lastModifiedBy="root"
                                        jcr:primaryType="jnt:translation"
                                        jcr:uuid="623fc2f1-25f4-4281-a55b-ab14012dcc9d"
-                                       subtitle="Des propriétés exceptionnelles demandent des agents d'exception"
-                                       title="Vendez votre bien"/>
+                                       subtitle="Une première estimation sous deux jours ouvrés, par un agent qui connaît votre rue."
+                                       title="Le prix d'abord. Le discours après."/>
                   </page-header>
                   <j:translation_en j:lastPublished="2025-09-16T14:34:54.851Z"
                                     j:lastPublishedBy="root"
@@ -18615,7 +18620,7 @@
                                                 jcr:lastModifiedBy="robin"
                                                 jcr:primaryType="jnt:translation"
                                                 jcr:uuid="e59f1eb3-797e-4c42-8629-65a758b936fc"
-                                                text="&lt;h3 style=&#34;margin-left: 50px; margin-right: 50px;&#34;&gt;Sell your property with Luxe international network&lt;/h3&gt;&#xA;&#xA;&lt;p style=&#34;margin-left: 50px; margin-right: 50px;&#34;&gt;Partner with our local specialists who will design a personalized, full-scale plan for your home, incorporating every possible marketing opportunity.&lt;/p&gt;&#xA;&#xA;&lt;p style=&#34;margin-left: 50px; margin-right: 50px;&#34;&gt;See our special landing pages for &lt;a href=&#34;##cms-context##/{mode}/{lang}/##ref:link1##.html&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34; title=&#34;Castles and stud farms (with sections)&#34;&gt;Castles and Stud Farms&lt;/a&gt;, or &lt;a href=&#34;##cms-context##/{mode}/{lang}/##ref:link2##.html&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34; title=&#34;French Provence&#34;&gt;properties in French Provence&lt;/a&gt;&lt;/p&gt;&#xA;"/>
+                                                text="&lt;h2&gt;What is your home worth?&lt;/h2&gt;&lt;p&gt;Tell us where it is and how large it is. An agent who knows the area calls you within two working days with a price range, and the sales it is based on.&lt;/p&gt;&lt;p&gt;Selling a castle, or a house in the south? See how we sell &lt;a href=&quot;##cms-context##/{mode}/{lang}/##ref:link1##.html&quot; title=&quot;Castles and stud farms&quot;&gt;castles and stud farms&lt;/a&gt; and &lt;a href=&quot;##cms-context##/{mode}/{lang}/##ref:link2##.html&quot; title=&quot;French Provence&quot;&gt;homes in Provence&lt;/a&gt;.&lt;/p&gt;"/>
                               <j:translation_fr j:lastPublished="2025-10-02T14:13:08.625Z"
                                                 j:lastPublishedBy="robin"
                                                 j:published="true"
@@ -18624,7 +18629,7 @@
                                                 jcr:lastModifiedBy="robin"
                                                 jcr:primaryType="jnt:translation"
                                                 jcr:uuid="a226e406-613b-446a-8711-bd1a29c4fbc1"
-                                                text="&lt;h3 style=&#34;margin-left: 50px; margin-right: 50px;&#34;&gt;Vendez votre bien avec le r&amp;eacute;seau international Luxe&lt;/h3&gt;&#xA;&#xA;&lt;p style=&#34;margin-left: 50px; margin-right: 50px;&#34;&gt;Associez-vous &amp;agrave; nos sp&amp;eacute;cialistes locaux qui &amp;eacute;laboreront un plan personnalis&amp;eacute; et complet pour votre maison, int&amp;eacute;grant toutes les opportunit&amp;eacute;s de marketing possibles.&lt;/p&gt;&#xA;&#xA;&lt;p style=&#34;margin-left: 50px; margin-right: 50px;&#34;&gt;Regardez nos pages d&amp;#39;accueil pour les &lt;a href=&#34;##cms-context##/{mode}/{lang}/##ref:link1##.html&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34; title=&#34;La Provence française&#34;&gt;propri&amp;eacute;t&amp;eacute;s en Provence&lt;/a&gt; ainsi que les &lt;a href=&#34;##cms-context##/{mode}/{lang}/##ref:link2##.html&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34; title=&#34;Châteaux et Haras&#34;&gt;ch&amp;acirc;teaux et haras&lt;/a&gt;.&lt;/p&gt;&#xA;"/>
+                                                text="&lt;h2&gt;Combien vaut votre bien ?&lt;/h2&gt;&lt;p&gt;Dites-nous où il se trouve et quelle est sa surface. Un agent qui connaît le secteur vous appelle sous deux jours ouvrés avec une fourchette de prix, et les ventes sur lesquelles elle repose.&lt;/p&gt;&lt;p&gt;Vous vendez un château, ou une maison dans le Sud ? Voyez comment nous vendons les &lt;a href=&quot;##cms-context##/{mode}/{lang}/##ref:link2##.html&quot; title=&quot;Châteaux et haras&quot;&gt;châteaux et haras&lt;/a&gt; et les &lt;a href=&quot;##cms-context##/{mode}/{lang}/##ref:link1##.html&quot; title=&quot;La Provence française&quot;&gt;maisons de Provence&lt;/a&gt;.&lt;/p&gt;"/>
                               <j:referenceInField_text_fr_2 j:fieldName="text_fr"
                                                             j:reference="#/sites/luxe/landing-pages/castles-and-stud-farms"
                                                             jcr:primaryType="jnt:referenceInField"
@@ -18767,7 +18772,7 @@
                                           jcr:lastModifiedBy="root"
                                           jcr:primaryType="jnt:translation"
                                           jcr:uuid="f25744c1-72e6-4b0b-90aa-c12b0c74b982"
-                                          text="&lt;h2 style=&#34;text-align: center;&#34;&gt;Unique properties deserve exceptional realtors&lt;/h2&gt;&#xA;"/>
+                                          text="&lt;h2 style=&quot;text-align: center;&quot;&gt;We write about your home after we have seen it&lt;/h2&gt;"/>
                         <j:translation_fr j:lastPublished="2025-09-16T14:34:58.626Z"
                                           j:lastPublishedBy="root"
                                           j:published="true"
@@ -18776,7 +18781,7 @@
                                           jcr:lastModifiedBy="root"
                                           jcr:primaryType="jnt:translation"
                                           jcr:uuid="b6d213c4-6660-4ef4-a5a7-29726661e3b3"
-                                          text="&lt;h2 data-end=&#34;153&#34; data-start=&#34;88&#34; style=&#34;text-align: center;&#34;&gt;Des propri&amp;eacute;t&amp;eacute;s uniques m&amp;eacute;ritent des conseillers d&amp;rsquo;exception&lt;/h2&gt;&#xA;"/>
+                                          text="&lt;h2 style=&quot;text-align: center;&quot;&gt;Nous écrivons sur votre maison après l'avoir vue&lt;/h2&gt;"/>
                      </rich-text>
                      <rich-text-1 j:lastPublished="2025-09-19T09:20:20.302Z"
                                   j:lastPublishedBy="robin"
@@ -18796,7 +18801,7 @@
                                           jcr:lastModifiedBy="robin"
                                           jcr:primaryType="jnt:translation"
                                           jcr:uuid="04f21b56-4400-4138-b942-030928286405"
-                                          text="&lt;p style=&#34;text-align: center;&#34;&gt;Don&amp;rsquo;t just list your property &amp;mdash; make it stand out.&lt;br /&gt;&#xA;For those who expect a level of service beyond comparison, there&amp;rsquo;s Luxe Properties. Our top-tier agents bring unmatched expertise, presenting your home with exceptional style and precision. We&amp;rsquo;re dedicated to helping you sell at a scale and impact you simply won&amp;rsquo;t experience anywhere else.&lt;/p&gt;&#xA;"/>
+                                          text="&lt;p style=&quot;text-align: center;&quot;&gt;Your agent spends a morning in the house before writing a word about it. They tell you what to repair before the photos, who is likely to buy, and when a viewing is not worth your Saturday.&lt;/p&gt;"/>
                         <j:translation_fr j:lastPublished="2025-09-19T09:20:20.302Z"
                                           j:lastPublishedBy="robin"
                                           j:published="true"
@@ -18805,7 +18810,7 @@
                                           jcr:lastModifiedBy="robin"
                                           jcr:primaryType="jnt:translation"
                                           jcr:uuid="c9d534ec-a90c-4d4a-8c0a-ddbd3dd1ffdf"
-                                          text="&lt;p style=&#34;text-align: center;&#34;&gt;Pour ceux qui attendent un service incomparable, il y a Luxe Properties.&lt;br /&gt;&#xA;Nos agents de premier plan apportent une expertise in&amp;eacute;gal&amp;eacute;e, pr&amp;eacute;sentant votre maison avec un style et une pr&amp;eacute;cision remarquables.&lt;br /&gt;&#xA;Nous nous engageons &amp;agrave; vous aider &amp;agrave; vendre avec une port&amp;eacute;e et un impact que vous ne trouverez nulle part ailleurs.&lt;/p&gt;&#xA;"/>
+                                          text="&lt;p style=&quot;text-align: center;&quot;&gt;Votre agent passe une matinée dans la maison avant d'en écrire un mot. Il vous dit quoi réparer avant les photos, qui a des chances d'acheter, et quand une visite ne vaut pas votre samedi.&lt;/p&gt;"/>
                      </rich-text-1>
                      <j:translation_fr j:lastPublished="2025-09-16T14:34:58.626Z"
                                        j:lastPublishedBy="root"
@@ -18882,7 +18887,7 @@
                                           jcr:lastModifiedBy="root"
                                           jcr:primaryType="jnt:translation"
                                           jcr:uuid="09146b2d-14e2-441d-a1de-dd21bc8dd766"
-                                          text="&lt;h2 style=&#34;text-align: center;&#34;&gt;List Your Home with Luxe International&lt;/h2&gt;&#xA;&#xA;&lt;p style=&#34;text-align: center;&#34;&gt;If you are considering a move anywhere around the globe, it would be our privilege to help you facilitate your best outcome.&lt;/p&gt;&#xA;&#xA;&lt;table align=&#34;center&#34; border=&#34;0&#34; cellpadding=&#34;1&#34; cellspacing=&#34;10&#34; style=&#34;width:90%;&#34;&gt;&#xA; &lt;tbody&gt;&#xA;  &lt;tr&gt;&#xA;   &lt;td style=&#34;text-align: center;&#34;&gt;&lt;img alt=&#34;realtor-02.webp&#34; src=&#34;##doc-context##/{workspace}/##ref:link2##&#34; style=&#34;width: 350px; height: 350px;&#34; /&gt;&lt;/td&gt;&#xA;   &lt;td style=&#34;text-align: center;&#34;&gt;&lt;img alt=&#34;agency-05.webp&#34; src=&#34;##doc-context##/{workspace}/##ref:link3##&#34; style=&#34;width: 350px; height: 350px;&#34; /&gt;&lt;/td&gt;&#xA;  &lt;/tr&gt;&#xA;  &lt;tr&gt;&#xA;   &lt;td&gt;&#xA;   &lt;h3 style=&#34;text-align: center;&#34;&gt;Meet our experts&lt;/h3&gt;&#xA;&#xA;   &lt;p style=&#34;text-align: center;&#34;&gt;Our community of local real estate experts uses in-depth market insight to craft a tailored, all-encompassing strategy for your home. Connect with the agent nearest to you.&lt;/p&gt;&#xA;&#xA;   &lt;p style=&#34;text-align: center;&#34;&gt;&lt;a href=&#34;#valuation&#34;&gt;Connect with us&lt;/a&gt;&lt;/p&gt;&#xA;   &lt;/td&gt;&#xA;   &lt;td&gt;&#xA;   &lt;h3 style=&#34;text-align: center;&#34;&gt;Access to our agencies&lt;/h3&gt;&#xA;&#xA;   &lt;p style=&#34;text-align: center;&#34;&gt;With agencies in every major areas in the world, Luxe can cover your needs, elevate your property and your home selling experience.&lt;/p&gt;&#xA;&#xA;   &lt;p style=&#34;text-align: center;&#34;&gt;&lt;a href=&#34;##cms-context##/{mode}/{lang}/##ref:link1##.html&#34; title=&#34;Agencies&#34;&gt;View agencies&lt;/a&gt;&lt;/p&gt;&#xA;   &lt;/td&gt;&#xA;  &lt;/tr&gt;&#xA; &lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;"/>
+                                          text="&lt;h2 style=&quot;text-align: center;&quot;&gt;Two ways to meet us&lt;/h2&gt;&lt;p style=&quot;text-align: center;&quot;&gt;By phone this week, or at the agency when you are in town.&lt;/p&gt;&lt;table align=&quot;center&quot; border=&quot;0&quot; cellpadding=&quot;1&quot; cellspacing=&quot;10&quot; style=&quot;width:90%;&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style=&quot;text-align: center;&quot;&gt;&lt;img alt=&quot;Robert Fox, director of the Paris agency&quot; src=&quot;##doc-context##/{workspace}/##ref:link2##&quot; style=&quot;width: 350px; height: 350px;&quot; /&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center;&quot;&gt;&lt;img alt=&quot;The meeting room of the Paris agency&quot; src=&quot;##doc-context##/{workspace}/##ref:link3##&quot; style=&quot;width: 350px; height: 350px;&quot; /&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;h3 style=&quot;text-align: center;&quot;&gt;Talk to an agent&lt;/h3&gt;&lt;p style=&quot;text-align: center;&quot;&gt;Eight agents, each with an area they walk every week. Tell us about your home, and the right one calls you.&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;#valuation&quot;&gt;Connect with us&lt;/a&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;h3 style=&quot;text-align: center;&quot;&gt;Visit an agency&lt;/h3&gt;&lt;p style=&quot;text-align: center;&quot;&gt;Paris, New York, Los Angeles and Singapore. The coffee is good, and nobody asks for your budget at the door.&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;##cms-context##/{mode}/{lang}/##ref:link1##.html&quot; title=&quot;View agencies&quot;&gt;View agencies&lt;/a&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;"/>
                         <j:translation_fr j:lastPublished="2025-09-16T14:34:58.626Z"
                                           j:lastPublishedBy="root"
                                           j:published="true"
@@ -18891,7 +18896,7 @@
                                           jcr:lastModifiedBy="root"
                                           jcr:primaryType="jnt:translation"
                                           jcr:uuid="b7381a5a-da34-4b6b-9ea1-fca6764e77c6"
-                                          text="&lt;h2 style=&#34;text-align: center;&#34;&gt;Confiez la vente de votre maison &amp;agrave; Luxe International&lt;/h2&gt;&#xA;&#xA;&lt;p style=&#34;text-align: center;&#34;&gt;Si vous envisagez de d&amp;eacute;m&amp;eacute;nager, o&amp;ugrave; que ce soit dans le monde, ce serait pour nous un privil&amp;egrave;ge de vous accompagner vers le meilleur r&amp;eacute;sultat possible.&lt;/p&gt;&#xA;&#xA;&lt;table align=&#34;center&#34; border=&#34;0&#34; cellpadding=&#34;1&#34; cellspacing=&#34;10&#34; style=&#34;width:90%;&#34;&gt;&#xA; &lt;tbody&gt;&#xA;  &lt;tr&gt;&#xA;   &lt;td style=&#34;text-align: center;&#34;&gt;&lt;img alt=&#34;realtor-02.webp&#34; src=&#34;##doc-context##/{workspace}/##ref:link2##&#34; style=&#34;width: 350px; height: 350px;&#34; /&gt;&lt;/td&gt;&#xA;   &lt;td style=&#34;text-align: center;&#34;&gt;&lt;img alt=&#34;agency-05.webp&#34; src=&#34;##doc-context##/{workspace}/##ref:link3##&#34; style=&#34;width: 350px; height: 350px;&#34; /&gt;&lt;/td&gt;&#xA;  &lt;/tr&gt;&#xA;  &lt;tr&gt;&#xA;   &lt;td&gt;&#xA;   &lt;h3 style=&#34;text-align: center;&#34;&gt;&lt;strong&gt;Rencontrez nos experts&lt;/strong&gt;&lt;/h3&gt;&#xA;&#xA;   &lt;p style=&#34;text-align: center;&#34;&gt;Notre communaut&amp;eacute; de sp&amp;eacute;cialistes locaux de l&amp;rsquo;immobilier s&amp;rsquo;appuie sur une connaissance approfondie du march&amp;eacute; pour concevoir une strat&amp;eacute;gie sur mesure et compl&amp;egrave;te pour votre bien.&lt;/p&gt;&#xA;&#xA;   &lt;p style=&#34;text-align: center;&#34;&gt;&lt;br /&gt;&#xA;   &lt;a href=&#34;#valuation&#34;&gt;Entrez en contact avec l&amp;rsquo;agent le plus proche de vous&lt;/a&gt;.&lt;/p&gt;&#xA;   &lt;/td&gt;&#xA;   &lt;td&gt;&#xA;   &lt;h3 style=&#34;text-align: center;&#34;&gt;&lt;strong&gt;D&amp;eacute;couvrez nos agences&lt;/strong&gt;&lt;/h3&gt;&#xA;&#xA;   &lt;p style=&#34;text-align: center;&#34;&gt;Avec des agences dans toutes les grandes r&amp;eacute;gions du monde, Luxe r&amp;eacute;pond &amp;agrave; vos besoins, valorise votre propri&amp;eacute;t&amp;eacute; et sublime votre exp&amp;eacute;rience de vente.&lt;/p&gt;&#xA;&#xA;   &lt;p style=&#34;text-align: center;&#34;&gt;&amp;nbsp;&lt;/p&gt;&#xA;&#xA;   &lt;p style=&#34;text-align: center;&#34;&gt;&lt;a href=&#34;##cms-context##/{mode}/{lang}/##ref:link1##.html&#34; title=&#34;Agencies&#34;&gt;Voir les agences&lt;/a&gt;&lt;/p&gt;&#xA;   &lt;/td&gt;&#xA;  &lt;/tr&gt;&#xA; &lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&#xA;&lt;p&gt;&amp;nbsp;&lt;/p&gt;&#xA;"/>
+                                          text="&lt;h2 style=&quot;text-align: center;&quot;&gt;Deux façons de nous rencontrer&lt;/h2&gt;&lt;p style=&quot;text-align: center;&quot;&gt;Par téléphone cette semaine, ou à l'agence quand vous passez en ville.&lt;/p&gt;&lt;table align=&quot;center&quot; border=&quot;0&quot; cellpadding=&quot;1&quot; cellspacing=&quot;10&quot; style=&quot;width:90%;&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style=&quot;text-align: center;&quot;&gt;&lt;img alt=&quot;Robert Fox, directeur de l'agence de Paris&quot; src=&quot;##doc-context##/{workspace}/##ref:link2##&quot; style=&quot;width: 350px; height: 350px;&quot; /&gt;&lt;/td&gt;&lt;td style=&quot;text-align: center;&quot;&gt;&lt;img alt=&quot;La salle de réunion de l'agence de Paris&quot; src=&quot;##doc-context##/{workspace}/##ref:link3##&quot; style=&quot;width: 350px; height: 350px;&quot; /&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;h3 style=&quot;text-align: center;&quot;&gt;Parler à un agent&lt;/h3&gt;&lt;p style=&quot;text-align: center;&quot;&gt;Huit agents, chacun avec un secteur parcouru à pied chaque semaine. Parlez-nous de votre bien, et le bon vous appelle.&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;#valuation&quot;&gt;Prendre contact&lt;/a&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;h3 style=&quot;text-align: center;&quot;&gt;Passer à une agence&lt;/h3&gt;&lt;p style=&quot;text-align: center;&quot;&gt;Paris, New York, Los Angeles et Singapour. Le café est bon, et personne ne demande votre budget à la porte.&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;##cms-context##/{mode}/{lang}/##ref:link1##.html&quot; title=&quot;Voir les agences&quot;&gt;Voir les agences&lt;/a&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;"/>
                      </rich-text>
                      <j:translation_fr j:lastPublished="2025-09-16T14:34:58.626Z"
                                        j:lastPublishedBy="root"
@@ -18967,7 +18972,7 @@
                                              jcr:lastModifiedBy="root"
                                              jcr:primaryType="luxe:highlightNumber"
                                              jcr:uuid="b45346cc-0da9-4862-8175-45c0a768276e"
-                                             number="3">
+                                             number="2">
                               <j:translation_en j:lastPublished="2025-09-16T14:34:54.851Z"
                                                 j:lastPublishedBy="root"
                                                 j:published="true"
@@ -18976,7 +18981,7 @@
                                                 jcr:lastModifiedBy="root"
                                                 jcr:primaryType="jnt:translation"
                                                 jcr:uuid="9b5728ef-3365-4942-ad9b-0e1c305375e0"
-                                                text="millions followers"/>
+                                                text="Working days to a first estimate"/>
                               <j:translation_fr j:lastPublished="2025-09-16T14:34:58.626Z"
                                                 j:lastPublishedBy="root"
                                                 j:published="true"
@@ -18985,7 +18990,7 @@
                                                 jcr:lastModifiedBy="root"
                                                 jcr:primaryType="jnt:translation"
                                                 jcr:uuid="bf5108f7-480a-4198-8dee-6b10e4adfd7e"
-                                                text="millions de followers"/>
+                                                text="Jours ouvrés pour une première estimation"/>
                            </highlight-number>
                         </highlight-numbers-cols-col-0>
                         <highlight-numbers-cols-col-1 j:lastPublished="2025-09-16T14:34:58.626Z"
@@ -19009,7 +19014,7 @@
                                              jcr:lastModifiedBy="root"
                                              jcr:primaryType="luxe:highlightNumber"
                                              jcr:uuid="ca7e01ee-2b88-4a66-b81c-cd9dcb1200fa"
-                                             number="1">
+                                             number="8">
                               <j:translation_en j:lastPublished="2025-09-16T14:37:04.157Z"
                                                 j:lastPublishedBy="root"
                                                 j:published="true"
@@ -19018,7 +19023,7 @@
                                                 jcr:lastModifiedBy="root"
                                                 jcr:primaryType="jnt:translation"
                                                 jcr:uuid="5c5a277f-e966-4041-afed-2ab6b3c46da7"
-                                                text="Ranked No.1 agency by Harvard Business Review"/>
+                                                text="Agents, each with an area"/>
                               <j:translation_fr j:lastPublished="2025-09-16T14:37:04.274Z"
                                                 j:lastPublishedBy="root"
                                                 j:published="true"
@@ -19027,7 +19032,7 @@
                                                 jcr:lastModifiedBy="root"
                                                 jcr:primaryType="jnt:translation"
                                                 jcr:uuid="c01fd30b-2061-437a-a381-dd47c60c7f19"
-                                                text="Agence n°1 au classement Harvard Business Review"/>
+                                                text="Agents, chacun son secteur"/>
                            </highlight-number>
                         </highlight-numbers-cols-col-1>
                         <highlight-numbers-cols-col-2 j:lastPublished="2025-09-16T14:34:58.626Z"
@@ -19051,7 +19056,7 @@
                                              jcr:lastModifiedBy="root"
                                              jcr:primaryType="luxe:highlightNumber"
                                              jcr:uuid="2d3ef243-5aaf-4c2b-8a6f-1f97ec4376eb"
-                                             number="54">
+                                             number="4">
                               <j:translation_en j:lastPublished="2025-09-16T14:34:54.851Z"
                                                 j:lastPublishedBy="root"
                                                 j:published="true"
@@ -19060,7 +19065,7 @@
                                                 jcr:lastModifiedBy="root"
                                                 jcr:primaryType="jnt:translation"
                                                 jcr:uuid="3282b95c-4880-4241-9dc7-c3079d48b752"
-                                                text="millions annual visits on luxe website"/>
+                                                text="Agencies on three continents"/>
                               <j:translation_fr j:lastPublished="2025-09-16T14:34:58.626Z"
                                                 j:lastPublishedBy="root"
                                                 j:published="true"
@@ -19069,7 +19074,7 @@
                                                 jcr:lastModifiedBy="root"
                                                 jcr:primaryType="jnt:translation"
                                                 jcr:uuid="257e0576-a30f-4999-8048-d2763c6c9220"
-                                                text="millions de visites annuelles sur notre site"/>
+                                                text="Agences sur trois continents"/>
                            </highlight-number>
                         </highlight-numbers-cols-col-2>
                         <j:translation_fr j:lastPublished="2025-09-16T14:34:58.626Z"
@@ -19118,7 +19123,7 @@
                <j:translation_fr j:lastPublished="2025-09-16T14:34:58.626Z"
                                  j:lastPublishedBy="root"
                                  j:published="true"
-                                 jcr:description="Vendez votre bien avec Luxe Properties : des agents d'exception, une connaissance fine du marché et un réseau international pour valoriser votre propriété."
+                                 jcr:description="Sachez combien vaut votre bien. Un agent qui connaît le secteur vous appelle sous deux jours ouvrés avec une première estimation."
                                  jcr:language="fr"
                                  jcr:lastModified="2025-09-16T14:27:10.000Z"
                                  jcr:lastModifiedBy="root"
