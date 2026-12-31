@@ -43,14 +43,15 @@ const fetchExpectedUrls = (params: Record<string, string[]>, offset = 0, limit =
 						paths: [`/sites/${LUXE_SITE_KEY}`],
 						nodeType: 'luxe:estate',
 						ordering: { property: 'price', orderType: 'DESC' },
-						nodeConstraint:
-							Object.keys(params).length > 0
-								? {
-										all: Object.entries(params).map(([property, values]) => ({
-											any: values.map((value) => ({ property, equals: value })),
-										})),
-									}
-								: null,
+						// A sold home is not in the search
+						nodeConstraint: {
+							all: [
+								{ property: 'soldOn', exists: false },
+								...Object.entries(params).map(([property, values]) => ({
+									any: values.map((value) => ({ property, equals: value })),
+								})),
+							],
+						},
 					},
 					offset,
 					limit,

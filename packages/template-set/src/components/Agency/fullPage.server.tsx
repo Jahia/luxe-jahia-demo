@@ -28,6 +28,7 @@ import {
 } from "design-system";
 import { LuxeImage } from "~/commons/LuxeImage";
 import { useTranslation } from "react-i18next";
+import { forSale } from "~/components/Estate/queries";
 
 const MAX_ESTATE = 6;
 
@@ -82,7 +83,7 @@ jahiaComponent(
 
 		const query = `SELECT *
                        from [luxe:estate] as estate
-                       where isdescendantnode('${currentNodePath}')
+                       where isdescendantnode('${currentNodePath}') and ${forSale()}
                        order by estate.[jcr:created] DESC`;
 		server.render.addCacheDependency(
 			{ flushOnPathMatchingRegexp: `${currentNodePath}/.*` },

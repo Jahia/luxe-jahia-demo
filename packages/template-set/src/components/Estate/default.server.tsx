@@ -3,6 +3,7 @@ import { ClickableCard } from "design-system";
 import { LuxeImage } from "~/commons/LuxeImage";
 import type { EstateProps } from "./types";
 import { useTranslation } from "react-i18next";
+import { formatSale } from "./sale";
 
 jahiaComponent(
 	{
@@ -10,7 +11,10 @@ jahiaComponent(
 		name: "default",
 		componentType: "view",
 	},
-	({ title, price, images, surface, bedrooms }: EstateProps, { currentNode, currentResource }) => {
+	(
+		{ title, price, images, surface, bedrooms, soldOn }: EstateProps,
+		{ currentNode, currentResource },
+	) => {
 		const { t } = useTranslation();
 		const locale = currentResource.getLocale().getLanguage();
 
@@ -38,7 +42,13 @@ jahiaComponent(
 						m<sup>2</sup>
 					</>
 				}
-				footer={price != null ? `${price.toLocaleString(locale)}€` : undefined}
+				footer={
+					soldOn
+						? formatSale(soldOn, locale, t)
+						: price != null
+							? `${price.toLocaleString(locale)}€`
+							: undefined
+				}
 			/>
 		);
 	},

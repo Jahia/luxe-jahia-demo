@@ -12,7 +12,7 @@ jahiaComponent(
 		componentType: "view",
 	},
 	(
-		{ firstName, lastName, jobPosition, area, specialty, image: imageNode }: RealtorProps,
+		{ firstName, lastName, jobPosition, area, specialty, phone, image: imageNode }: RealtorProps,
 		{ currentNode },
 	) => {
 		const { t } = useTranslation();
@@ -40,6 +40,7 @@ jahiaComponent(
 					)}
 					{specialty && <p className={classes.specialty}>{specialty}</p>}
 					{area && <p className={classes.specialty}>{area}</p>}
+					{phone && <p className={classes.specialty}>{phone}</p>}
 				</div>
 			</a>
 		);

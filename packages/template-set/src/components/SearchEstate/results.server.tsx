@@ -22,7 +22,7 @@ jahiaComponent(
 
 			// Declares which request parameters are part of the cache key.
 			// Different values for these parameters will generate separate cache entries.
-			"cache.requestParameters": "country,type,bedrooms,page,limit",
+			"cache.requestParameters": "country,type,bedrooms,state,page,limit",
 
 			// Time-to-live (TTL) for this cached fragment, in seconds.
 			// Here: 600s = 10 minutes, after which the cache entry expires and is recomputed.
@@ -41,7 +41,7 @@ jahiaComponent(
 			// getParameterMap() values are Java String[]: copy them into plain JS
 			// string arrays, otherwise the Island props serializer encodes their
 			// elements as array holes and the client receives [undefined].
-			["country", "type", "bedrooms"].map((param) => [
+			["country", "type", "bedrooms", "state"].map((param) => [
 				param,
 				Array.from(javaParamMap.getOrDefault(param, []), String),
 			]),

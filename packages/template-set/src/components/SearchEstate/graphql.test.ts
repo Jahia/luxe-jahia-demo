@@ -27,7 +27,7 @@ const fakeFetch = (
 };
 
 describe("fetchEstate criteria building", () => {
-	it("queries the site subtree with no constraint when no param is set", () => {
+	it("queries the site subtree for the homes still for sale when no param is set", () => {
 		const { f, calls } = fakeFetch();
 		fetchEstate(f, baseConfig);
 
@@ -35,7 +35,7 @@ describe("fetchEstate criteria building", () => {
 		expect(query.paths).toEqual(["/sites/mysite"]);
 		expect(query.nodeType).toBe("luxe:estate");
 		expect(query.ordering).toEqual({ property: "price", orderType: "DESC" });
-		expect(query.nodeConstraint).toBeNull();
+		expect(query.nodeConstraint).toEqual({ all: [{ property: "soldOn", exists: false }] });
 	});
 
 	it("builds an any-constraint per parameter", () => {
@@ -43,7 +43,10 @@ describe("fetchEstate criteria building", () => {
 		fetchEstate(f, { ...baseConfig, params: { type: ["house"] } });
 
 		expect(calls[0].variables.query.nodeConstraint).toEqual({
-			all: [{ any: [{ property: "type", equals: "house" }] }],
+			all: [
+				{ property: "soldOn", exists: false },
+				{ any: [{ property: "type", equals: "house" }] },
+			],
 		});
 	});
 
@@ -56,6 +59,7 @@ describe("fetchEstate criteria building", () => {
 
 		expect(calls[0].variables.query.nodeConstraint).toEqual({
 			all: [
+				{ property: "soldOn", exists: false },
 				{
 					any: [
 						{ property: "type", equals: "house" },
@@ -72,7 +76,7 @@ describe("fetchEstate criteria building", () => {
 		fetchEstate(f, { ...baseConfig, params: { type: [], bedrooms: [] } });
 
 		const { query } = calls[0].variables;
-		expect(query.nodeConstraint).toBeNull();
+		expect(query.nodeConstraint).toEqual({ all: [{ property: "soldOn", exists: false }] });
 		expect(query.paths).toEqual(["/sites/mysite"]);
 	});
 

@@ -83,6 +83,16 @@ export default function SearchEstateClient({
 		<Section>
 			<Row className={classes.searchRow}>
 				<SearchEstateFormClient onChange={handleFilterChange} params={params} />
+				{/* The form has no field for the area, which comes from a link */}
+				{(params["state"]?.length ?? 0) > 0 && (
+					<button
+						type="button"
+						className={classes.clearArea}
+						onClick={() => handleFilterChange({ ...params, state: [] })}
+					>
+						{t("form.estate.everyArea")}
+					</button>
+				)}
 			</Row>
 
 			{totalPages > 1 && (

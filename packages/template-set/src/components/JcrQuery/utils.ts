@@ -3,6 +3,7 @@ import type { RenderContext } from "org.jahia.services.render";
 import type { JCRNodeWrapper } from "org.jahia.services.content";
 import type { TFunction } from "i18next";
 import { server } from "@jahia/javascript-modules-library";
+import { forSale } from "~/components/Estate/queries";
 
 interface BuildQueryProps {
 	luxeQuery: JcrQueryProps;
@@ -77,9 +78,12 @@ export const buildQuery = ({
 		}, "") || "";
 	const queryExcludeNodes = excludeNodes.trim().length > 0 ? `AND (${excludeNodes})` : "";
 
+	// A sold home stays in the site, but it is not for sale any more
+	const queryStatus = luxeQuery.type === "luxe:estate" ? `AND ${forSale(asContent)}` : "";
+
 	const jcrQuery = `SELECT *
                       FROM [${luxeQuery.type}] AS ${asContent}
-                      WHERE ISDESCENDANTNODE('${descendantPath}') ${queryFilter} ${queryExcludeNodes}
+                      WHERE ISDESCENDANTNODE('${descendantPath}') ${queryFilter} ${queryExcludeNodes} ${queryStatus}
                       ORDER BY ${asContent}.[${criteria}] ${sortDirection}`;
 
 	server.render.addCacheDependency(

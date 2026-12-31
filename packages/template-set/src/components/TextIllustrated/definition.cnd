@@ -2,4 +2,5 @@
  - title (string) primary i18n mandatory
  - text (string,richtext) i18n mandatory
  - image (weakreference, picker[type='image']) mandatory < jmix:image
+ - realtor (weakreference) < 'luxe:realtor'
  - arrangement (string,choicelist[resourceBundle]) = 'left' autocreated < 'right', 'left'

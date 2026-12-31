@@ -108,7 +108,8 @@
 				"country": "Land"
 			},
 			"submit": "suchen",
-			"empty": "Keine Ergebnisse gefunden."
+			"empty": "Keine Ergebnisse gefunden.",
+			"everyArea": "Immobilien in allen Gebieten zeigen"
 		}
 	},
 	"pagination": {
@@ -161,7 +162,9 @@
 			"actions": "Anfrage zu dieser Immobilie",
 			"question": "Eine Frage stellen",
 			"viewing": "Besichtigung anfragen"
-		}
+		},
+		"sold": "Verkauft",
+		"soldIn": "Verkauft im {{date}}"
 	},
 	"link": {
 		"labels": {
@@ -206,5 +209,15 @@
 		"IT": "Italien",
 		"ID": "Indonesien"
 	},
-	"skipToContent": "Zum Inhalt springen"
+	"skipToContent": "Zum Inhalt springen",
+	"area": {
+		"homes_one": "{{count}} Immobilie zu verkaufen",
+		"homes_other": "{{count}} Immobilien zu verkaufen"
+	},
+	"clientStory": {
+		"agent": "mit {{agent}}"
+	},
+	"recentSales": {
+		"empty": "Noch keine verkaufte Immobilie. Füllen Sie „Verkauft am“ aus, um sie hier zu zeigen."
+	}
 }
