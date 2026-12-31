@@ -2,3 +2,4 @@
  - title (string) primary i18n mandatory
  - subtitle (string) i18n
  - image (weakreference, picker[type='image']) < 'jmix:image'
+ - featuredEstate (weakreference) < 'luxe:estate'

@@ -16103,9 +16103,9 @@
                                        jcr:uuid="d08a88b7-ee22-4e00-9984-5ff8395ee57e"
                                        title="Luxury Estate with Infinity Pool – Elainefurt, California"/>
                   </content_1754320390314>
-                  <content_1754320386150 address="82278 Joseph Well Suite 383, Raymondstad, NC 59678"
+                  <content_1754320386150 address="Montecito, Santa Barbara"
                                          bathrooms="5"
-                                         bedrooms="8"
+                                         bedrooms="5"
                                          country="US"
                                          images="#/sites/luxe/files/houses/dominik-pajor-mCQ-ykj6tQk-unsplash.webp"
                                          j:lastPublished="2025-09-29T15:43:53.828Z"
@@ -16119,12 +16119,13 @@
                                          jcr:mixinTypes="jmix:editorialContent jmix:seoHtmlHead"
                                          jcr:primaryType="luxe:estate"
                                          jcr:uuid="1c588575-09ea-4f30-b743-a6bc058d7dc3"
-                                         price="12686361"
-                                         rooms="12"
-                                         state="South Carolina"
-                                         surface="1065"
+                                         options="swimmingPool garden"
+                                         price="8900000"
+                                         rooms="9"
+                                         state="California"
+                                         surface="480"
                                          type="house">
-                     <j:translation_en description="This breathtaking modern estate nestled in the hills of California redefines contemporary luxury. With over 10,000 square feet of living space, the home features soaring ceilings, expansive glass walls, and seamless indoor-outdoor living. The main level includes a grand foyer, formal living room with custom stone fireplace, open-plan gourmet kitchen with professional-grade appliances, and a dining area overlooking the infinity-edge pool. Upstairs, the master suite offers a private terrace, spa-like bathroom, and walk-in closets. The home also includes a fitness center, cinema room, wine cellar, and guest wing. Ideal for those seeking elegance, space, and ultimate privacy."
+                     <j:translation_en description="&lt;p&gt;A single-storey white villa, open to the garden from end to end. Glass doors run the length of the living room and slide back to the pool.&lt;/p&gt;&lt;p&gt;The five bedrooms each have their own bathroom. The lawn and the palm trees screen the terrace from the road, and the beach is ten minutes away by car.&lt;/p&gt;"
                                        j:lastPublished="2025-09-29T15:43:49.671Z"
                                        j:lastPublishedBy="root"
                                        j:published="true"
@@ -16133,8 +16134,8 @@
                                        jcr:lastModifiedBy="robin"
                                        jcr:primaryType="jnt:translation"
                                        jcr:uuid="0e330768-9a20-4b55-9836-41137f998f5d"
-                                       title="Luxury Estate – Kimton, South Carolina"/>
-                     <j:translation_fr description="&lt;p&gt;This breathtaking modern estate nestled in the hills of California redefines contemporary luxury. With over 10,000 square feet of living space, the home features soaring ceilings, expansive glass walls, and seamless indoor-outdoor living. The main level includes a grand foyer, formal living room with custom stone fireplace, open-plan gourmet kitchen with professional-grade appliances, and a dining area overlooking the infinity-edge pool. Upstairs, the master suite offers a private terrace, spa-like bathroom, and walk-in closets. The home also includes a fitness center, cinema room, wine cellar, and guest wing. Ideal for those seeking elegance, space, and ultimate privacy.&lt;/p&gt;&#xA;"
+                                       title="Villa in Santa Barbara"/>
+                     <j:translation_fr description="&lt;p&gt;Une villa blanche de plain-pied, ouverte sur le jardin d'un bout à l'autre. Les baies vitrées longent le séjour et coulissent jusqu'à la piscine.&lt;/p&gt;&lt;p&gt;Les cinq chambres ont chacune leur salle de bains. La pelouse et les palmiers protègent la terrasse des regards, et la plage est à dix minutes en voiture.&lt;/p&gt;"
                                        j:lastPublished="2025-09-29T15:43:53.828Z"
                                        j:lastPublishedBy="root"
                                        j:published="true"
@@ -16143,7 +16144,7 @@
                                        jcr:lastModifiedBy="robin"
                                        jcr:primaryType="jnt:translation"
                                        jcr:uuid="47926a3e-4c00-43d3-9cba-58ea89ee3986"
-                                       title="Propriété de luxe avec Infinity Pool – Kimton, California"/>
+                                       title="Villa à Santa Barbara"/>
                   </content_1754320386150>
                   <content_1754320388197 address="7468 Moore Hill Apt. 098, Lake Leeton, CA 66410"
                                          bathrooms="4"
@@ -17430,7 +17431,7 @@
                jcr:mixinTypes="jmix:seoHtmlHead"
                jcr:primaryType="jnt:page"
                jcr:uuid="2464d6e4-cee2-468d-b181-146889a0fda9"
-               openGraphImage="#/sites/luxe/files/site/home/cover_home.jpg">
+               openGraphImage="#/sites/luxe/files/houses/dominik-pajor-mCQ-ykj6tQk-unsplash.webp">
             <nav brandImage="#/sites/luxe/files/site/logos/logo-luxe.svg"
                  brandImageMobile="#/sites/luxe/files/site/logos/logo-luxe_simple.svg"
                  ctaType="internal"
@@ -17477,7 +17478,8 @@
                   jcr:mixinTypes="jmix:isAreaList"
                   jcr:primaryType="jnt:contentList"
                   jcr:uuid="4e39b52a-4ab9-45cd-8f1f-445f02a9d056">
-               <page-header image="#/sites/luxe/files/site/home/cover_home.jpg"
+               <page-header featuredEstate="#/sites/luxe/contents/agencies/luxe-west-coast/content_1754320386150"
+                            image="#/sites/luxe/files/houses/dominik-pajor-mCQ-ykj6tQk-unsplash.webp"
                             j:lastPublished="2025-02-20T11:01:53.161Z"
                             j:lastPublishedBy="root"
                             j:originWS="default"
