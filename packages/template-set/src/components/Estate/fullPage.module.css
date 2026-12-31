@@ -27,6 +27,6 @@ section .rowDescription {
 
 .price {
 	composes: display_5 from "~/templates/css/global.module.css";
-	color: var(--luxe-color-primary);
+	color: var(--luxe-color-primary-text);
 	font-weight: 500;
 }

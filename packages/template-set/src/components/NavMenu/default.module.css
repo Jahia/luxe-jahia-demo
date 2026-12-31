@@ -6,9 +6,9 @@
 	--luxe-navbar-padding-x: 0;
 	--luxe-navbar-padding-y: 0.5rem;
 	--luxe-navbar-color: var(--luxe-color-darkBlue);
-	--luxe-navbar-hover-color: var(--luxe-color-darkBlue40);
+	--luxe-navbar-hover-color: var(--luxe-color-darkBlue60);
 	--luxe-navbar-disabled-color: rgba(var(--luxe-emphasis-color-rgb), 0.3);
-	--luxe-navbar-active-color: rgba(var(--luxe-color-gold-rgb), 1);
+	--luxe-navbar-active-color: var(--luxe-color-primary-text);
 	--luxe-navbar-brand-padding-y: 0.3125rem;
 	--luxe-navbar-brand-margin-end: 1rem;
 	--luxe-navbar-brand-font-size: 1.25rem;
