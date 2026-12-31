@@ -187,13 +187,13 @@
 		}
 	},
 	"alt": {
-		"estate": "vue du bien immobilier : {{estate}}",
-		"realtor": "portrait de l'agent : {{realtor}}",
-		"agency": "vue de l'agence : {{agency}}",
-		"blog": "illustration du blog : {{blog}}",
-		"logo": "logo de {{siteName}}",
-		"illustration": "illustration de la section : {{title}}",
-		"hero": "image de couverture : {{title}}"
+		"estate": "vue du bien immobilier : {{- estate}}",
+		"realtor": "portrait de l'agent : {{- realtor}}",
+		"agency": "vue de l'agence : {{- agency}}",
+		"blog": "illustration du blog : {{- blog}}",
+		"logo": "logo de {{- siteName}}",
+		"illustration": "illustration de la section : {{- title}}",
+		"hero": "image de couverture : {{- title}}"
 	},
 	"maps": {
 		"error": {
@@ -221,7 +221,7 @@
 		"homes_other": "{{count}} biens à vendre"
 	},
 	"clientStory": {
-		"agent": "avec {{agent}}"
+		"agent": "avec {{- agent}}"
 	},
 	"recentSales": {
 		"empty": "Aucun bien vendu pour l'instant. Renseignez « Vendu le » sur un bien pour le voir ici."
@@ -235,7 +235,7 @@
 		"contentFolders": "Dossiers de contenu",
 		"storedIn": "Emplacement : {{location}}",
 		"type": {
-			"luxe_estate": "biens",
+			"luxe_estate": "biens à vendre",
 			"luxe_blogPost": "articles",
 			"luxe_agency": "agences",
 			"luxe_realtor": "agents",

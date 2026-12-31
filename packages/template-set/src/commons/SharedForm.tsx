@@ -1,13 +1,16 @@
 import {
 	AbsoluteArea,
 	getChildNodes,
+	getNodeProps,
 	Island,
 	server,
 	useServerContext,
 } from "@jahia/javascript-modules-library";
 import type { JSX } from "react";
 import { useTranslation } from "react-i18next";
+import type { JCRNodeWrapper } from "org.jahia.services.content";
 import type { RenderContext } from "org.jahia.services.render";
+import { referencedIds } from "./references";
 import { SourceHelper } from "./SourceHelper";
 import FormDialogClient, { type FormDialogProps } from "./FormDialog.client";
 
@@ -18,7 +21,7 @@ import FormDialogClient, { type FormDialogProps } from "./FormDialog.client";
  */
 export type SharedFormArea = "contactForm" | "viewingForm";
 
-/** Whether editors have put a form in the area. The fragment is flushed when that changes. */
+/** Whether visitors can see a form in the area. The fragment is flushed when that changes. */
 export const hasSharedForm = (area: SharedFormArea, renderContext: RenderContext): boolean => {
 	// getHome() returns null in live until the home page is published
 	const homeNode = renderContext.getSite().getHome();
@@ -30,7 +33,23 @@ export const hasSharedForm = (area: SharedFormArea, renderContext: RenderContext
 		{ flushOnPathMatchingRegexp: `${homeNode.getPath()}/${area}(/.*)?` },
 		renderContext,
 	);
-	return homeNode.hasNode(area) && getChildNodes(homeNode.getNode(area), 1).length > 0;
+	if (!homeNode.hasNode(area)) {
+		return false;
+	}
+
+	const [form] = getChildNodes(homeNode.getNode(area), 1) as JCRNodeWrapper[];
+	if (!form?.isNodeType("fmdb:formReference")) {
+		return Boolean(form);
+	}
+
+	// The reference stays when its form is unpublished or deleted, and shows nothing then
+	const [uuid] = referencedIds(form, "j:node");
+	if (!uuid) {
+		return false;
+	}
+
+	server.render.addCacheDependency({ uuid }, renderContext);
+	return Boolean(getNodeProps(form, ["j:node"])["j:node"]);
 };
 
 interface SharedFormProps extends Omit<FormDialogProps, "children"> {

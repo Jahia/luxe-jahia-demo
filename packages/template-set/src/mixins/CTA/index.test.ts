@@ -11,7 +11,13 @@ vi.mock("@jahia/javascript-modules-library", () => ({
 	buildNodeUrl: (node: { url: string }) => node.url,
 	// Not a real hook factory: this is the vi.mock replacement of the library
 	// eslint-disable-next-line @eslint-react/component-hook-factories
-	useServerContext: () => ({ renderContext: {} }),
+	useServerContext: () => ({
+		renderContext: {},
+		currentNode: {
+			hasProperty: () => true,
+			getProperty: () => ({ isMultiple: () => false, getString: () => "page-id" }),
+		},
+	}),
 	server: { render: { addCacheDependency: (...args: unknown[]) => addCacheDependency(...args) } },
 }));
 
@@ -21,7 +27,10 @@ type CTARenderProps = Parameters<typeof CTA>[0];
 
 const render = (props: CTARenderProps) => renderToStaticMarkup(CTA(props));
 
-const fakePageNode = ({ url = "/cms/render/live/en/sites/luxe/home/buy.html", title = "Buy" } = {}) =>
+const fakePageNode = ({
+	url = "/cms/render/live/en/sites/luxe/home/buy.html",
+	title = "Buy",
+} = {}) =>
 	({
 		url,
 		getPropertyAsString: (prop: string) => (prop === "jcr:title" ? title : ""),
@@ -46,14 +55,14 @@ describe("CTA — internal link", () => {
 		addCacheDependency.mockClear();
 		const node = fakePageNode();
 		render({ "ctaType": "internal", "j:linknode": node, "ctaLabel": "Go" });
-		expect(addCacheDependency).toHaveBeenCalledWith({ node }, {});
+		expect(addCacheDependency).toHaveBeenCalledWith({ uuid: "page-id" }, {});
 	});
 
-	it("renders no href and no cache dependency when the linked node is missing (dangling ref)", () => {
+	it("renders nothing when the linked page is unpublished, and waits for it to come back", () => {
 		addCacheDependency.mockClear();
 		const html = render({ ctaType: "internal", ctaLabel: "Broken" });
-		expect(html).toBe("<a>Broken</a>");
-		expect(addCacheDependency).not.toHaveBeenCalled();
+		expect(html).toBe("");
+		expect(addCacheDependency).toHaveBeenCalledWith({ uuid: "page-id" }, {});
 	});
 });
 
@@ -68,8 +77,11 @@ describe("CTA — external link", () => {
 		expect(html).toBe('<a href="https://example.com" title="Example">Visit</a>');
 	});
 
-	it("renders the label even without a URL", () => {
-		const html = render({ ctaType: "external", ctaLabel: "No URL" });
-		expect(html).toBe("<a>No URL</a>");
+	it("renders nothing without a URL", () => {
+		expect(render({ ctaType: "external", ctaLabel: "No URL" })).toBe("");
+	});
+
+	it("renders nothing without a label", () => {
+		expect(render({ "ctaType": "external", "j:url": "https://example.com" })).toBe("");
 	});
 });

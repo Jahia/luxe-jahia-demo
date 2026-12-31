@@ -1,5 +1,6 @@
 import { buildNodeUrl, getNodeProps } from "@jahia/javascript-modules-library";
 import type { JCRNodeWrapper } from "org.jahia.services.content";
+import { telHref } from "~/commons/telHref";
 import classes from "./AgentLine.module.css";
 import type { RealtorProps } from "./types.js";
 
@@ -20,7 +21,7 @@ export const AgentLine = ({ agent }: { agent: JCRNodeWrapper }) => {
 				</a>
 				{area && `, ${area}`}
 			</span>
-			{phone && <a href={`tel:${phone.replaceAll(" ", "")}`}>{phone}</a>}
+			{phone && <a href={telHref(phone)}>{phone}</a>}
 		</p>
 	);
 };

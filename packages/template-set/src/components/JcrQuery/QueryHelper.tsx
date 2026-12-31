@@ -1,3 +1,4 @@
+import { useServerContext } from "@jahia/javascript-modules-library";
 import type { JCRNodeWrapper } from "org.jahia.services.content";
 import type { JSX } from "react";
 import { useTranslation } from "react-i18next";
@@ -13,7 +14,8 @@ export const QueryHelper = ({
 	items: JCRNodeWrapper[];
 }): JSX.Element | null => {
 	const { t } = useTranslation();
-	if (!query.type) {
+	const { renderContext } = useServerContext();
+	if (!query.type || !renderContext.isEditMode()) {
 		return null;
 	}
 

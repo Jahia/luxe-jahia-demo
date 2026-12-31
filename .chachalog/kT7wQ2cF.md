@@ -1,5 +1,5 @@
 ---
-luxe-jahia-demo: minor
+luxe-jahia-demo: major
 ---
 
 The contact form on agent and agency pages, and on the Sell page of the demo site, is now a Formidable form that editors can change. (#518)

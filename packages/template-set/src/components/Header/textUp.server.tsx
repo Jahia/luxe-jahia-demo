@@ -3,6 +3,10 @@ import { Figure, PageTitle, Row } from "design-system";
 import type { HeaderProps } from "./types.js";
 import classes from "./textUp.module.css";
 import { LuxeImage } from "~/commons/LuxeImage";
+import { SourceHelper } from "~/commons/SourceHelper";
+import { dependOnReferences } from "~/commons/references";
+import { CTA } from "~/mixins/CTA";
+import { FeaturedEstate } from "./FeaturedEstate";
 import { useTranslation } from "react-i18next";
 
 jahiaComponent(
@@ -12,14 +16,37 @@ jahiaComponent(
 		displayName: "Image & Text Up",
 		componentType: "view",
 	},
-	({ title, subtitle, image: imageNode }: HeaderProps) => {
+	(
+		{ title, subtitle, image: imageNode, featuredEstate, ...props }: HeaderProps,
+		{ currentNode, renderContext },
+	) => {
 		const { t } = useTranslation();
+		dependOnReferences(currentNode, "featuredEstate", renderContext);
+		const hasCta = props.ctaType && props.ctaType !== "none";
 
 		return (
 			<header className={classes.header}>
+				{featuredEstate && (
+					<SourceHelper
+						kind="reference"
+						text={t("source.featuredEstate")}
+						items={[featuredEstate]}
+					/>
+				)}
 				{title && (
 					<Row>
 						<PageTitle title={title} description={subtitle} />
+					</Row>
+				)}
+				{(featuredEstate || hasCta) && (
+					<Row>
+						<div className={classes.details}>
+							{featuredEstate && <FeaturedEstate estate={featuredEstate} />}
+							{/* ctaType is undefined on content predating the CTA mixin */}
+							{props.ctaType && props.ctaType !== "none" && (
+								<CTA {...props} className={classes.cta} />
+							)}
+						</div>
 					</Row>
 				)}
 				{imageNode && (

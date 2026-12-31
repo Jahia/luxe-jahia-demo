@@ -1,5 +1,5 @@
 ---
-luxe-jahia-demo: minor
+luxe-jahia-demo: major
 ---
 
 Added Formidable as a dependency, so editors can build forms on a Luxe site. (#517)
