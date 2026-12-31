@@ -29,6 +29,7 @@ export default function SearchEstateFormClient({
 	const estateCountryTranslation = {
 		FR: t("country.FR"),
 		US: t("country.US"),
+		GR: t("country.GR"),
 		ID: t("country.ID"),
 	};
 

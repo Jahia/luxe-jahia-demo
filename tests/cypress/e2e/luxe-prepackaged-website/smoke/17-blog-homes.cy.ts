@@ -9,7 +9,7 @@ const articles = [
 		en: 'See homes in Connecticut and New York',
 		fr: 'Voir les biens dans le Connecticut et à New York',
 	},
-	{ name: 'mykonos', en: 'See homes by the Mediterranean', fr: 'Voir les biens au bord de la Méditerranée' },
+	{ name: 'santorini', en: 'See homes in Santorini', fr: 'Voir les biens à Santorin' },
 	{ name: 'new-york', en: 'See homes in New York', fr: 'Voir les biens à New York' },
 	{ name: 'geneva', en: 'See homes near Geneva', fr: 'Voir les biens près de Genève' },
 	{ name: 'paris', en: 'See homes in Paris', fr: 'Voir les biens à Paris' },
