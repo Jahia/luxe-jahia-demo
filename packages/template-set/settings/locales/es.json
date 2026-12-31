@@ -265,7 +265,7 @@
 		"contactForm": "Este formulario aparece en todas las páginas de agente, agencia y propiedad. Un cambio aquí se aplica a todas",
 		"viewingForm": "Este formulario aparece en todas las páginas de propiedad. Un cambio aquí se aplica a todas",
 		"agent": "Agente elegido en este bloque. Su nombre y sus datos de contacto se editan en el agente",
-		"featuredEstate": "Propiedad elegida en este encabezado. Su nombre y su precio se editan en la propiedad",
+		"featuredEstate": "Propiedad elegida en este encabezado",
 		"search": "Propiedades en venta que coinciden con la búsqueda del visitante",
 		"estateContact": "Agente elegido en esta propiedad. Si no, un agente de la agencia, o la agencia"
 	}

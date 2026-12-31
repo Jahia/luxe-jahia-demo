@@ -265,7 +265,7 @@
 		"contactForm": "Ce formulaire s’affiche sur toutes les pages d’agent, d’agence et de bien. Une modification ici s’applique à toutes",
 		"viewingForm": "Ce formulaire s’affiche sur toutes les pages de bien. Une modification ici s’applique à toutes",
 		"agent": "Agent choisi dans ce bloc. Son nom et ses coordonnées se modifient sur l’agent",
-		"featuredEstate": "Bien choisi dans cet en-tête. Son nom et son prix se modifient sur le bien",
+		"featuredEstate": "Bien choisi dans cet en-tête",
 		"search": "Biens à vendre qui correspondent à la recherche du visiteur",
 		"estateContact": "Agent choisi sur ce bien. Sinon, un agent de l’agence, ou l’agence"
 	}

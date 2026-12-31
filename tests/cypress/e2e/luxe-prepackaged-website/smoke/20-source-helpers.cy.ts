@@ -24,7 +24,7 @@ describe('Smoke - 20 Source helpers', () => {
 				cy.contains(`${helper}[data-source="query"]`, 'Up to 3 homes for sale, in the category Featured')
 					.should('contain', 'Stored in: Content folders › agencies')
 					.scrollIntoView()
-				cy.contains(`${helper}[data-source="reference"]`, 'Home chosen in this header').should('exist')
+				cy.contains(`${helper}[data-source="reference"]`, 'Property chosen in this header').should('exist')
 				cy.contains(`${helper}[data-source="query"]`, 'Up to 3 sold homes, last sold first').should('exist')
 				cy.contains(`${helper}[data-source="query"]`, 'Up to 3 client stories').should(
 					'contain',

@@ -265,7 +265,7 @@
 		"contactForm": "This form shows on every agent, agency and property page. A change here shows on all of them",
 		"viewingForm": "This form shows on every property page. A change here shows on all of them",
 		"agent": "Agent chosen in this block. Their name and contact details are edited on the agent",
-		"featuredEstate": "Home chosen in this header. Its name and price are edited on the home",
+		"featuredEstate": "Property chosen in this header",
 		"search": "Homes for sale that match the search of the visitor",
 		"estateContact": "Agent chosen on this property. Without one, an agent of the agency, or the agency"
 	}
