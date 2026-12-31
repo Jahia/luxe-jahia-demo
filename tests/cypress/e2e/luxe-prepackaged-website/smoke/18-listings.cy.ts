@@ -57,3 +57,26 @@ describe('Smoke - 18 Homes for sale of the packaged site', () => {
 		listings.forEach(({ path, surface }) => expect(surface.longValue, path).to.be.greaterThan(20))
 	})
 })
+
+describe('Smoke - 18 Homes in Santorini', () => {
+	it('finds the homes with the country filter, each with its photos in WebP', () => {
+		cy.visit(`/sites/${LUXE_SITE_KEY}/home/buy.html?country=GR`)
+		cy.get('main h3').should('have.length', 5)
+		cy.contains('main a', 'Cave house with a plunge pool, Oia').click()
+		cy.contains('main', 'Eleanor Pearl').should('exist')
+		cy.get('main img[src*="santorini-oia-cave"]')
+			.should('have.length.at.least', 1)
+			.first()
+			.invoke('attr', 'src')
+			.then((src) => cy.request(src).its('headers.content-type').should('include', 'image/webp'))
+	})
+
+	it('has no page about Mykonos any more', () => {
+		cy.request({ url: `/sites/${LUXE_SITE_KEY}/home/blog/main/blog-posts/mykonos.html`, failOnStatusCode: false })
+			.its('status')
+			.should('eq', 404)
+		cy.request(`/sites/${LUXE_SITE_KEY}/home/blog.html`)
+			.its('body')
+			.should('not.match', /mykonos/i)
+	})
+})

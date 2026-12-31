@@ -14,7 +14,7 @@ const detailPages = [
 	{ label: 'estate', path: `/sites/${LUXE_SITE_KEY}/contents/agencies/luxe-asia/bien-immobilier.html` },
 	{ label: 'realtor', path: `/sites/${LUXE_SITE_KEY}/contents/realtors/fox.html` },
 	{ label: 'agency', path: `/sites/${LUXE_SITE_KEY}/contents/agencies/luxe-asia.html` },
-	{ label: 'blog post', path: `/sites/${LUXE_SITE_KEY}/home/blog/main/blog-posts/mykonos.html` },
+	{ label: 'blog post', path: `/sites/${LUXE_SITE_KEY}/home/blog/main/blog-posts/santorini.html` },
 ]
 
 describe('SEO - 71 Main-resource detail pages', () => {
