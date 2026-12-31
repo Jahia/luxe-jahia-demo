@@ -4,14 +4,15 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import type { JCRNodeWrapper } from "org.jahia.services.content";
 import classes from "./default.module.css";
 import { NavigationToggler } from "~/components/NavMenu/NavigationToggler";
+import { CTA, type CTAProps } from "~/mixins/CTA";
 import { useTranslation } from "react-i18next";
 
-interface Props {
+type Props = {
 	"jcr:title"?: string;
 	"brandText"?: string;
 	"brandImage"?: JCRNodeWrapper;
 	"brandImageMobile"?: JCRNodeWrapper;
-}
+} & CTAProps;
 
 jahiaComponent(
 	{
@@ -23,7 +24,7 @@ jahiaComponent(
 			"cache.mainResource": "true",
 		},
 	},
-	({ brandText, brandImage }: Props, { renderContext }) => {
+	({ brandText, brandImage, ...props }: Props, { renderContext }) => {
 		const { t } = useTranslation();
 		const siteName = renderContext.getSite().getTitle();
 		const home = renderContext.getSite().getHome();
@@ -44,6 +45,8 @@ jahiaComponent(
 						{brandText}
 					</a>
 					<NavigationToggler />
+					{/* ctaType is undefined on content predating the CTA mixin */}
+					{props.ctaType && props.ctaType !== "none" && <CTA {...props} className={classes.cta} />}
 					<LanguageSwitcher />
 				</div>
 			</nav>

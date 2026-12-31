@@ -42,6 +42,7 @@
 	}
 
 	.brand {
+		order: -2;
 		padding-top: var(--luxe-navbar-brand-padding-y);
 		padding-bottom: var(--luxe-navbar-brand-padding-y);
 		margin-right: var(--luxe-navbar-brand-margin-end);
@@ -54,6 +55,19 @@
 		&:focus {
 			color: var(--luxe-navbar-brand-hover-color);
 		}
+	}
+}
+
+/* Outside the collapsed menu, so that it stays reachable on a phone */
+.cta {
+	composes: primary from "~/templates/css/button.module.css";
+	--luxe-btn-color: var(--luxe-color-darkBlue);
+	white-space: nowrap;
+
+	@media (max-width: 991.98px) {
+		order: -1;
+		margin-left: auto;
+		margin-right: space_3;
 	}
 }
 

@@ -22,7 +22,7 @@ type DefinedCTAProps =
 export type CTAProps = { ctaType: "none" } | DefinedCTAProps;
 
 /** Renders a Call to Action (CTA) link. */
-export function CTA(cta: DefinedCTAProps) {
+export function CTA({ className, ...cta }: DefinedCTAProps & { className?: string }) {
 	const { renderContext } = useServerContext();
 	const linkNode = cta.ctaType === "internal" ? cta["j:linknode"] : undefined;
 	if (linkNode) {
@@ -32,6 +32,7 @@ export function CTA(cta: DefinedCTAProps) {
 	}
 	return (
 		<a
+			className={className}
 			href={
 				cta.ctaType === "internal"
 					? cta["j:linknode"] && buildNodeUrl(cta["j:linknode"])
