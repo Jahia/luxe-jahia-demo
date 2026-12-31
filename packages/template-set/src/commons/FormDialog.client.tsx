@@ -8,6 +8,8 @@ export interface FormDialogProps {
 	label: string;
 	title: string;
 	variant?: "primary" | "secondary";
+	/** Class of the button that opens the dialog. */
+	className?: string;
 	/** Values of the hidden fields of the form, by field name. Example: `{ contactFor: "Annette Franklin" }`. */
 	fields?: Record<string, string>;
 	/** The form. */
@@ -20,6 +22,7 @@ export default function FormDialogClient({
 	label,
 	title,
 	variant = "primary",
+	className,
 	fields = defaultFields,
 	children,
 }: FormDialogProps) {
@@ -52,7 +55,7 @@ export default function FormDialogClient({
 		<>
 			<button
 				type="button"
-				className={clsx(classes.btn, variant === "secondary" && classes.secondary)}
+				className={clsx(classes.btn, variant === "secondary" && classes.secondary, className)}
 				onClick={() => setIsOpen(true)}
 			>
 				{label}

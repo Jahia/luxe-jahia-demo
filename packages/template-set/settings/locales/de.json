@@ -184,12 +184,12 @@
 		}
 	},
 	"alt": {
-		"estate": "Ansicht der Immobilie: {{estate}}",
-		"realtor": "Porträt des Maklers: {{realtor}}",
-		"agency": "Ansicht der Agentur: {{agency}}",
-		"blog": "Illustration des Blogs: {{blog}}",
-		"illustration": "Illustration des Abschnitts: {{title}}",
-		"hero": "Titelbild: {{title}}"
+		"estate": "Ansicht der Immobilie: {{- estate}}",
+		"realtor": "Porträt des Maklers: {{- realtor}}",
+		"agency": "Ansicht der Agentur: {{- agency}}",
+		"blog": "Illustration des Blogs: {{- blog}}",
+		"illustration": "Illustration des Abschnitts: {{- title}}",
+		"hero": "Titelbild: {{- title}}"
 	},
 	"maps": {
 		"error": {
@@ -216,7 +216,7 @@
 		"homes_other": "{{count}} Immobilien zu verkaufen"
 	},
 	"clientStory": {
-		"agent": "mit {{agent}}"
+		"agent": "mit {{- agent}}"
 	},
 	"recentSales": {
 		"empty": "Noch keine verkaufte Immobilie. Füllen Sie „Verkauft am“ aus, um sie hier zu zeigen."
@@ -230,7 +230,7 @@
 		"contentFolders": "Inhaltsordner",
 		"storedIn": "Gespeichert in: {{location}}",
 		"type": {
-			"luxe_estate": "Immobilien",
+			"luxe_estate": "Immobilien zum Verkauf",
 			"luxe_blogPost": "Artikel",
 			"luxe_agency": "Agenturen",
 			"luxe_realtor": "Makler",
@@ -259,8 +259,8 @@
 		"relatedEstates": "In diesem Artikel ausgewählte Immobilien",
 		"relatedPosts": "In diesem Artikel ausgewählte Artikel",
 		"agencyAgents": "In dieser Agentur ausgewählte Makler",
-		"agencyEstates": "Bis zu {{max}} Immobilien dieser Agentur, neueste zuerst",
-		"agentEstates": "Bis zu {{max}} Immobilien dieses Maklers, oder seiner Agentur, wenn er keine hat",
+		"agencyEstates": "Bis zu {{max}} Immobilien zum Verkauf in dieser Agentur, neueste zuerst",
+		"agentEstates": "Bis zu {{max}} Immobilien zum Verkauf dieses Maklers, oder seiner Agentur, wenn er keine hat",
 		"contactForm": "Dieses Formular erscheint auf allen Makler-, Agentur- und Immobilienseiten. Eine Änderung hier gilt für alle",
 		"viewingForm": "Dieses Formular erscheint auf allen Immobilienseiten. Eine Änderung hier gilt für alle",
 		"agent": "In diesem Block ausgewählter Makler. Name und Kontaktdaten werden beim Makler bearbeitet",

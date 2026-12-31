@@ -12,6 +12,8 @@ import type { EstateProps } from "./types";
 import type { RealtorProps } from "~/components/Realtor/types";
 import { LuxeImage } from "~/commons/LuxeImage";
 import { SourceHelper } from "~/commons/SourceHelper";
+import { referencedIds } from "~/commons/references";
+import { telHref } from "~/commons/telHref";
 import { hasSharedForm, SharedForm } from "~/commons/SharedForm";
 import agentPlaceholder from "/static/img/agent-placeholder.jpg";
 import agencyPlaceholder from "/static/img/agency-placeholder.jpg";
@@ -36,6 +38,8 @@ export const useEstateContact = (estate: JCRNodeWrapper): EstateContactInfo | un
 	const { renderContext } = useServerContext();
 	// getParent() throws when the agency is not translated in the current language
 	const agencyPath = estate.getPath().slice(0, estate.getPath().lastIndexOf("/"));
+	// Declared before the checks: the contact changes when the agency becomes readable
+	server.render.addCacheDependency({ path: agencyPath }, renderContext);
 	if (!estate.getSession().nodeExists(agencyPath)) {
 		return undefined;
 	}
@@ -45,7 +49,6 @@ export const useEstateContact = (estate: JCRNodeWrapper): EstateContactInfo | un
 		return undefined;
 	}
 
-	server.render.addCacheDependency({ node: agency }, renderContext);
 	const agencyProps = getNodeProps(agency, [
 		"name",
 		"image",
@@ -53,6 +56,11 @@ export const useEstateContact = (estate: JCRNodeWrapper): EstateContactInfo | un
 		"email",
 		"realtors",
 	]) as AgencyProps;
+
+	// An agent who is not published yet has no node, and takes the property once they are
+	for (const uuid of referencedIds(agency, "realtors")) {
+		server.render.addCacheDependency({ uuid }, renderContext);
+	}
 
 	// A deleted reference leaves a null entry in weakreference arrays
 	const agents = agencyProps.realtors?.filter(Boolean) ?? [];
@@ -72,7 +80,6 @@ export const useEstateContact = (estate: JCRNodeWrapper): EstateContactInfo | un
 		// An agent who left the agency no longer answers for its properties
 		agents.find((node) => node.getIdentifier() === chosen?.getIdentifier()) ??
 		agents[Number.parseInt(estate.getIdentifier().slice(0, 8), 16) % agents.length];
-	server.render.addCacheDependency({ node: agent }, renderContext);
 	const { firstName, lastName, specialty, image, phone, email } = getNodeProps(agent, [
 		"firstName",
 		"lastName",
@@ -117,7 +124,7 @@ export const EstateContactCard = ({ contact }: { contact: EstateContactInfo }): 
 					{contact.specialty && <p>{contact.specialty}</p>}
 					{contact.phone && (
 						<p>
-							<a href={`tel:${contact.phone}`}>{contact.phone}</a>
+							<a href={telHref(contact.phone)}>{contact.phone}</a>
 						</p>
 					)}
 					{contact.email && (
@@ -167,12 +174,14 @@ export const EstateActions = ({
 				<SharedForm
 					area="contactForm"
 					variant="secondary"
+					className={classes.action}
 					label={t("estate.contact.question")}
 					title={t("estate.contact.question")}
 					fields={fields}
 				/>
 				<SharedForm
 					area="viewingForm"
+					className={classes.action}
 					label={t("estate.contact.viewing")}
 					title={t("estate.contact.viewing")}
 					fields={fields}

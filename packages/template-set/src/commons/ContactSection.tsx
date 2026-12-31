@@ -3,6 +3,7 @@ import { HeadingSection } from "design-system";
 import { useTranslation } from "react-i18next";
 import classes from "./ContactSection.module.css";
 import { SharedForm } from "./SharedForm";
+import { telHref } from "./telHref";
 
 interface ContactSectionProps {
 	addresses: { address: string; id: string }[];
@@ -35,7 +36,7 @@ export const ContactSection = ({
 				{phone && (
 					<div className={classes.row}>
 						<strong className={classes.label}>{t("section.contact.phone")}</strong>
-						<a href={`tel:${phone}`}>{phone}</a>
+						<a href={telHref(phone)}>{phone}</a>
 					</div>
 				)}
 				{email && (

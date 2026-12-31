@@ -187,13 +187,13 @@
 		}
 	},
 	"alt": {
-		"estate": "view of the real estate : {{estate}}",
-		"realtor": "portrait of the agent : {{realtor}}",
-		"agency": "view of the agency : {{agency}}",
-		"blog": "illustration of the blog : {{blog}}",
-		"logo": "{{siteName}} logo",
-		"illustration": "illustration of the section : {{title}}",
-		"hero": "cover image : {{title}}"
+		"estate": "view of the real estate : {{- estate}}",
+		"realtor": "portrait of the agent : {{- realtor}}",
+		"agency": "view of the agency : {{- agency}}",
+		"blog": "illustration of the blog : {{- blog}}",
+		"logo": "{{- siteName}} logo",
+		"illustration": "illustration of the section : {{- title}}",
+		"hero": "cover image : {{- title}}"
 	},
 	"maps": {
 		"error": {
@@ -220,7 +220,7 @@
 		"homes_other": "{{count}} homes for sale"
 	},
 	"clientStory": {
-		"agent": "with {{agent}}"
+		"agent": "with {{- agent}}"
 	},
 	"recentSales": {
 		"empty": "No sold home yet. Set \"Sold on\" on a home, and it shows here."
@@ -234,7 +234,7 @@
 		"contentFolders": "Content folders",
 		"storedIn": "Stored in: {{location}}",
 		"type": {
-			"luxe_estate": "homes",
+			"luxe_estate": "homes for sale",
 			"luxe_blogPost": "articles",
 			"luxe_agency": "agencies",
 			"luxe_realtor": "agents",

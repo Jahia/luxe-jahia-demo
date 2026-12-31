@@ -3,6 +3,9 @@ import { Figure, Row } from "design-system";
 import type { HeaderProps } from "./types";
 import classes from "./textDown.module.css";
 import { LuxeImage } from "~/commons/LuxeImage";
+import { SourceHelper } from "~/commons/SourceHelper";
+import { CTA } from "~/mixins/CTA";
+import { FeaturedEstate } from "./FeaturedEstate";
 import { useTranslation } from "react-i18next";
 
 jahiaComponent(
@@ -12,11 +15,19 @@ jahiaComponent(
 		displayName: "Image & Text Down",
 		componentType: "view",
 	},
-	({ title, subtitle, image: imageNode }: HeaderProps) => {
+	({ title, subtitle, image: imageNode, featuredEstate, ...props }: HeaderProps) => {
 		const { t } = useTranslation();
+		const hasCta = props.ctaType && props.ctaType !== "none";
 
 		return (
 			<header className={classes.header}>
+				{featuredEstate && (
+					<SourceHelper
+						kind="reference"
+						text={t("source.featuredEstate")}
+						items={[featuredEstate]}
+					/>
+				)}
 				{imageNode && (
 					<Row>
 						<Figure layout="imgFull">
@@ -36,6 +47,17 @@ jahiaComponent(
 					<h1 className={classes.title}>{title}</h1>
 					<p className={classes.hp}>{subtitle}</p>
 				</Row>
+				{(featuredEstate || hasCta) && (
+					<Row>
+						<div className={classes.details}>
+							{featuredEstate && <FeaturedEstate estate={featuredEstate} />}
+							{/* ctaType is undefined on content predating the CTA mixin */}
+							{props.ctaType && props.ctaType !== "none" && (
+								<CTA {...props} className={classes.cta} />
+							)}
+						</div>
+					</Row>
+				)}
 			</header>
 		);
 	},

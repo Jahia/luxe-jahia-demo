@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import { ClickableCard, Col, Image, ProgressiveList } from "design-system";
 import classes from "./SearchResults.module.css";
+import { formatPrice } from "~/components/Estate/price";
 import type { Estate } from "./types.ts";
 import { useTranslation } from "react-i18next";
 
@@ -46,7 +47,7 @@ export default function SearchResultsClient({
 								{node.surface.toLocaleString(locale)} m<sup>2</sup>
 							</>
 						}
-						footer={`${node.price.toLocaleString(locale)}€`}
+						footer={formatPrice(node, locale, t)}
 					/>
 				</Col>
 			)}

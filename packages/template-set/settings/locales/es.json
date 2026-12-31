@@ -184,12 +184,12 @@
 		}
 	},
 	"alt": {
-		"estate": "vista de la propiedad: {{estate}}",
-		"realtor": "retrato del agente: {{realtor}}",
-		"agency": "vista de la agencia: {{agency}}",
-		"blog": "ilustración del blog: {{blog}}",
-		"illustration": "ilustración de la sección: {{title}}",
-		"hero": "imagen de portada: {{title}}"
+		"estate": "vista de la propiedad: {{- estate}}",
+		"realtor": "retrato del agente: {{- realtor}}",
+		"agency": "vista de la agencia: {{- agency}}",
+		"blog": "ilustración del blog: {{- blog}}",
+		"illustration": "ilustración de la sección: {{- title}}",
+		"hero": "imagen de portada: {{- title}}"
 	},
 	"maps": {
 		"error": {
@@ -217,7 +217,7 @@
 		"homes_other": "{{count}} propiedades en venta"
 	},
 	"clientStory": {
-		"agent": "con {{agent}}"
+		"agent": "con {{- agent}}"
 	},
 	"recentSales": {
 		"empty": "Todavía no hay ninguna propiedad vendida. Rellene «Vendida el» para mostrarla aquí."
@@ -231,7 +231,7 @@
 		"contentFolders": "Carpetas de contenido",
 		"storedIn": "Ubicación: {{location}}",
 		"type": {
-			"luxe_estate": "propiedades",
+			"luxe_estate": "propiedades en venta",
 			"luxe_blogPost": "artículos",
 			"luxe_agency": "agencias",
 			"luxe_realtor": "agentes",

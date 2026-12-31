@@ -71,8 +71,8 @@
 		width: auto;
 	}
 
-	/* Two buttons side by side on a phone */
-	button {
+	/* Two buttons side by side on a phone. The dialogs are in here too, with buttons of their own */
+	.action {
 		--luxe-btn-font-size: 1rem;
 		height: 100%;
 	}

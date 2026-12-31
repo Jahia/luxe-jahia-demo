@@ -61,7 +61,6 @@
 /* Outside the collapsed menu, so that it stays reachable on a phone */
 .cta {
 	composes: primary from "~/templates/css/button.module.css";
-	--luxe-btn-color: var(--luxe-color-darkBlue);
 	white-space: nowrap;
 
 	@media (max-width: 991.98px) {

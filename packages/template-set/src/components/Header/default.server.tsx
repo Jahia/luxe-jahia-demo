@@ -1,32 +1,11 @@
-import {
-	buildNodeUrl,
-	getNodeProps,
-	jahiaComponent,
-	server,
-	useServerContext,
-} from "@jahia/javascript-modules-library";
-import type { JCRNodeWrapper } from "org.jahia.services.content";
+import { jahiaComponent } from "@jahia/javascript-modules-library";
 import type { HeaderProps } from "./types";
-import type { EstateProps } from "~/components/Estate/types";
+import { FeaturedEstate } from "./FeaturedEstate";
 import classes from "./default.module.css";
 import { LuxeImage } from "~/commons/LuxeImage";
 import { CTA } from "~/mixins/CTA";
 import { SourceHelper } from "~/commons/SourceHelper";
 import { useTranslation } from "react-i18next";
-
-const FeaturedEstate = ({ estate }: { estate: JCRNodeWrapper }) => {
-	const { renderContext, currentResource } = useServerContext();
-	server.render.addCacheDependency({ node: estate }, renderContext);
-	const { title, price } = getNodeProps(estate, ["title", "price"]) as EstateProps;
-	const locale = currentResource.getLocale().toString().replace("_", "-");
-
-	return (
-		<p className={classes.featured}>
-			<a href={buildNodeUrl(estate)}>{title ?? estate.getDisplayableName()}</a>
-			{price != null && <span>{price.toLocaleString(locale)} €</span>}
-		</p>
-	);
-};
 
 jahiaComponent(
 	{

@@ -72,22 +72,10 @@ jahiaComponent(
 				};
 			},
 		);
-		const queryRefinement = refByNode.reduce((refinement, agencyNode, index) => {
-			if (index === 0) {
-				refinement = `WHERE ${forSale()} AND (`;
-			}
-
-			if (index > 0) {
-				refinement = `${refinement}  OR `;
-			}
-
-			return `${refinement} isdescendantnode('${agencyNode.getPath()}')${index === refByNode.length - 1 ? ")" : ""}`;
-		}, "");
-
-		const query = `SELECT *
-									 FROM [luxe:estate] AS estate
-										 ${queryRefinement}
-									 ORDER BY estate.[jcr:created] DESC`;
+		// The page of a home ignores an agent who left its agency, so this list does too
+		const inAgencies = `${forSale()} AND (${refByNode
+			.map((agencyNode) => `isdescendantnode(estate, '${agencyNode.getPath()}')`)
+			.join(" OR ")})`;
 
 		refByNode.forEach((agencyNode) => {
 			server.render.addCacheDependency({ node: agencyNode }, renderContext);
@@ -97,19 +85,16 @@ jahiaComponent(
 			);
 		});
 
-		// No agency → no WHERE clause: the query would list every estate in the
-		// whole repository, across sites. Skip it entirely.
-		const agencyEstates = () =>
-			refByNode.length ? getNodesByJCRQuery(currentNode.getSession(), query, MAX_ESTATE) : [];
-
-		const ownEstates = getNodesByJCRQuery(
-			currentNode.getSession(),
-			`SELECT * FROM [luxe:estate] AS estate
-			 WHERE estate.[realtor] = '${currentNode.getIdentifier()}' AND ${forSale()}
-			 ORDER BY estate.[jcr:created] DESC`,
-			MAX_ESTATE,
-		);
-		const estates = ownEstates.length ? ownEstates : agencyEstates();
+		const findEstates = (condition: string) =>
+			getNodesByJCRQuery(
+				currentNode.getSession(),
+				`SELECT * FROM [luxe:estate] AS estate WHERE ${condition} ORDER BY estate.[jcr:created] DESC`,
+				MAX_ESTATE,
+			);
+		const ownEstates = refByNode.length
+			? findEstates(`estate.[realtor] = '${currentNode.getIdentifier()}' AND ${inAgencies}`)
+			: [];
+		const estates = ownEstates.length || !refByNode.length ? ownEstates : findEstates(inAgencies);
 
 		const spokenLanguagesTranslation = {
 			fr: t("list.data.spokenLanguage.fr"),

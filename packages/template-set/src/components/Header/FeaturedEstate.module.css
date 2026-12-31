@@ -1,0 +1,7 @@
+.featured {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0 16px;
+	margin: 16px 0 0;
+}

@@ -21,7 +21,10 @@ type CTARenderProps = Parameters<typeof CTA>[0];
 
 const render = (props: CTARenderProps) => renderToStaticMarkup(CTA(props));
 
-const fakePageNode = ({ url = "/cms/render/live/en/sites/luxe/home/buy.html", title = "Buy" } = {}) =>
+const fakePageNode = ({
+	url = "/cms/render/live/en/sites/luxe/home/buy.html",
+	title = "Buy",
+} = {}) =>
 	({
 		url,
 		getPropertyAsString: (prop: string) => (prop === "jcr:title" ? title : ""),
@@ -49,10 +52,10 @@ describe("CTA — internal link", () => {
 		expect(addCacheDependency).toHaveBeenCalledWith({ node }, {});
 	});
 
-	it("renders no href and no cache dependency when the linked node is missing (dangling ref)", () => {
+	it("renders nothing when the linked node is missing (dangling ref)", () => {
 		addCacheDependency.mockClear();
 		const html = render({ ctaType: "internal", ctaLabel: "Broken" });
-		expect(html).toBe("<a>Broken</a>");
+		expect(html).toBe("");
 		expect(addCacheDependency).not.toHaveBeenCalled();
 	});
 });
@@ -68,8 +71,11 @@ describe("CTA — external link", () => {
 		expect(html).toBe('<a href="https://example.com" title="Example">Visit</a>');
 	});
 
-	it("renders the label even without a URL", () => {
-		const html = render({ ctaType: "external", ctaLabel: "No URL" });
-		expect(html).toBe("<a>No URL</a>");
+	it("renders nothing without a URL", () => {
+		expect(render({ ctaType: "external", ctaLabel: "No URL" })).toBe("");
+	});
+
+	it("renders nothing without a label", () => {
+		expect(render({ "ctaType": "external", "j:url": "https://example.com" })).toBe("");
 	});
 });

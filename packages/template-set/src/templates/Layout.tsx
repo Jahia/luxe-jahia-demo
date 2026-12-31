@@ -10,6 +10,7 @@ import {
 	useServerContext,
 } from "@jahia/javascript-modules-library";
 import CopyrightYearClient from "./CopyrightYear.client";
+import { summarize } from "./description";
 import "./css/global.module.css";
 import "./css/formidable.css";
 import type { JCRNodeWrapper } from "org.jahia.services.content";
@@ -238,6 +239,10 @@ interface SeoMetaTagsProps {
 	// jcr:title can be absent at runtime — the view falls back on the display name
 	"jcr:title"?: string;
 	"jcr:description"?: string;
+	/** The text of a home, an agent or an agency. */
+	"description"?: string;
+	/** The text of an article. */
+	"body"?: string;
 	"openGraphImage"?: JCRNodeWrapper;
 	"seoKeywords"?: string[];
 }
@@ -259,16 +264,22 @@ const SeoMetaTags = (): JSX.Element | null => {
 
 	const {
 		"jcr:title": seoTitle,
-		"jcr:description": seoDescription,
+		"jcr:description": writtenDescription,
+		description,
+		body,
 		openGraphImage,
 		seoKeywords,
 	}: SeoMetaTagsProps = getNodeProps(currentNode, [
 		"jcr:title",
 		"jcr:description",
+		"description",
+		"body",
 		"openGraphImage",
 		"seoKeywords",
 	]) as SeoMetaTagsProps;
 
+	// Editors can write the description. Without one, the content says what it is about
+	const seoDescription = writtenDescription || summarize(description || body || "");
 	const locale = currentResource.getLocale().getLanguage();
 	const absOgImageUrl = openGraphImage?.getAbsoluteUrl(renderContext.getRequest());
 	let openGraphImageSizes: { "j:width"?: number; "j:height"?: number } = {};

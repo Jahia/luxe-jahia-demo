@@ -20,3 +20,19 @@
 		padding-bottom: space_4;
 	}
 }
+
+.details {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px 32px;
+	align-items: center;
+	margin-block: 16px;
+
+	p {
+		margin: 0;
+	}
+}
+
+.cta {
+	composes: primary from "~/templates/css/button.module.css";
+}

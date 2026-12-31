@@ -21,9 +21,9 @@ jahiaComponent(
 			<>
 				{realtor && <SourceHelper kind="reference" text={t("source.agent")} items={[realtor]} />}
 				<figure className={classes.story}>
-					<blockquote>{quote}</blockquote>
+					{quote && <blockquote>{quote}</blockquote>}
 					<figcaption>
-						<strong>{author}</strong>
+						{author && <strong>{author}</strong>}
 						{detail && <span>{detail}</span>}
 						{realtor && agent && (
 							<a href={buildNodeUrl(realtor)}>{t("clientStory.agent", { agent })}</a>

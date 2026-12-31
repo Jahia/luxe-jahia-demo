@@ -7,7 +7,6 @@
 }
 
 section .btn {
-	--luxe-btn-color: var(--luxe-color-darkBlue);
 	--luxe-btn-padding-y: 0.5rem;
 	--luxe-btn-padding-x: 1rem;
 	--luxe-btn-font-size: 1.25rem;

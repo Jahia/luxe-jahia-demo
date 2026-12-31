@@ -31,7 +31,7 @@
 }
 
 .searchButton {
-	color: #fff;
+	color: var(--luxe-color-darkBlue);
 	border: none;
 	gap: 24px;
 	border-radius: 8px;

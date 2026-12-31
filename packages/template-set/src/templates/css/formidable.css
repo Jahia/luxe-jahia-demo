@@ -531,7 +531,7 @@ select.fmdb-form-control[multiple] {
 }
 
 .fmdb-btn-primary {
-	--luxe-btn-color: var(--luxe-color-gray);
+	--luxe-btn-color: var(--luxe-color-darkBlue);
 	--luxe-btn-bg: var(--luxe-color-gold);
 	--luxe-btn-border-color: var(--luxe-color-gold);
 	--luxe-btn-hover-color: var(--luxe-color-darkBlue);

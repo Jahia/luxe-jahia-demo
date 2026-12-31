@@ -3,7 +3,7 @@ import { ClickableCard } from "design-system";
 import { LuxeImage } from "~/commons/LuxeImage";
 import type { EstateProps } from "./types";
 import { useTranslation } from "react-i18next";
-import { formatSale } from "./sale";
+import { formatPrice } from "./price";
 
 jahiaComponent(
 	{
@@ -42,13 +42,7 @@ jahiaComponent(
 						m<sup>2</sup>
 					</>
 				}
-				footer={
-					soldOn
-						? formatSale(soldOn, locale, t)
-						: price != null
-							? `${price.toLocaleString(locale)}€`
-							: undefined
-				}
+				footer={formatPrice({ price, soldOn }, locale, t)}
 			/>
 		);
 	},

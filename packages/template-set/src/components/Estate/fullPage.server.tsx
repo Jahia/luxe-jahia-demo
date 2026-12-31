@@ -12,7 +12,7 @@ import placeholder from "/static/img/img-placeholder.jpg";
 import { Col, List, type ListRowProps, PageTitle, Row, Section } from "design-system";
 import { useTranslation } from "react-i18next";
 import { EstateActions, EstateContactCard, useEstateContact } from "./EstateContact";
-import { formatSale } from "./sale";
+import { formatPrice } from "./price";
 
 /* eslint-disable @eslint-react/dom/no-dangerously-set-innerhtml */
 jahiaComponent(
@@ -41,12 +41,7 @@ jahiaComponent(
 		const { t } = useTranslation();
 		const locale = currentResource.getLocale().getLanguage();
 		const alt = t("alt.estate", { estate: title });
-		// The price of a sale is between the buyer and the seller
-		const formattedPrice = soldOn
-			? formatSale(soldOn, locale, t)
-			: price == null
-				? undefined
-				: `${price.toLocaleString(locale)} €`;
+		const formattedPrice = formatPrice({ price, soldOn }, locale, t);
 		const contact = useEstateContact(currentNode);
 
 		// The gallery is an island, so it receives serializable props: getImageProps is the tier
