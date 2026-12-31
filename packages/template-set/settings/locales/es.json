@@ -52,6 +52,7 @@
 			"logout": "cerrar sesión",
 			"badCreds": "nombre de usuario o contraseña incorrectos",
 			"username": "nombre de usuario",
+			"usernamePlaceholder": "robin",
 			"password": "contraseña",
 			"rememberMe": "recuérdame",
 			"liveWorkspace": "en vivo",
@@ -109,7 +110,8 @@
 			},
 			"submit": "buscar",
 			"empty": "No se encontraron resultados.",
-			"everyArea": "Ver las propiedades de todas las zonas"
+			"everyArea": "Ver las propiedades de todas las zonas",
+			"resultsHeading": "Resultados de la búsqueda"
 		}
 	},
 	"pagination": {
@@ -175,7 +177,8 @@
 	"query": {
 		"noResult": "ningún resultado devuelto para esta consulta",
 		"catIsMissing": "una categoría fue eliminada o falta, por favor revisa la consulta: '{{queryName}}'",
-		"excludeIsMissing": "un nodo excluido fue eliminado o falta, por favor revisa la consulta: '{{queryName}}'"
+		"excludeIsMissing": "un nodo excluido fue eliminado o falta, por favor revisa la consulta: '{{queryName}}'",
+		"typeIsMissing": "ningún tipo de contenido definido, por favor completa la consulta: '{{queryName}}'"
 	},
 	"page": {
 		"relatedContent": {
@@ -189,7 +192,8 @@
 		"agency": "vista de la agencia: {{- agency}}",
 		"blog": "ilustración del blog: {{- blog}}",
 		"illustration": "ilustración de la sección: {{- title}}",
-		"hero": "imagen de portada: {{- title}}"
+		"hero": "imagen de portada: {{- title}}",
+		"logo": "logo de {{- siteName}}"
 	},
 	"maps": {
 		"error": {

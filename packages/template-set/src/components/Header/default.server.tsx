@@ -5,6 +5,7 @@ import classes from "./default.module.css";
 import { LuxeImage } from "~/commons/LuxeImage";
 import { CTA } from "~/mixins/CTA";
 import { SourceHelper } from "~/commons/SourceHelper";
+import { dependOnReferences } from "~/commons/references";
 import { useTranslation } from "react-i18next";
 
 jahiaComponent(
@@ -13,8 +14,12 @@ jahiaComponent(
 		name: "default",
 		componentType: "view",
 	},
-	({ title, image: imageNode, featuredEstate, ...props }: HeaderProps) => {
+	(
+		{ title, image: imageNode, featuredEstate, ...props }: HeaderProps,
+		{ currentNode, renderContext },
+	) => {
 		const { t } = useTranslation();
+		dependOnReferences(currentNode, "featuredEstate", renderContext);
 
 		return (
 			<>

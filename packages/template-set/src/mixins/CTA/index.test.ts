@@ -11,7 +11,13 @@ vi.mock("@jahia/javascript-modules-library", () => ({
 	buildNodeUrl: (node: { url: string }) => node.url,
 	// Not a real hook factory: this is the vi.mock replacement of the library
 	// eslint-disable-next-line @eslint-react/component-hook-factories
-	useServerContext: () => ({ renderContext: {} }),
+	useServerContext: () => ({
+		renderContext: {},
+		currentNode: {
+			hasProperty: () => true,
+			getProperty: () => ({ isMultiple: () => false, getString: () => "page-id" }),
+		},
+	}),
 	server: { render: { addCacheDependency: (...args: unknown[]) => addCacheDependency(...args) } },
 }));
 
@@ -49,14 +55,14 @@ describe("CTA — internal link", () => {
 		addCacheDependency.mockClear();
 		const node = fakePageNode();
 		render({ "ctaType": "internal", "j:linknode": node, "ctaLabel": "Go" });
-		expect(addCacheDependency).toHaveBeenCalledWith({ node }, {});
+		expect(addCacheDependency).toHaveBeenCalledWith({ uuid: "page-id" }, {});
 	});
 
-	it("renders nothing when the linked node is missing (dangling ref)", () => {
+	it("renders nothing when the linked page is unpublished, and waits for it to come back", () => {
 		addCacheDependency.mockClear();
 		const html = render({ ctaType: "internal", ctaLabel: "Broken" });
 		expect(html).toBe("");
-		expect(addCacheDependency).not.toHaveBeenCalled();
+		expect(addCacheDependency).toHaveBeenCalledWith({ uuid: "page-id" }, {});
 	});
 });
 

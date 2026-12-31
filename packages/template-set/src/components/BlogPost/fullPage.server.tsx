@@ -1,8 +1,9 @@
-import { jahiaComponent, Render, server } from "@jahia/javascript-modules-library";
+import { jahiaComponent, Render } from "@jahia/javascript-modules-library";
 import type { BlogPostProps } from "./types.js";
 import classes from "./fullPage.module.css";
 import { Col, Figure, HeadingSection, Row, Section } from "design-system";
 import { LuxeImage } from "~/commons/LuxeImage";
+import { dependOnReferences } from "~/commons/references";
 import { SourceHelper } from "~/commons/SourceHelper";
 import { useTranslation } from "react-i18next";
 
@@ -43,13 +44,12 @@ jahiaComponent(
 					})
 				: null;
 
+		dependOnReferences(currentNode, "relatedBlogPosts", renderContext);
+		dependOnReferences(currentNode, "relatedEstates", renderContext);
 		// A deleted reference leaves a null entry in weakreference arrays
 		const related = relatedBlogPosts?.filter(Boolean).slice(0, 3) ?? [];
 		const estates = (relatedEstates?.filter(Boolean) ?? [])
-			.filter((estate) => {
-				server.render.addCacheDependency({ node: estate }, renderContext);
-				return !estate.hasProperty("soldOn");
-			})
+			.filter((estate) => !estate.hasProperty("soldOn"))
 			.slice(0, 3);
 
 		return (

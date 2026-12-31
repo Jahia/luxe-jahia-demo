@@ -77,13 +77,11 @@ jahiaComponent(
 			.map((agencyNode) => `isdescendantnode(estate, '${agencyNode.getPath()}')`)
 			.join(" OR ")})`;
 
-		refByNode.forEach((agencyNode) => {
-			server.render.addCacheDependency({ node: agencyNode }, renderContext);
-			server.render.addCacheDependency(
-				{ flushOnPathMatchingRegexp: `${agencyNode.getPath()}/.*` },
-				renderContext,
-			);
-		});
+		// Every agency: the agent can join one that does not reference it yet
+		server.render.addCacheDependency(
+			{ flushOnPathMatchingRegexp: `${renderContext.getSite().getPath()}/contents/agencies/.*` },
+			renderContext,
+		);
 
 		const findEstates = (condition: string) =>
 			getNodesByJCRQuery(

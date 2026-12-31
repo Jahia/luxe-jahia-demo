@@ -1,5 +1,6 @@
-import { buildNodeUrl, server, useServerContext } from "@jahia/javascript-modules-library";
+import { buildNodeUrl, useServerContext } from "@jahia/javascript-modules-library";
 import type { JCRNodeWrapper } from "org.jahia.services.content";
+import { dependOnReferences } from "~/commons/references";
 
 /* Type when `ctaType` is not set to `none`. */
 type DefinedCTAProps =
@@ -23,13 +24,12 @@ export type CTAProps = { ctaType: "none" } | DefinedCTAProps;
 
 /** Renders a Call to Action (CTA) link. It renders nothing without a target or a label. */
 export function CTA({ className, ...cta }: DefinedCTAProps & { className?: string }) {
-	const { renderContext } = useServerContext();
+	const { currentNode, renderContext } = useServerContext();
 	const linkNode = cta.ctaType === "internal" ? cta["j:linknode"] : undefined;
-	if (linkNode) {
-		// The cached fragment reads the linked page's title and URL: flush it
-		// when that page changes (rename, move, title edit).
-		server.render.addCacheDependency({ node: linkNode }, renderContext);
+	if (cta.ctaType === "internal") {
+		dependOnReferences(currentNode, "j:linknode", renderContext);
 	}
+
 	const href = linkNode ? buildNodeUrl(linkNode) : cta["j:url"];
 	const label = cta.ctaLabel || linkNode?.getPropertyAsString("jcr:title");
 	if (!href || !label) {

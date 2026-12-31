@@ -4,6 +4,7 @@ import type { HeaderProps } from "./types";
 import classes from "./textDown.module.css";
 import { LuxeImage } from "~/commons/LuxeImage";
 import { SourceHelper } from "~/commons/SourceHelper";
+import { dependOnReferences } from "~/commons/references";
 import { CTA } from "~/mixins/CTA";
 import { FeaturedEstate } from "./FeaturedEstate";
 import { useTranslation } from "react-i18next";
@@ -15,8 +16,12 @@ jahiaComponent(
 		displayName: "Image & Text Down",
 		componentType: "view",
 	},
-	({ title, subtitle, image: imageNode, featuredEstate, ...props }: HeaderProps) => {
+	(
+		{ title, subtitle, image: imageNode, featuredEstate, ...props }: HeaderProps,
+		{ currentNode, renderContext },
+	) => {
 		const { t } = useTranslation();
+		dependOnReferences(currentNode, "featuredEstate", renderContext);
 		const hasCta = props.ctaType && props.ctaType !== "none";
 
 		return (

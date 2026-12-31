@@ -21,7 +21,7 @@ describe('Smoke - 20 Source helpers', () => {
 	it('names the query, the references and their folders on the homepage', () => {
 		inPageBuilder('pages/home', (body) => {
 			body.within(() => {
-				cy.contains(`${helper}[data-source="query"]`, 'Up to 3 homes, in the category Featured')
+				cy.contains(`${helper}[data-source="query"]`, 'Up to 3 homes for sale, in the category Featured')
 					.should('contain', 'Stored in: Content folders › agencies')
 					.scrollIntoView()
 				cy.contains(`${helper}[data-source="reference"]`, 'Home chosen in this header').should('exist')

@@ -52,6 +52,7 @@
 			"logout": "Abmelden",
 			"badCreds": "Benutzername oder Passwort falsch",
 			"username": "Benutzername",
+			"usernamePlaceholder": "robin",
 			"password": "Passwort",
 			"rememberMe": "angemeldet bleiben",
 			"liveWorkspace": "live",
@@ -109,7 +110,8 @@
 			},
 			"submit": "suchen",
 			"empty": "Keine Ergebnisse gefunden.",
-			"everyArea": "Immobilien in allen Gebieten zeigen"
+			"everyArea": "Immobilien in allen Gebieten zeigen",
+			"resultsHeading": "Suchergebnisse"
 		}
 	},
 	"pagination": {
@@ -175,7 +177,8 @@
 	"query": {
 		"noResult": "für diese Abfrage wurden keine Ergebnisse zurückgegeben",
 		"catIsMissing": "eine Kategorie wurde entfernt oder fehlt, bitte überprüfen Sie die Abfrage: '{{queryName}}'",
-		"excludeIsMissing": "ein ausgeschlossener Knoten wurde entfernt oder fehlt, bitte überprüfen Sie die Abfrage: '{{queryName}}'"
+		"excludeIsMissing": "ein ausgeschlossener Knoten wurde entfernt oder fehlt, bitte überprüfen Sie die Abfrage: '{{queryName}}'",
+		"typeIsMissing": "Kein Inhaltstyp festgelegt, bitte vervollständigen Sie die Abfrage: '{{queryName}}'"
 	},
 	"page": {
 		"relatedContent": {
@@ -189,7 +192,8 @@
 		"agency": "Ansicht der Agentur: {{- agency}}",
 		"blog": "Illustration des Blogs: {{- blog}}",
 		"illustration": "Illustration des Abschnitts: {{- title}}",
-		"hero": "Titelbild: {{- title}}"
+		"hero": "Titelbild: {{- title}}",
+		"logo": "{{- siteName}} Logo"
 	},
 	"maps": {
 		"error": {

@@ -18,12 +18,27 @@ const entities: Record<string, string> = {
 	sup2: "²",
 	laquo: "«",
 	raquo: "»",
+	oelig: "œ",
+	OElig: "Œ",
+	aelig: "æ",
+	AElig: "Æ",
+	szlig: "ß",
+	aring: "å",
+	oslash: "ø",
+	deg: "°",
+	sup3: "³",
+	iquest: "¿",
+	iexcl: "¡",
 };
+
+/** The character of a numeric entity, or the entity itself when no character has this code. */
+const character = (entity: string, code: number) =>
+	code <= 0x10_ff_ff ? String.fromCodePoint(code) : entity;
 
 const decode = (text: string) =>
 	text
-		.replaceAll(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
-		.replaceAll(/&#x([\da-f]+);/gi, (_, code) => String.fromCodePoint(Number.parseInt(code, 16)))
+		.replaceAll(/&#(\d+);/g, (entity, code) => character(entity, Number(code)))
+		.replaceAll(/&#x([\da-f]+);/gi, (entity, code) => character(entity, Number.parseInt(code, 16)))
 		.replaceAll(/&([a-z]+)(?:grave|acute|circ|uml|cedil|tilde);/gi, (entity) => {
 			const [, letter, accent] = /&([a-z])([a-z]+);/i.exec(entity)!;
 			const mark = {
