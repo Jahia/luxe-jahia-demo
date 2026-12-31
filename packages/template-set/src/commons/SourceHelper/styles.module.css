@@ -1,0 +1,29 @@
+/* An authoring aid: it stays neutral, so that nobody takes it for a part of the page */
+.helper {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 0.75rem;
+	align-items: baseline;
+	margin-block-end: 0.75rem;
+	padding: 0.5rem 0.75rem;
+	border: 1px dashed #6b7280;
+	border-radius: 0.25rem;
+	background: #f3f4f6;
+	color: #1f2937;
+	font-family: system-ui, sans-serif;
+	font-size: 0.8125rem;
+	line-height: 1.4;
+	text-align: start;
+	text-transform: none;
+}
+
+.kind {
+	padding: 0 0.5rem;
+	border-radius: 0.25rem;
+	background: #1f2937;
+	color: #fff;
+}
+
+.location {
+	color: #4b5563;
+}

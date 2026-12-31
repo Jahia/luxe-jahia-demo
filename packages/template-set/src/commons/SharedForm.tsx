@@ -6,7 +6,9 @@ import {
 	useServerContext,
 } from "@jahia/javascript-modules-library";
 import type { JSX } from "react";
+import { useTranslation } from "react-i18next";
 import type { RenderContext } from "org.jahia.services.render";
+import { SourceHelper } from "./SourceHelper";
 import FormDialogClient, { type FormDialogProps } from "./FormDialog.client";
 
 /**
@@ -41,6 +43,7 @@ interface SharedFormProps extends Omit<FormDialogProps, "children"> {
  */
 export const SharedForm = ({ area, ...dialog }: SharedFormProps): JSX.Element | null => {
 	const { renderContext } = useServerContext();
+	const { t } = useTranslation();
 	const homeNode = renderContext.getSite().getHome();
 	const isEditMode = renderContext.isEditMode();
 	const hasForm = hasSharedForm(area, renderContext);
@@ -60,6 +63,7 @@ export const SharedForm = ({ area, ...dialog }: SharedFormProps): JSX.Element | 
 
 	return isEditMode ? (
 		<div>
+			<SourceHelper kind="shared" text={t(`source.${area}`)} folder={homeNode} />
 			<p>
 				<strong>{dialog.title}</strong>
 			</p>

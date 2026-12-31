@@ -8,6 +8,7 @@ import type { JCRNodeWrapper } from "org.jahia.services.content";
 import { buildQuery } from "./utils";
 import clsx from "clsx";
 import type { JcrQueryProps } from "./types";
+import { QueryHelper } from "./QueryHelper";
 import alert from "~/templates/css/alert.module.css";
 import grid from "design-system/Grid/styles.module.css";
 import { Col, HeadingSection, Row } from "design-system";
@@ -69,6 +70,10 @@ jahiaComponent(
 
 		return (
 			<>
+				<QueryHelper
+					query={{ type, criteria, sortDirection, maxItems, startNode, filter }}
+					items={queryContent as JCRNodeWrapper[]}
+				/>
 				{title && <HeadingSection title={title} />}
 				{renderContext.isEditMode() && warn && (
 					<div className={alert.warning} role="alert">

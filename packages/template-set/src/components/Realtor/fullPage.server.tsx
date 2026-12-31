@@ -21,6 +21,7 @@ import {
 	type ListRowProps,
 } from "design-system";
 import { LuxeImage } from "~/commons/LuxeImage";
+import { SourceHelper } from "~/commons/SourceHelper";
 import { useTranslation } from "react-i18next";
 import { forSale } from "~/components/Estate/queries";
 
@@ -176,6 +177,11 @@ jahiaComponent(
 				</Section>
 				{estates.length > 0 && (
 					<Section>
+						<SourceHelper
+							kind="query"
+							text={t("source.agentEstates", { max: MAX_ESTATE })}
+							items={estates as JCRNodeWrapper[]}
+						/>
 						<HeadingSection title={t("section.heading.exclusiveEstates")} />
 						<Row className={classes.rowEstates}>
 							{estates.map((estate) => (

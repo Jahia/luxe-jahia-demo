@@ -6,6 +6,8 @@ import {
 	useGQLQuery,
 } from "@jahia/javascript-modules-library";
 import { fetchEstate } from "./graphql.ts";
+import { SourceHelper } from "~/commons/SourceHelper";
+import { useTranslation } from "react-i18next";
 import { parsePagination } from "./pagination.ts";
 import SearchEstateClient from "./SearchEstate.client.tsx";
 import type { QueryConfig } from "./types.ts";
@@ -30,6 +32,8 @@ jahiaComponent(
 		},
 	},
 	(_, { renderContext, currentNode }) => {
+		const { t } = useTranslation();
+		const site = renderContext.getSite();
 		server.render.addCacheDependency(
 			{ flushOnPathMatchingRegexp: `${renderContext.getSite().getPath()}/contents/agencies/.*` },
 			renderContext,
@@ -65,14 +69,21 @@ jahiaComponent(
 		const results = fetchEstate(useGQLQuery, config);
 
 		return (
-			<Island
-				component={SearchEstateClient}
-				props={{
-					config,
-					results,
-					isEditMode: renderContext.isEditMode(),
-				}}
-			/>
+			<>
+				<SourceHelper
+					kind="query"
+					text={t("source.search")}
+					folder={site.hasNode("contents/agencies") ? site.getNode("contents/agencies") : site}
+				/>
+				<Island
+					component={SearchEstateClient}
+					props={{
+						config,
+						results,
+						isEditMode: renderContext.isEditMode(),
+					}}
+				/>
+			</>
 		);
 	},
 );

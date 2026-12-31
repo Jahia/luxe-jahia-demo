@@ -11,6 +11,7 @@ import type { AgencyProps } from "~/components/Agency/types";
 import type { EstateProps } from "./types";
 import type { RealtorProps } from "~/components/Realtor/types";
 import { LuxeImage } from "~/commons/LuxeImage";
+import { SourceHelper } from "~/commons/SourceHelper";
 import { hasSharedForm, SharedForm } from "~/commons/SharedForm";
 import agentPlaceholder from "/static/img/agent-placeholder.jpg";
 import agencyPlaceholder from "/static/img/agency-placeholder.jpg";
@@ -95,35 +96,38 @@ export const useEstateContact = (estate: JCRNodeWrapper): EstateContactInfo | un
 export const EstateContactCard = ({ contact }: { contact: EstateContactInfo }): JSX.Element => {
 	const { t } = useTranslation();
 	return (
-		<aside className={classes.card} aria-label={t("estate.contact.label")}>
-			<LuxeImage
-				src={contact.image}
-				alt={t(contact.isAgent ? "alt.realtor" : "alt.agency", {
-					realtor: contact.name,
-					agency: contact.name,
-				})}
-				fallback={contact.isAgent ? agentPlaceholder : agencyPlaceholder}
-				className={classes.photo}
-				width={96}
-			/>
-			<div>
-				<p className={classes.label}>{t("estate.contact.label")}</p>
-				<p className={classes.name}>
-					<a href={buildNodeUrl(contact.node)}>{contact.name}</a>
-				</p>
-				{contact.specialty && <p>{contact.specialty}</p>}
-				{contact.phone && (
-					<p>
-						<a href={`tel:${contact.phone}`}>{contact.phone}</a>
+		<>
+			<SourceHelper kind="reference" text={t("source.estateContact")} items={[contact.node]} />
+			<aside className={classes.card} aria-label={t("estate.contact.label")}>
+				<LuxeImage
+					src={contact.image}
+					alt={t(contact.isAgent ? "alt.realtor" : "alt.agency", {
+						realtor: contact.name,
+						agency: contact.name,
+					})}
+					fallback={contact.isAgent ? agentPlaceholder : agencyPlaceholder}
+					className={classes.photo}
+					width={96}
+				/>
+				<div>
+					<p className={classes.label}>{t("estate.contact.label")}</p>
+					<p className={classes.name}>
+						<a href={buildNodeUrl(contact.node)}>{contact.name}</a>
 					</p>
-				)}
-				{contact.email && (
-					<p>
-						<a href={`mailto:${contact.email}`}>{contact.email}</a>
-					</p>
-				)}
-			</div>
-		</aside>
+					{contact.specialty && <p>{contact.specialty}</p>}
+					{contact.phone && (
+						<p>
+							<a href={`tel:${contact.phone}`}>{contact.phone}</a>
+						</p>
+					)}
+					{contact.email && (
+						<p>
+							<a href={`mailto:${contact.email}`}>{contact.email}</a>
+						</p>
+					)}
+				</div>
+			</aside>
+		</>
 	);
 };
 
