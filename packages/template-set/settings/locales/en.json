@@ -21,7 +21,7 @@
 	"list": {
 		"data": {
 			"agency": "agency",
-			"area": "area",
+			"territory": "territory",
 			"specialty": "specialty",
 			"yOfExperience": "years of experience",
 			"nbRealtor": "number of experts",
@@ -110,8 +110,7 @@
 			},
 			"submit": "search",
 			"empty": "No results found.",
-			"resultsHeading": "Search results",
-			"everyArea": "Show homes in every area"
+			"resultsHeading": "Search results"
 		}
 	},
 	"pagination": {
@@ -215,15 +214,8 @@
 		"GR": "Greece"
 	},
 	"skipToContent": "Skip to content",
-	"area": {
-		"homes_one": "{{count}} home for sale",
-		"homes_other": "{{count}} homes for sale"
-	},
 	"clientStory": {
 		"agent": "with {{- agent}}"
-	},
-	"recentSales": {
-		"empty": "No sold home yet. Set \"Sold on\" on a home, and it shows here."
 	},
 	"source": {
 		"kind": {
@@ -238,7 +230,9 @@
 			"luxe_blogPost": "articles",
 			"luxe_agency": "agencies",
 			"luxe_realtor": "agents",
-			"jnt_page": "pages"
+			"jnt_page": "pages",
+			"soldEstate": "sold homes",
+			"luxe_clientStory": "client stories"
 		},
 		"query": {
 			"upTo": "Up to {{max}} {{type}}",
@@ -256,10 +250,13 @@
 				"j_lastPublished": {
 					"desc": "last published first",
 					"asc": "last published at the end"
+				},
+				"soldOn": {
+					"desc": "last sold first",
+					"asc": "last sold at the end"
 				}
 			}
 		},
-		"recentSales": "The {{max}} latest homes marked as sold",
 		"relatedEstates": "Homes chosen in this article",
 		"relatedPosts": "Articles chosen in this article",
 		"agencyAgents": "Agents chosen in this agency",
@@ -269,7 +266,6 @@
 		"viewingForm": "This form shows on every property page. A change here shows on all of them",
 		"agent": "Agent chosen in this block. Their name and contact details are edited on the agent",
 		"featuredEstate": "Home chosen in this header. Its name and price are edited on the home",
-		"areaCount": "The number of homes is counted from the homes for sale",
 		"search": "Homes for sale that match the search of the visitor",
 		"estateContact": "Agent chosen on this property. Without one, an agent of the agency, or the agency"
 	}

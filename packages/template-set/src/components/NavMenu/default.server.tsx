@@ -1,4 +1,9 @@
-import { buildNodeUrl, jahiaComponent, JImage } from "@jahia/javascript-modules-library";
+import {
+	buildNodeUrl,
+	jahiaComponent,
+	JImage,
+	useServerContext,
+} from "@jahia/javascript-modules-library";
 import clsx from "clsx";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import type { JCRNodeWrapper } from "org.jahia.services.content";
@@ -7,14 +12,14 @@ import { NavigationToggler } from "~/components/NavMenu/NavigationToggler";
 import { CTA, type CTAProps } from "~/mixins/CTA";
 import { useTranslation } from "react-i18next";
 
-type Props = {
+export type NavMenuProps = {
 	"jcr:title"?: string;
 	"brandText"?: string;
 	"brandImage"?: JCRNodeWrapper;
 	"brandImageMobile"?: JCRNodeWrapper;
 } & CTAProps;
 
-jahiaComponent(
+export const NavigationMenu = jahiaComponent(
 	{
 		nodeType: "luxe:navigationMenu",
 		displayName: "Navigation Menu",
@@ -24,7 +29,8 @@ jahiaComponent(
 			"cache.mainResource": "true",
 		},
 	},
-	({ brandText, brandImage, ...props }: Props, { renderContext }) => {
+	({ brandText, brandImage, ...props }: NavMenuProps) => {
+		const { renderContext } = useServerContext();
 		const { t } = useTranslation();
 		const siteName = renderContext.getSite().getTitle();
 		const home = renderContext.getSite().getHome();

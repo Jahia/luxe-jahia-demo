@@ -14,7 +14,7 @@ describe('Smoke - 19 Sections of the homepage', () => {
 				'After the keys',
 				'Selling?',
 			],
-			area: 'New York and Connecticut',
+			place: 'New York and Connecticut',
 			sold: 'Sold in November 2026',
 			valuation: 'What is my home worth?',
 		},
@@ -28,13 +28,13 @@ describe('Smoke - 19 Sections of the homepage', () => {
 				'Une fois les clés remises',
 				'Vous vendez ?',
 			],
-			area: 'New York et Connecticut',
+			place: 'New York et Connecticut',
 			sold: 'Vendu en novembre 2026',
 			valuation: 'Combien vaut mon bien ?',
 		},
 	]
 
-	pages.forEach(({ language, url, headings, area, sold, valuation }) => {
+	pages.forEach(({ language, url, headings, place, sold, valuation }) => {
 		it(`shows every section and a way to value a home, in ${language}`, () => {
 			cy.visit(url)
 			headings.forEach((heading) => cy.contains('main h2', heading).should('exist'))
@@ -42,18 +42,28 @@ describe('Smoke - 19 Sections of the homepage', () => {
 			cy.contains('main a', valuation).should('have.attr', 'href').and('include', '/home/sell')
 		})
 
-		it(`opens as many homes as an area announces, in ${language}`, () => {
+		it(`opens the homes for sale of a place, in ${language}`, () => {
 			cy.visit(url)
-			cy.contains('main a', area)
-				.invoke('text')
-				.then((text) => {
-					const count = Number(/(\d+) (homes|biens)/.exec(text)?.[1])
-					expect(count).to.be.greaterThan(1)
-					cy.contains('main a', area).click()
-					cy.url().should('include', 'state=New%20York')
-					cy.get('main h3').should('have.length', count)
-				})
+			cy.contains('main a', place).click()
+			cy.url().should('include', '/landing-pages/new-york-connecticut')
+			cy.get('main h1').should('have.length', 1).and('contain', 'New York')
+			cy.get('head meta[name="description"]').should('have.attr', 'content').and('not.be.empty')
+			cy.contains('main h3', 'Tribeca').should('exist')
+			cy.contains('main', 'Malibu').should('not.exist')
 		})
+	})
+
+	it('lists the last sale first, and three clients', () => {
+		cy.visit(home)
+		cy.contains('main section', 'Recently sold')
+			.find('h3')
+			.then((titles) => [...titles].map((title) => title.textContent))
+			.should('deep.equal', [
+				'House on the beach in Delray Beach',
+				'Ground-floor apartment with a garden, Uzès',
+				'Pink house near the harbour, San Pedro',
+			])
+		cy.contains('main section', 'After the keys').find('blockquote').should('have.length', 3)
 	})
 
 	it('shows the agent next to the promise to keep the same one', () => {

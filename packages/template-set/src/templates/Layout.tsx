@@ -11,6 +11,7 @@ import {
 } from "@jahia/javascript-modules-library";
 import CopyrightYearClient from "./CopyrightYear.client";
 import { summarize } from "./description";
+import { NavigationMenu, type NavMenuProps } from "~/components/NavMenu/default.server";
 import "./css/global.module.css";
 import "./css/formidable.css";
 import type { JCRNodeWrapper } from "org.jahia.services.content";
@@ -53,7 +54,7 @@ export const Layout = ({
 				<a href="#main" className={classes.skipLink}>
 					{t("skipToContent")}
 				</a>
-				<VirtualNavMenu />
+				<NavMenu />
 				<main id="main" className={className}>
 					{children}
 				</main>
@@ -83,9 +84,6 @@ const HtmlHead = ({ children }: { children: ReactNode }): JSX.Element => {
 	);
 };
 
-/** The mixins that hold the target of a link. */
-const linkMixins = ["jmix:internalLink", "jmix:externalLink"];
-
 const navMenuProperties = [
 	"brandText",
 	"brandImage",
@@ -98,55 +96,24 @@ const navMenuProperties = [
 ];
 
 /**
- * Virtual navigation menu used as a workaround for a known limitation: empty areas (`<AbsoluteArea>` or `<Area>`) are not rendered in "preview" mode. See https://github.com/Jahia/luxe-jahia-demo/issues/226 for details.
- * The temporary solution is to use a virtual node: a `"jnt:contentList"` containing a single child, the `"luxe:navigationMenu"`.
- *
- * TODO once Jahia 8.2.2.0, that contains the fix, is released, replace with:
- * <code>
- *     <AbsoluteArea
- *        name="nav"
- *         parent={renderContext.getSite().getHome()}
- *         nodeType="luxe:navigationMenu"
- *       />
- * </code>
+ * Navigation menu, drawn as a part of the page. As a virtual node it would have its own cached
+ * fragment, which Jahia cannot render again after a publication of the home page.
  */
-const VirtualNavMenu = (): JSX.Element | null => {
-	const { renderContext } = useServerContext();
+const NavMenu = (): JSX.Element | null => {
+	const context = useServerContext();
 	// getHome() returns null in live until the home page is published
-	const homeNode = renderContext.getSite().getHome();
+	const homeNode = context.renderContext.getSite().getHome();
 	if (!homeNode) {
 		return null;
 	}
+	server.render.addCacheDependency({ node: homeNode }, context.renderContext);
 
 	const navNode = homeNode.hasNode("nav") ? homeNode.getNode("nav") : null;
 	if (navNode) {
-		// The menu is built from the nav node's properties: without this
-		// dependency the cached fragment goes stale when the node changes
-		server.render.addCacheDependency({ node: navNode }, renderContext);
+		server.render.addCacheDependency({ node: navNode }, context.renderContext);
 	}
-
-	// Copy the known properties of "luxe:navigationMenu" to discard the read-only/protected ones (jcr:created, etc.).
-	// A link property without a value is left out: its definition comes with a mixin the node may not have.
-	const props = navNode ? navNode.getPropertiesAsString() : new Map();
-	const properties = Object.fromEntries(
-		navMenuProperties.filter((name) => props.get(name)).map((name) => [name, props.get(name)]),
-	);
-	return (
-		<Render
-			content={{
-				name: "virtualArea",
-				nodeType: "jnt:contentList",
-				children: [
-					{
-						name: "menu",
-						nodeType: "luxe:navigationMenu",
-						mixins: linkMixins.filter((mixin) => navNode?.isNodeType(mixin)),
-						properties,
-					},
-				],
-			}}
-		/>
-	);
+	const props = navNode ? getNodeProps<NavMenuProps>(navNode, navMenuProperties) : undefined;
+	return <NavigationMenu {...(props ?? { ctaType: "none" })} />;
 };
 
 // The login form is implemented as static content.

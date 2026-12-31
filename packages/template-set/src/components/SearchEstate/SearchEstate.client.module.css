@@ -27,8 +27,3 @@
 	top: 0;
 	z-index: 2;
 }
-
-.clearArea {
-	composes: link from "~/templates/css/button.module.css";
-	width: auto;
-}

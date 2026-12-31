@@ -1,8 +1,9 @@
 .story {
 	display: flex;
 	flex-direction: column;
-	height: 100%;
-	margin: 0;
+	/* Same inset as the home cards: a content query puts no space between its results */
+	height: calc(100% - 32px);
+	margin: 16px;
 	padding: 28px;
 	background-color: var(--luxe-bg-secondary);
 	border-radius: 16px;

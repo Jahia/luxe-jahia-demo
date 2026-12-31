@@ -15,7 +15,7 @@ export interface RealtorProps {
 	phone?: string;
 	email?: string;
 	/** Where the agent works. Example: "French Riviera". */
-	area?: string;
+	territory?: string;
 	/** What the agent knows best. Example: "Riviera villas". */
 	specialty?: string;
 }

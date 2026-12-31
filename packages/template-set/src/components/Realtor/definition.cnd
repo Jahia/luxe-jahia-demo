@@ -10,5 +10,5 @@
  - yOfExperience (long) = 1 autocreated mandatory
  - phone (string) = '+33 6 39 98 00 00' autocreated mandatory indexed=no
  - email (string) = 'agent@luxe.example' autocreated mandatory
- - area (string) i18n
+ - territory (string) i18n
  - specialty (string) i18n

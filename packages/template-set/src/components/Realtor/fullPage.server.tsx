@@ -44,7 +44,7 @@ jahiaComponent(
 			yOfExperience,
 			email,
 			phone,
-			area,
+			territory,
 			specialty,
 		}: RealtorProps,
 		{ currentNode, renderContext },
@@ -106,7 +106,7 @@ jahiaComponent(
 				title: t("list.data.agency"),
 				value: agencies.map((agency) => agency.name).join(" / "),
 			},
-			...(area ? [{ title: t("list.data.area"), value: area }] : []),
+			...(territory ? [{ title: t("list.data.territory"), value: territory }] : []),
 			...(specialty ? [{ title: t("list.data.specialty"), value: specialty }] : []),
 			{
 				title: t("list.data.spokenLanguage.label"),

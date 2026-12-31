@@ -21,7 +21,7 @@
 	"list": {
 		"data": {
 			"agency": "agencia",
-			"area": "zona",
+			"territory": "zona",
 			"specialty": "especialidad",
 			"yOfExperience": "años de experiencia",
 			"nbRealtor": "número de expertos",
@@ -110,7 +110,6 @@
 			},
 			"submit": "buscar",
 			"empty": "No se encontraron resultados.",
-			"everyArea": "Ver las propiedades de todas las zonas",
 			"resultsHeading": "Resultados de la búsqueda"
 		}
 	},
@@ -215,16 +214,8 @@
 		"GR": "Grecia"
 	},
 	"skipToContent": "Saltar al contenido",
-	"area": {
-		"homes_one": "{{count}} propiedad en venta",
-		"homes_many": "{{count}} propiedades en venta",
-		"homes_other": "{{count}} propiedades en venta"
-	},
 	"clientStory": {
 		"agent": "con {{- agent}}"
-	},
-	"recentSales": {
-		"empty": "Todavía no hay ninguna propiedad vendida. Rellene «Vendida el» para mostrarla aquí."
 	},
 	"source": {
 		"kind": {
@@ -239,7 +230,9 @@
 			"luxe_blogPost": "artículos",
 			"luxe_agency": "agencias",
 			"luxe_realtor": "agentes",
-			"jnt_page": "páginas"
+			"jnt_page": "páginas",
+			"soldEstate": "propiedades vendidas",
+			"luxe_clientStory": "testimonios"
 		},
 		"query": {
 			"upTo": "Hasta {{max}} {{type}}",
@@ -257,10 +250,13 @@
 				"j_lastPublished": {
 					"desc": "primero lo último publicado",
 					"asc": "lo último publicado al final"
+				},
+				"soldOn": {
+					"desc": "primero lo último vendido",
+					"asc": "lo último vendido al final"
 				}
 			}
 		},
-		"recentSales": "Las últimas propiedades marcadas como vendidas ({{max}} como máximo)",
 		"relatedEstates": "Propiedades elegidas en este artículo",
 		"relatedPosts": "Artículos elegidos en este artículo",
 		"agencyAgents": "Agentes elegidos en esta agencia",
@@ -270,7 +266,6 @@
 		"viewingForm": "Este formulario aparece en todas las páginas de propiedad. Un cambio aquí se aplica a todas",
 		"agent": "Agente elegido en este bloque. Su nombre y sus datos de contacto se editan en el agente",
 		"featuredEstate": "Propiedad elegida en este encabezado. Su nombre y su precio se editan en la propiedad",
-		"areaCount": "El número se calcula a partir de las propiedades en venta",
 		"search": "Propiedades en venta que coinciden con la búsqueda del visitante",
 		"estateContact": "Agente elegido en esta propiedad. Si no, un agente de la agencia, o la agencia"
 	}

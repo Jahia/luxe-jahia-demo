@@ -23,6 +23,7 @@ jahiaComponent(
 		{
 			"jcr:title": title,
 			type,
+			status,
 			criteria,
 			sortDirection,
 			maxItems,
@@ -39,6 +40,7 @@ jahiaComponent(
 			luxeQuery: {
 				"jcr:title": title,
 				type,
+				status,
 				criteria,
 				sortDirection,
 				startNode,
@@ -57,7 +59,7 @@ jahiaComponent(
 		return (
 			<>
 				<QueryHelper
-					query={{ type, criteria, sortDirection, maxItems, startNode, filter }}
+					query={{ type, status, criteria, sortDirection, maxItems, startNode, filter }}
 					items={queryContent as JCRNodeWrapper[]}
 				/>
 				{title && <HeadingSection title={title} />}

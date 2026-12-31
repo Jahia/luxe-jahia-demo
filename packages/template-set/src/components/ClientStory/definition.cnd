@@ -1,4 +1,4 @@
-[luxe:clientStory] > jnt:content, luxemix:luxeLayout
+[luxe:clientStory] > jnt:content, luxemix:luxeContent, luxemix:queryContent
  - quote (string, textarea) i18n mandatory
  - author (string) primary i18n mandatory
  - detail (string) i18n

@@ -5,6 +5,8 @@ import type { JCRNodeWrapper } from "org.jahia.services.content";
 export interface JcrQueryProps {
 	"jcr:title"?: string;
 	"type"?: string;
+	/** For homes only. */
+	"status"?: "forSale" | "sold";
 	"criteria"?: "jcr:created" | "jcr:lastModified" | "j:lastPublished";
 	"sortDirection"?: "asc" | "desc";
 	"maxItems"?: number;

@@ -3,7 +3,7 @@ import type { RenderContext } from "org.jahia.services.render";
 import type { JCRNodeWrapper } from "org.jahia.services.content";
 import type { TFunction } from "i18next";
 import { server } from "@jahia/javascript-modules-library";
-import { forSale } from "~/components/Estate/queries";
+import { forSale, sold } from "~/components/Estate/queries";
 
 interface BuildQueryProps {
 	luxeQuery: JcrQueryProps;
@@ -35,7 +35,9 @@ export const buildQuery = ({
 		};
 	}
 
-	const criteria = luxeQuery.criteria || "jcr:created";
+	const isSold = luxeQuery.type === "luxe:estate" && luxeQuery.status === "sold";
+	// What counts for a sale is its date, not when the content was edited
+	const criteria = isSold ? "soldOn" : luxeQuery.criteria || "jcr:created";
 	const sortDirection = luxeQuery.sortDirection || "desc";
 	// Const descendantPath = luxeQuery.startNode?.getPath() || `/sites/${currentNode.getResolveSite().getSiteKey()}`;
 
@@ -79,7 +81,8 @@ export const buildQuery = ({
 	const queryExcludeNodes = excludeNodes.trim().length > 0 ? `AND (${excludeNodes})` : "";
 
 	// A sold home stays in the site, but it is not for sale any more
-	const queryStatus = luxeQuery.type === "luxe:estate" ? `AND ${forSale(asContent)}` : "";
+	const queryStatus =
+		luxeQuery.type === "luxe:estate" ? `AND ${isSold ? sold(asContent) : forSale(asContent)}` : "";
 
 	const jcrQuery = `SELECT *
                       FROM [${luxeQuery.type}] AS ${asContent}
