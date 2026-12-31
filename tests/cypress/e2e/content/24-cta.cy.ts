@@ -82,6 +82,12 @@ describe('Content - 24 CTA mixin (TextIllustrated)', () => {
 			.and('contain.text', 'Discover more')
 	})
 
+	it('looks like a button, not like a text link', () => {
+		cy.visit(`${pagePath}.html`)
+		ctaOf('Internal CTA').should('have.css', 'text-decoration-line', 'none')
+		ctaOf('Internal CTA').should('not.have.css', 'background-color', 'rgba(0, 0, 0, 0)')
+	})
+
 	it('falls back to the linked page title when the label is empty', () => {
 		ctaOf('Internal CTA without label').should('contain.text', 'Linked Page')
 	})

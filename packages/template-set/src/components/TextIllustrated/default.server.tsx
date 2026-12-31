@@ -40,7 +40,7 @@ jahiaComponent(
 					{/* ctaType is undefined on content predating the CTA mixin */}
 					{props.ctaType && props.ctaType !== "none" && (
 						<p>
-							<CTA {...props} />
+							<CTA {...props} className={classes.cta} />
 						</p>
 					)}
 				</Col>
