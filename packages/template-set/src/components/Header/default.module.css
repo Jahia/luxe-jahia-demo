@@ -9,7 +9,7 @@
 	}
 }
 
-.title {
+.text {
 	position: absolute;
 	bottom: 33%;
 	left: 120px;
@@ -17,7 +17,29 @@
 	background-color: rgba(255, 255, 255, 0.8);
 	padding: 32px;
 	max-width: 450px;
+
+	@media (max-width: 767.98px) {
+		left: 16px;
+		right: 16px;
+		padding: 24px;
+	}
+}
+
+.title {
+	margin: 0;
 	font-size: 40px;
 	line-height: 1.2;
 	font-family: var(--luxe-font-family-display);
+}
+
+.cta {
+	composes: primary from "~/templates/css/button.module.css";
+}
+
+.text .cta {
+	--luxe-btn-color: var(--luxe-color-darkBlue);
+	--luxe-btn-padding-y: 0.5rem;
+	--luxe-btn-padding-x: 1rem;
+	--luxe-btn-font-size: 1.25rem;
+	margin-top: 24px;
 }
