@@ -22,6 +22,7 @@ import {
 } from "design-system";
 import { LuxeImage } from "~/commons/LuxeImage";
 import { useTranslation } from "react-i18next";
+import { forSale } from "~/components/Estate/queries";
 
 const MAX_ESTATE = 6;
 
@@ -72,14 +73,14 @@ jahiaComponent(
 		);
 		const queryRefinement = refByNode.reduce((refinement, agencyNode, index) => {
 			if (index === 0) {
-				refinement = "WHERE ";
+				refinement = `WHERE ${forSale()} AND (`;
 			}
 
 			if (index > 0) {
 				refinement = `${refinement}  OR `;
 			}
 
-			return `${refinement} isdescendantnode('${agencyNode.getPath()}')`;
+			return `${refinement} isdescendantnode('${agencyNode.getPath()}')${index === refByNode.length - 1 ? ")" : ""}`;
 		}, "");
 
 		const query = `SELECT *
@@ -103,7 +104,7 @@ jahiaComponent(
 		const ownEstates = getNodesByJCRQuery(
 			currentNode.getSession(),
 			`SELECT * FROM [luxe:estate] AS estate
-			 WHERE estate.[realtor] = '${currentNode.getIdentifier()}'
+			 WHERE estate.[realtor] = '${currentNode.getIdentifier()}' AND ${forSale()}
 			 ORDER BY estate.[jcr:created] DESC`,
 			MAX_ESTATE,
 		);

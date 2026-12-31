@@ -1,0 +1,5 @@
+[luxe:areaCard] > jnt:content, luxemix:luxeLayout
+ - title (string) primary i18n mandatory
+ - image (weakreference, picker[type='image']) mandatory < 'jmix:image'
+ - states (string) multiple
+ - resultsPage (weakreference, picker[type='page']) mandatory < 'jnt:page'

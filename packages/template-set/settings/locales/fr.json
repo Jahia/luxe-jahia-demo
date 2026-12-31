@@ -110,7 +110,8 @@
 			},
 			"submit": "rechercher",
 			"empty": "Aucun résultat trouvé.",
-			"resultsHeading": "Résultats de la recherche"
+			"resultsHeading": "Résultats de la recherche",
+			"everyArea": "Voir les biens de tous les secteurs"
 		}
 	},
 	"pagination": {
@@ -163,7 +164,9 @@
 			"actions": "Se renseigner sur ce bien",
 			"question": "Poser une question",
 			"viewing": "Demander une visite"
-		}
+		},
+		"sold": "Vendu",
+		"soldIn": "Vendu en {{date}}"
 	},
 	"link": {
 		"labels": {
@@ -210,5 +213,16 @@
 		"IT": "Italie",
 		"ID": "Indonésie"
 	},
-	"skipToContent": "Aller au contenu"
+	"skipToContent": "Aller au contenu",
+	"area": {
+		"homes_one": "{{count}} bien à vendre",
+		"homes_many": "{{count}} biens à vendre",
+		"homes_other": "{{count}} biens à vendre"
+	},
+	"clientStory": {
+		"agent": "avec {{agent}}"
+	},
+	"recentSales": {
+		"empty": "Aucun bien vendu pour l'instant. Renseignez « Vendu le » sur un bien pour le voir ici."
+	}
 }

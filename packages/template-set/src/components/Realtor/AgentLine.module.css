@@ -1,0 +1,7 @@
+.agent {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding-left: 16px;
+	border-left: 3px solid var(--luxe-color-primary);
+}

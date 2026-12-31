@@ -110,7 +110,8 @@
 			},
 			"submit": "search",
 			"empty": "No results found.",
-			"resultsHeading": "Search results"
+			"resultsHeading": "Search results",
+			"everyArea": "Show homes in every area"
 		}
 	},
 	"pagination": {
@@ -163,7 +164,9 @@
 			"actions": "Ask about this property",
 			"question": "Ask a question",
 			"viewing": "Request a viewing"
-		}
+		},
+		"sold": "Sold",
+		"soldIn": "Sold in {{date}}"
 	},
 	"link": {
 		"labels": {
@@ -210,5 +213,15 @@
 		"IT": "Italy",
 		"ID": "Indonesia"
 	},
-	"skipToContent": "Skip to content"
+	"skipToContent": "Skip to content",
+	"area": {
+		"homes_one": "{{count}} home for sale",
+		"homes_other": "{{count}} homes for sale"
+	},
+	"clientStory": {
+		"agent": "with {{agent}}"
+	},
+	"recentSales": {
+		"empty": "No sold home yet. Set \"Sold on\" on a home, and it shows here."
+	}
 }

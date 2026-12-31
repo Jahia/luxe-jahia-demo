@@ -1,3 +1,4 @@
 [luxe:section] > jnt:contentList, luxemix:luxeLayout, mix:title
  - arrangement (string,choicelist[resourceBundle]) = 'center' autocreated < 'left', 'center', 'right'
  - anchor (string)
+ - heading (string) i18n

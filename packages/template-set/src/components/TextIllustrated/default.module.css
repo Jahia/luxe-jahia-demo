@@ -58,10 +58,26 @@
 		}
 	}
 
+	/* The photo of an agent is there to be seen */
+	.withAgent {
+		padding: 0;
+
+		.imageCol {
+			position: static;
+			opacity: 1;
+		}
+
+		.image {
+			height: 320px;
+			border-radius: 16px;
+		}
+	}
+
 	.text {
 		/* Above the photo: `order` alone paints the text below it */
 		position: relative;
 		z-index: 1;
+		width: calc(100% - 32px);
 		padding: space_0 !important;
 		margin: 16px;
 	}

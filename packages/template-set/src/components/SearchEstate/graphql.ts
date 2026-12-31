@@ -121,8 +121,8 @@ export function fetchEstate(
 				// Complete the query with type and ordering
 				nodeType: "luxe:estate",
 				ordering: { property: "price", orderType: "DESC" },
-				// In case there are no constraints, retrieve all nodes
-				nodeConstraint: constraints.length > 0 ? { all: constraints } : null,
+				// A sold home is not for sale any more
+				nodeConstraint: { all: [{ property: "soldOn", exists: false }, ...constraints] },
 			},
 			language: config.language,
 			offset,

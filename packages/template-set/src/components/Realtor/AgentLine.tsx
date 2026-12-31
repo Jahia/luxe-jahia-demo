@@ -1,0 +1,26 @@
+import { buildNodeUrl, getNodeProps } from "@jahia/javascript-modules-library";
+import type { JCRNodeWrapper } from "org.jahia.services.content";
+import classes from "./AgentLine.module.css";
+import type { RealtorProps } from "./types.js";
+
+/** Who the agent is and how to call them, in two lines. */
+export const AgentLine = ({ agent }: { agent: JCRNodeWrapper }) => {
+	const { firstName, lastName, area, phone } = getNodeProps(agent, [
+		"firstName",
+		"lastName",
+		"area",
+		"phone",
+	]) as RealtorProps;
+
+	return (
+		<p className={classes.agent}>
+			<span>
+				<a href={buildNodeUrl(agent)}>
+					{[firstName, lastName].filter(Boolean).join(" ") || agent.getDisplayableName()}
+				</a>
+				{area && `, ${area}`}
+			</span>
+			{phone && <a href={`tel:${phone.replaceAll(" ", "")}`}>{phone}</a>}
+		</p>
+	);
+};

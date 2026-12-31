@@ -14,5 +14,7 @@ export interface EstateProps {
 	bedrooms?: number;
 	bathrooms?: number;
 	realtor?: JCRNodeWrapper;
+	/** The day of the sale. Empty while the home is for sale. */
+	soldOn?: string;
 	options?: Array<"garage" | "swimmingPool" | "garden" | "balcony">;
 }

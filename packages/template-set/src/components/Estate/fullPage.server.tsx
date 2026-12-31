@@ -12,6 +12,7 @@ import placeholder from "/static/img/img-placeholder.jpg";
 import { Col, List, type ListRowProps, PageTitle, Row, Section } from "design-system";
 import { useTranslation } from "react-i18next";
 import { EstateActions, EstateContactCard, useEstateContact } from "./EstateContact";
+import { formatSale } from "./sale";
 
 /* eslint-disable @eslint-react/dom/no-dangerously-set-innerhtml */
 jahiaComponent(
@@ -33,13 +34,19 @@ jahiaComponent(
 			bedrooms,
 			bathrooms,
 			options,
+			soldOn,
 		}: EstateProps,
 		{ currentNode, currentResource },
 	) => {
 		const { t } = useTranslation();
 		const locale = currentResource.getLocale().getLanguage();
 		const alt = t("alt.estate", { estate: title });
-		const formattedPrice = price == null ? undefined : `${price.toLocaleString(locale)} €`;
+		// The price of a sale is between the buyer and the seller
+		const formattedPrice = soldOn
+			? formatSale(soldOn, locale, t)
+			: price == null
+				? undefined
+				: `${price.toLocaleString(locale)} €`;
 		const contact = useEstateContact(currentNode);
 
 		// The gallery is an island, so it receives serializable props: getImageProps is the tier
@@ -131,12 +138,14 @@ jahiaComponent(
 						</Col>
 					</Row>
 				</Section>
-				<EstateActions
-					estate={currentNode}
-					title={title ?? currentNode.getDisplayableName()}
-					price={formattedPrice}
-					contactFor={contact?.name}
-				/>
+				{!soldOn && (
+					<EstateActions
+						estate={currentNode}
+						title={title ?? currentNode.getDisplayableName()}
+						price={formattedPrice}
+						contactFor={contact?.name}
+					/>
+				)}
 			</>
 		);
 	},

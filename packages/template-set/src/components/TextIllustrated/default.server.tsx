@@ -6,11 +6,14 @@ import { LuxeImage } from "~/commons/LuxeImage";
 import { Col, Row } from "design-system";
 import { CTA, type CTAProps } from "~/mixins/CTA/index.tsx";
 import { useTranslation } from "react-i18next";
+import { AgentLine } from "~/components/Realtor/AgentLine";
 
 type Props = {
 	title?: string;
 	text?: string;
 	image?: JCRNodeWrapper;
+	/** The agent the block talks about. Their name, area and phone show under the text. */
+	realtor?: JCRNodeWrapper;
 	arrangement?: "left" | "right";
 } & CTAProps;
 
@@ -19,11 +22,11 @@ jahiaComponent(
 		componentType: "view",
 		nodeType: "luxe:textIllustrated",
 	},
-	({ title, text, image: imageNode, arrangement, ...props }: Props) => {
+	({ title, text, image: imageNode, realtor, arrangement, ...props }: Props) => {
 		const { t } = useTranslation();
 
 		return (
-			<Row className={classes.main}>
+			<Row className={clsx(classes.main, realtor && classes.withAgent)}>
 				<Col className={classes.imageCol}>
 					<LuxeImage
 						src={imageNode}
@@ -37,6 +40,7 @@ jahiaComponent(
 					<h2 className={classes.title}>{title}</h2>
 					{/* eslint-disable-next-line @eslint-react/dom/no-dangerously-set-innerhtml */}
 					{text && <div dangerouslySetInnerHTML={{ __html: text }} />}
+					{realtor && <AgentLine agent={realtor} />}
 					{/* ctaType is undefined on content predating the CTA mixin */}
 					{props.ctaType && props.ctaType !== "none" && (
 						<p>

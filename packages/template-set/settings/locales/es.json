@@ -108,7 +108,8 @@
 				"country": "país"
 			},
 			"submit": "buscar",
-			"empty": "No se encontraron resultados."
+			"empty": "No se encontraron resultados.",
+			"everyArea": "Ver las propiedades de todas las zonas"
 		}
 	},
 	"pagination": {
@@ -161,7 +162,9 @@
 			"actions": "Consultar sobre esta propiedad",
 			"question": "Hacer una pregunta",
 			"viewing": "Solicitar una visita"
-		}
+		},
+		"sold": "Vendida",
+		"soldIn": "Vendida en {{date}}"
 	},
 	"link": {
 		"labels": {
@@ -206,5 +209,16 @@
 		"IT": "Italia",
 		"ID": "Indonesia"
 	},
-	"skipToContent": "Saltar al contenido"
+	"skipToContent": "Saltar al contenido",
+	"area": {
+		"homes_one": "{{count}} propiedad en venta",
+		"homes_many": "{{count}} propiedades en venta",
+		"homes_other": "{{count}} propiedades en venta"
+	},
+	"clientStory": {
+		"agent": "con {{agent}}"
+	},
+	"recentSales": {
+		"empty": "Todavía no hay ninguna propiedad vendida. Rellene «Vendida el» para mostrarla aquí."
+	}
 }
