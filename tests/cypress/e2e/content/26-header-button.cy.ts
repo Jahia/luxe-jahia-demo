@@ -1,4 +1,4 @@
-import { addNode, deleteNode, publishAndWaitJobEnding } from '@jahia/cypress'
+import { addNode, deleteNode, publishAndWaitJobEnding, setNodeProperty } from '@jahia/cypress'
 import { GENERIC_SITE_KEY } from '../../support/constants'
 import { addSimplePage } from '../../support/test-helpers'
 
@@ -54,5 +54,18 @@ describe('Content - 26 Header button', () => {
 		cy.visit(`${homePath}.html`)
 		cy.contains('nav a', label).should('be.visible')
 		cy.get('nav button[aria-controls="navbarSupportedContent"]').should('be.visible')
+	})
+
+	it('keeps the menu on the other pages after a publication of the home page', () => {
+		cy.visit(`${homePath}/valuation.html`)
+		cy.contains('nav a', label).should('exist')
+
+		cy.login()
+		setNodeProperty(homePath, 'jcr:description', 'Changed after the first visit', 'en')
+		publishAndWaitJobEnding(homePath, ['en'])
+		cy.logout()
+
+		cy.visit(`${homePath}/valuation.html`)
+		cy.contains('nav a', label).should('exist')
 	})
 })
