@@ -9,12 +9,14 @@ import javax.jcr.PropertyType
 import javax.jcr.query.Query
 import org.apache.commons.lang.LocaleUtils
 import org.jahia.services.content.JCRCallback
+import org.jahia.services.content.JCRContentUtils
 import org.jahia.services.content.JCRNodeWrapper
 import org.jahia.services.content.JCRPublicationService
 import org.jahia.services.content.JCRSessionWrapper
 import org.jahia.services.content.JCRTemplate
 import org.jahia.services.content.PublicationInfo
 import org.jahia.services.usermanager.JahiaUserManagerService
+import org.jahia.services.content.nodetypes.NodeTypeRegistry
 import org.slf4j.LoggerFactory
 
 /** true: only log what would change. */
@@ -362,12 +364,17 @@ inBothWorkspaces { JCRSessionWrapper session, JCRSessionWrapper live ->
                 logger.warn("{}: no contact form, so agents and agencies have no contact button. Add a form in Page Builder, or set ADD_CONTACT_FORM = true", path)
                 count("sites without a contact form")
             } else {
-                logger.info("{}: new contact form in {}/contents/forms/contact", path, path)
+                // Recent versions of Formidable keep the forms in a folder of their own
+                final boolean ownFolder = NodeTypeRegistry.getInstance().hasNodeType("fmdb:formsFolder")
+                logger.info("{}: new contact form in {}", path, path + (ownFolder ? "/formidable/forms" : "/contents/forms"))
                 count("contact forms")
                 if (!DRY_RUN) {
                     final boolean isLive = live.nodeExists(home.getPath())
-                    final JCRNodeWrapper forms = child(child(site, "contents", "jnt:contentFolder", [:]), "forms", "jnt:contentFolder", [en: "Forms", fr: "Formulaires"])
-                    final JCRNodeWrapper form = child(forms, "contact", "fmdb:form", [en: "Contact", fr: "Contact"])
+                    final Map<String, String> formsTitle = [en: "Forms", fr: "Formulaires"]
+                    final JCRNodeWrapper forms = ownFolder ?
+                            child(child(site, "formidable", "fmdb:formidableFolder", [en: "Formidable", fr: "Formidable"]), "forms", "fmdb:formsFolder", formsTitle) :
+                            child(child(site, "contents", "jnt:contentFolder", [:]), "forms", "jnt:contentFolder", formsTitle)
+                    final JCRNodeWrapper form = child(forms, JCRContentUtils.findAvailableNodeName(forms, "contact"), "fmdb:form", [en: "Contact", fr: "Contact"])
                     setTexts(form, "submitBtnLabel", [en: "Send my request", fr: "Envoyer ma demande"])
                     setTexts(form, "submissionMessage", [en: "<p>Thank you. We have received your request and will reply by email.</p>",
                                                          fr: "<p>Merci. Nous avons bien re\u00e7u votre demande et vous r\u00e9pondrons par e-mail.</p>"])
@@ -382,7 +389,12 @@ inBothWorkspaces { JCRSessionWrapper session, JCRSessionWrapper live ->
                     final JCRNodeWrapper area = child(home, "contactForm", "jnt:contentList", [:])
                     area.addNode("contact", "fmdb:formReference").setProperty("j:node", form)
                     if (isLive) {
-                        publishNew(forms)
+                        // The highest new folder, or the form alone: the folder can hold forms that wait for publication
+                        JCRNodeWrapper top = form
+                        while (!live.nodeExists(top.getParent().getPath())) {
+                            top = top.getParent()
+                        }
+                        publishNew(top)
                         publishNew(area)
                     }
                 }
