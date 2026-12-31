@@ -2,7 +2,7 @@
 luxe-jahia-demo: minor
 ---
 
-The homepage links to a page per place, and a content query can list sold homes. (#PR)
+The homepage links to a page per place, and a content query can list sold homes. (#534)
 
 - A "Content Query" lists homes for sale or sold, and client stories kept in a content folder.
 - A "Page Header" has a "Banner" view, and an "Image Reference Link" of Jahia has a "Card" view.
