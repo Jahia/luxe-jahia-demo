@@ -2,4 +2,4 @@
 luxe-jahia-demo: patch
 ---
 
-The helper of the page header in Page Builder says that the name and the price are edited on the property, not on the page.
+The helper of the page header in Page Builder is shorter, and says "property" instead of "home".

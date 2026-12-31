@@ -265,7 +265,7 @@
 		"contactForm": "Dieses Formular erscheint auf allen Makler-, Agentur- und Immobilienseiten. Eine Änderung hier gilt für alle",
 		"viewingForm": "Dieses Formular erscheint auf allen Immobilienseiten. Eine Änderung hier gilt für alle",
 		"agent": "In diesem Block ausgewählter Makler. Name und Kontaktdaten werden beim Makler bearbeitet",
-		"featuredEstate": "In diesem Header ausgewählte Immobilie. Name und Preis werden bei der Immobilie bearbeitet",
+		"featuredEstate": "In diesem Header ausgewählte Immobilie",
 		"search": "Angebotene Immobilien, die zur Suche des Besuchers passen",
 		"estateContact": "Bei dieser Immobilie ausgewählter Makler. Sonst ein Makler der Agentur oder die Agentur"
 	}
