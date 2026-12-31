@@ -10,7 +10,7 @@ import {
 import type { RenderContext } from "org.jahia.services.render";
 import type { JCRNodeWrapper } from "org.jahia.services.content";
 
-import ContactClient from "~/commons/Contact.client";
+import { ContactSection } from "~/commons/ContactSection";
 import type { AgencyProps } from "./types";
 import type { RealtorProps } from "~/components/Realtor/types";
 import classes from "./fullPage.module.css";
@@ -77,7 +77,6 @@ jahiaComponent(
 	) => {
 		const { t } = useTranslation();
 		const currentNodePath = currentNode.getPath();
-		const contextMode = renderContext.getMode();
 
 		const languages = [...getAgencyLanguage({ realtors, country, renderContext })];
 
@@ -146,15 +145,11 @@ jahiaComponent(
 				<Section>
 					<Row>
 						<Col>
-							<Island
-								component={ContactClient}
-								props={{
-									addresses: addressItems,
-									email: email,
-									phone: phone,
-									contextMode,
-									feedbackMsg: t("form.contact.demoMessage"),
-								}}
+							<ContactSection
+								addresses={addressItems}
+								email={email}
+								phone={phone}
+								contactFor={name}
 							/>
 						</Col>
 						<Col>

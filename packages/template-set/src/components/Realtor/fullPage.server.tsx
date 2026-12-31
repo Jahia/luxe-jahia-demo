@@ -1,7 +1,6 @@
 import {
 	getNodeProps,
 	getNodesByJCRQuery,
-	Island,
 	jahiaComponent,
 	Render,
 	server,
@@ -10,7 +9,7 @@ import type { JCRNodeWrapper } from "org.jahia.services.content";
 import type { RealtorProps } from "./types.js";
 import classes from "./fullPage.module.css";
 import placeholder from "/static/img/agent-placeholder.jpg";
-import ContactClient from "~/commons/Contact.client";
+import { ContactSection } from "~/commons/ContactSection";
 import type { AddressItem } from "~/commons/Map/MapWithPin.client";
 import {
 	Col,
@@ -47,7 +46,6 @@ jahiaComponent(
 		{ currentNode, renderContext },
 	) => {
 		const { t } = useTranslation();
-		const contextMode = renderContext.getMode();
 		// Guard against a partially filled realtor: `${firstName} ${lastName}`
 		// would render "undefined undefined" as the page title
 		const fullName =
@@ -150,15 +148,11 @@ jahiaComponent(
 				<Section>
 					<Row>
 						<Col>
-							<Island
-								component={ContactClient}
-								props={{
-									addresses: addressItems,
-									email: email,
-									phone: phone,
-									contextMode,
-									feedbackMsg: t("form.contact.demoMessage"),
-								}}
+							<ContactSection
+								addresses={addressItems}
+								email={email}
+								phone={phone}
+								contactFor={fullName}
 							/>
 						</Col>
 					</Row>
